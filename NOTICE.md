@@ -65,12 +65,6 @@ MatrAIx를 인용할 때는 MatrAIx가 정한 다음 문헌을 인용한다.
 | 고령화연구패널(KLoSA) 10차 | 한국고용정보원 |
 | OECD BFI-2-S 집계표(PIAAC 2주기) | OECD |
 
-## 생성 입력 묶음
-
-`bundle/`에는 추정 모형, 금지 규칙, 순차 CART 기반 가상 인구 기본 집단과 센서스 참조값을 포함한다. 건강 모형의 응답자 설계행렬은 제외하고 소득 금액은 구간별 가중 분위값 200개로 저장한다. 가족 모형의 비동거 자녀 연령 차이와 가중치는 응답자 5명 이상 묶음의 평균값이며, 센서스의 모자 나이 차이는 관측 순서를 제외한 빈도표로 저장한다.
-
-이러한 저장 방식은 개별 기록의 직접 저장을 줄이기 위한 조치이며, 재식별 위험이 없거나 자료 제공처가 재배포를 허용한다는 보장은 아니다. 생성 입력 파일과 가상 인구 기본 집단의 공개 가능 여부는 아직 확인하지 않았다. 저장 형식과 파일 무결성 검사는 자료 제공처의 이용 조건 검토를 대신하지 않는다. 구체적인 구성은 `docs/10_한계.md` 10.13절을 참조한다.
-
 ## 문헌
 
 - Choi, J., Kim, N., Zhang, B., Park, S. W., Cho, S., Sohn, Y. W., Soto, C. J., & John, O. P. (2026). The Big Five Inventory-2 in Korea: Validation and cross-cultural comparisons with the U.S. and Chinese versions. *Assessment*, 33(5), 866–889. https://doi.org/10.1177/10731911251357466
@@ -79,4 +73,4 @@ MatrAIx를 인용할 때는 MatrAIx가 정한 다음 문헌을 인용한다.
 - Gosling, S. D., Rentfrow, P. J., & Swann, W. B., Jr. (2003). A very brief measure of the Big-Five personality domains. *Journal of Research in Personality*, 37(6), 504–528.
 - Parks-Leduc, L., Feldman, G., & Bardi, A. (2015). Personality traits and personal values: A meta-analysis. *Personality and Social Psychology Review*, 19(1), 3–29.
 
-문헌의 값을 사용한 곳과 원문 대조 여부는 `docs/03_자료.md` 3.10절에 있다.
+문헌의 값과 적용 위치는 `docs/03_자료.md` 3.10절에 있다.

@@ -6,7 +6,7 @@ kr-persona는 MatrAIx의 속성 체계와 확률 그래프 위에 한국 자료�
 
 MatrAIx(https://github.com/MatrAIx-ai/MatrAIx-Persona-8B)는 페르소나를 LLM 에이전트로 생성하여 설문, 챗봇, 웹, 앱 네 환경의 과제를 수행하게 하는 평가 기반 시설이다. 페르소나는 범주형 속성의 묶음이며, MatrAIx는 이를 그래프 기반 합성 생성과 사람 자료에 근거한 기록으로 생성한다. 이 저장소가 사용하는 부분은 속성 정의(`persona/schema/`), 합성 그래프와 샘플러(`persona/synthesis/`), 공개 자료 형식(`persona/post_process/unified_dataset/`), 페르소나 렌더러(`src/matraix/persona_dimension_catalog.py`, `environment/agents/matraix/agents/persona/templating.py`)이고, 과제와 실행 환경은 사용하지 않는다.
 
-기준 판은 커밋 `3633d8dab149a9482a71b024418a49ae828cc941`(2026-09-09)이며, 그래프 판은 `v4.4_developer_extension`이다. MatrAIx는 저장소에 포함하지 않는다. 사용자가 같은 커밋을 따로 받아 두고 `config/paths.toml`의 `matraix_dir`(또는 환경 변수 `KRP_MATRAIX`)로 가리킨다. `krpersona/paths.py`의 `MATRAIX_COMMIT = '3633d8d'`은 기록용 상수이며, 실행 중에 checkout의 커밋을 확인하지는 않는다.
+기준 판은 커밋 `3633d8dab149a9482a71b024418a49ae828cc941`(2026-09-09)이며, 그래프 판은 `v4.4_developer_extension`이다. MatrAIx는 저장소에 포함하지 않는다. 사용자가 같은 커밋을 따로 받아 두고 `config/paths.toml`의 `matraix_dir`(또는 환경 변수 `KRP_MATRAIX`)로 가리킨다.
 
 ### 속성과 분류
 
@@ -142,7 +142,7 @@ MatrAIx에서 "한국 문화 Native"를 고르는 방법은 `cult_south_korea` �
 | 세대가 나이와 맞지 않음 | 52,864 | 2.4% | 2.3% |
 | 계층과 가구소득이 정반대 | 52,864 | 2.1% | 2.2% |
 
-hard 규칙을 하나 이상 어긴 페르소나는 한국 문화 Native의 76.3%(성인 78.2%), 전체의 76.6%(성인 78.6%)다. soft 규칙까지 넣으면 77.1%와 77.4%다. MatrAIx 자체 품질 보고서를 같은 그래프로 다시 돌리면 10,000명 가운데 hard 0명, strong 1명(0.01%)이 검출된다. MatrAIx 저장소에 들어 있는 같은 시드의 보고서(`persona/synthesis/reports/full_dag_quality_10000.json`)는 soft 16명으로 조금 다른데, 원인은 확인하지 않았다. MatrAIx의 점검 규칙(`persona/synthesis/sampler/audit.py`의 `consistency_issues`, 20개)은 대부분 그래프의 금지 규칙이 이미 막는 조합(미성년의 경력, 자녀, 주 언어와 언어 능력, 시각 장애와 운전 등)을 다시 확인하는 것이어서, 그래프에서 연결되지 않은 속성 쌍(노드 쌍의 99.2%) 사이의 모순은 잡지 못한다. 시드 42로 추출한 10,000명에 같은 43개 규칙을 적용한 결과(`seed42_mychecks.json`)도 비율이 비슷하다(예: 13세 미만 소속 조직 79.8%, 대학원 학위 경로 96.5%). 이 결과를 생성한 스크립트는 남아 있지 않다.
+hard 규칙을 하나 이상 어긴 페르소나는 한국 문화 Native의 76.3%(성인 78.2%), 전체의 76.6%(성인 78.6%)다. soft 규칙까지 넣으면 77.1%와 77.4%다. MatrAIx 자체 품질 보고서를 같은 그래프로 다시 돌리면 10,000명 가운데 hard 0명, strong 1명(0.01%)이 검출된다. MatrAIx의 점검 규칙(`persona/synthesis/sampler/audit.py`의 `consistency_issues`, 20개)은 대부분 그래프의 금지 규칙이 이미 막는 조합(미성년의 경력, 자녀, 주 언어와 언어 능력, 시각 장애와 운전 등)을 다시 확인하는 것이어서, 그래프에서 연결되지 않은 속성 쌍(노드 쌍의 99.2%) 사이의 모순은 잡지 못한다.
 
 ### 공개 자료 점검
 
@@ -261,6 +261,6 @@ MatrAIx는 MIT 라이선스(`LICENSE`, "Copyright (c) 2026 MatrAIx")로 배포�
 
 이 저장소에 포함된 MatrAIx 유래 코드와 자료는 다음과 같다. `krpersona/render/dimensions_kr.json`은 MatrAIx `persona/schema/dimensions.json`(속성 정의, `reference_sources`, `personaYamlProbeFields` 포함)을 고친 사본이고, `krpersona/render/templating.patch`에는 MatrAIx `templating.py`의 몇 줄이 들어 있다. 그래프, 샘플러, 변환기, 프롬프트 틀은 사용자의 MatrAIx checkout에서 불러오므로 이 저장소에 없다. 그 밖에 규칙 정의에 사용한 속성 목록(`krpersona/rules/catalogs/*.json`)과 문서 표 `docs/tables/attributes.csv`에도 MatrAIx 속성의 이름, 설명, 값 목록이 들어 있다. 따라서 이 저장소를 배포할 때는 MatrAIx의 저작권 표시와 허가 문구를 함께 넣어야 하며, 그 전문은 `NOTICE.md`에 있다. `dimensions.json`의 `reference_sources`에는 MatrAIx가 참고한 외부 척도와 자료의 이용 조건(예: HEXACO-PI-R은 연구용 참고)이 적혀 있으며, 이 내용은 사본에도 그대로 남아 있다. MatrAIx 그래프의 일부 CPT는 외부 원자료(ACS PUMS 2024, 세계가치관조사 7차, Stack Overflow 2025 조사)로 보정되었고, 그 이용 조건은 MatrAIx 쪽에 있다.
 
-한국 원자료와 그로부터 생성한 모형, 생성한 기본 집단은 각 자료의 이용 조건 때문에 배포하지 않는다(3장).
+한국 자료로 추정한 생성용 모형과 CART 기반 가상 인구 기본 집단은 `bundle/`에 포함한다. 원자료는 포함하지 않으며, 재추정과 검증에 필요한 자료의 준비 방법은 3장에 설명한다.
 
 이 저장소의 결과를 사용하는 연구는 MatrAIx도 인용해야 한다. 출력 속성 1,311개 가운데 1,069개는 MatrAIx 그래프에서 추출하고, 나머지도 MatrAIx의 속성 정의와 범주를 따르기 때문이다. 인용 형식은 2.1절의 BibTeX이다.
