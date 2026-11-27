@@ -23,7 +23,7 @@ CSV = {'요약': 'summary', '생성': 'generation', '센서스 합성': 'census_
        '센서스 구분': 'census_propensity', '센서스 노출': 'census_disclosure', '센서스 기억': 'census_memorization', '① 분포 거리': 'v1_tvd_summary',
        '① 큰 차이': 'v1_tvd_largest', '② 구분 가능성': 'v2_pmse', '④ 공식 통계': 'v4_official', '⑤ 전달 누락': 'v5_render', '센서스': 'census_summary',
        '영어 능력': 'check_english', '가치 연결': 'check_value_links', '노동 시점': 'check_labour_timing', '언어': 'check_languages', '진단 점검': 'check_matraix_diagnosis',
-       '③ 모순율': 'v3_rules_summary', '③ 세트 4 규칙별': 'v3_rules_set4_by_rule', '③ 세트 4 묶음별': 'v3_rules_set4_by_group'}
+       '③ 모순율': 'v3_rules_summary', '③ 세트 4 규칙별': 'v3_rules_set4_by_rule', '③ 세트 4 묶음별': 'v3_rules_set4_by_group', '증상 하위 척도': 'check_symptom_subscales'}
 
 
 def add(name, title, df, notes=(), fmt=None):
@@ -131,6 +131,19 @@ def validation():
         add('⑤ 전달 누락', '⑤ 프롬프트 전달 누락(각 표본의 처음 5,000명)', pd.DataFrame(rr, columns=['표본', '인원', '1인 속성 수', '한국 렌더러 누락 비율', 'MatrAIx 렌더러 누락 수(평균)',
             'MatrAIx 렌더러 누락 수(최소)', 'MatrAIx 렌더러 누락 수(최대)', 'MatrAIx 렌더러 누락 비율', '템플릿 줄 점검 통과 비율', '예시 프롬프트 글자 수']),
             ['같은 페르소나를 MatrAIx 렌더러로 바꾸면 기본값과 같은 값, none 류 값이 빠진다(7.10절).'], {4: '0.0%', 5: '0.0', 8: '0.0%', 9: '0.000'})
+    sc = load(V('subscale_check.pkl'))
+    if sc is not None:
+        M = sc['marginal'].assign(구분='범주 분포')[['구분', '속성', '범주', '분리분', '생성', '총변동거리(%p)', '분리분 응답 수'] + (['표본오차 기준(%p)'] if '표본오차 기준(%p)' in sc['marginal'] else [])]
+        J = sc['joint'].assign(구분='인지-정서 × 신체 결합', 속성=lambda d: d.척도.map({'phq': 'PHQ-9', 'gad': 'GAD-7'}), 범주=None, 분리분=None, 생성=None)
+        J = J.rename(columns={'결합 총변동거리(%p)': '총변동거리(%p)'})[['구분', '속성', '범주', '분리분', '생성', '총변동거리(%p)', '분리분 응답 수', '표본오차 기준(%p)']]
+        A = sc['age_share'].assign(구분='신체 점수 비중(연령별)', 속성=lambda d: d.척도.map({'phq': 'PHQ-9', 'gad': 'GAD-7'}), 범주=lambda d: d.연령)
+        A = A.rename(columns={'분리분_응답수': '분리분 응답 수'})[['구분', '속성', '범주', '분리분', '생성', '분리분 응답 수']]
+        T2 = sc['two_way']; W = pd.DataFrame([dict(구분='다른 국민건강영양조사 속성과의 2개 조합', 속성=f'{len(T2)}개 조합 평균', 범주=None, 분리분=None, 생성=None,
+                                                **{'총변동거리(%p)': float(T2.합성.mean()) * 100, '표본오차 기준(%p)': float(T2['표본오차 기준'].mean()) * 100})])
+        add('증상 하위 척도', 'PHQ-9·GAD-7 하위 척도(인지-정서, 신체): 검증 표본 대 국민건강영양조사 2022 분리분', pd.concat([M, J, W, A], ignore_index=True),
+            ['하위 척도는 생성한 문항 응답의 합이며, 범주 경계는 총점 경계와 같은 문항 평균(6.5절). 신체 점수 비중 = 신체 / (인지-정서 + 신체) 점수 합.',
+             '범주 분포와 결합 분포의 생성 = 검증 표본(80% 모형, 2만 명). 표본오차 기준 = 생성 표본에서 분리분 유효 크기만큼 뽑았을 때의 거리(20회 평균).', '분리분 응답자가 10명 미만인 범주는 비율을 표시하지 않는다(<10명). 총변동거리는 전체 분포로 계산한다.'],
+            {5: '0.00', 8: '0.00'})
     en = load(V('english_check.pkl'))
     if en is not None: add('영어 능력', '영어 능력: KGSS 2018 분리분과 검증 표본(출생 연도별)', en, [], {k: '0.000' for k in range(3, 12)})
     vl = load(V('value_link_check.pkl'))
@@ -220,8 +233,8 @@ def summary():
 
 
 ORDER = ['요약', '생성', '① 분포 거리', '① 큰 차이', '② 구분 가능성', '③ 모순율', '③ 세트 4 규칙별', '③ 세트 4 묶음별', '④ 공식 통계', '⑤ 전달 누락',
-         '진단 점검', '언어', '영어 능력', '가치 연결', '노동 시점', '센서스', '센서스 합성', '센서스 점검', '센서스 논리', '센서스 구분', '센서스 노출', '센서스 기억']
-EXCEL = {'요약', '생성', '① 분포 거리', '② 구분 가능성', '③ 모순율', '③ 세트 4 규칙별', '④ 공식 통계', '⑤ 전달 누락', '언어', '영어 능력', '노동 시점', '센서스'}   # the rest: CSV only
+         '증상 하위 척도', '진단 점검', '언어', '영어 능력', '가치 연결', '노동 시점', '센서스', '센서스 합성', '센서스 점검', '센서스 논리', '센서스 구분', '센서스 노출', '센서스 기억']
+EXCEL = {'요약', '생성', '① 분포 거리', '② 구분 가능성', '③ 모순율', '③ 세트 4 규칙별', '④ 공식 통계', '⑤ 전달 누락', '증상 하위 척도', '언어', '영어 능력', '노동 시점', '센서스'}   # the rest: CSV only
 
 
 def write():

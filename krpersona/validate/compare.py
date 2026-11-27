@@ -24,6 +24,10 @@ def compare(int_path, per_path):
     cut = lambda x, c: np.digitize(x, c)
     R.append(row('건강', 'kr_depression_level', '국민건강영양조사 2022 PHQ-9', ['0–4', '5–9', '10–14', '15–19', '20+'], dist(cut(phq, [5, 10, 15, 20]), d.w[ok], 5), dist(cut(I.phq, [5, 10, 15, 20]), one, 5)))
     R.append(row('건강', 'kr_anxiety_level', '국민건강영양조사 2022 GAD-7', ['0–4', '5–9', '10–14', '15+'], dist(cut(gad, [5, 10, 15]), d.w[ok2], 4), dist(cut(I.gad, [5, 10, 15]), one, 4)))
+    for a, (pos, lo, labs, col) in HM.SUBSCALES.items():     # cognitive-affective / somatic subscales of the same items
+        its = [HM.ITEMS[k] for k in pos]; oks = d[its].notna().all(axis=1); sc = d.loc[oks, its].sum(axis=1)
+        rng_ = [f'{x}–{y}' if x != y else f'{x}' for x, y in zip([0] + lo, [c - 1 for c in lo] + [3 * len(pos)])]
+        R.append(row('건강', a, '국민건강영양조사 2022 ' + ('PHQ-9' if pos[0] < 9 else 'GAD-7') + ' 하위 척도', rng_, dist(cut(sc, lo), d.w[oks], len(labs)), dist(cut(I[col], lo), one, len(labs))))
     ok3 = ok & ok2 & d.general.notna(); ph, ga, gn = d.loc[ok3, it].sum(1), d.loc[ok3, it2].sum(1), d.loc[ok3, 'general']
     mh = lambda p_, g_, gen: np.select([(p_ >= 20) | (g_ >= 15), (p_ >= 10) | (g_ >= 10), (p_ >= 5) | (g_ >= 5), np.isin(gen, [0, 1])], [3, 2, 1, 0], 1)
     R.append(row('건강', 'health_mental_health', '국민건강영양조사 2022(규칙)', ['Thriving', 'Stable', 'Struggling', 'In crisis'], dist(mh(ph, ga, gn), d.w[ok3], 4), dist(mh(I.phq, I.gad, I.h_general), one, 4)))

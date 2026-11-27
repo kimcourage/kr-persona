@@ -53,8 +53,8 @@ while sum(len(k) for k in keep) < N:
     df = pd.DataFrame({k: (v if isinstance(v, pd.Categorical) else pd.Categorical(v)) for k, v in out.items()}); df['_cell'] = G.D.cell.to_numpy()
     keep.append(df[ok]); nacc += int(ok.sum()); rep.append(G.repair_hist); log('batch', m, 'accepted', int(ok.sum()), 'repair (rows breaking a fixing rule per round)', G.repair_hist)
     inn = pd.DataFrame({'age': G.D.age.to_numpy(), 'sex': G.D.sex.to_numpy(), 'sido': G.D.sido.to_numpy(), 'k': G.D.k.to_numpy(), 'rel': G.D.rel.to_numpy(), 'hkind': G.D.hkind.to_numpy(), 'income': G.income, 'wage_band': G.wage_band, 'inc4': G.inc4,
-                        'xi_d': G.xi[:, 0], 'xi_a': G.xi[:, 1], 'phq': G.phq, 'gad': G.gad, 'kid_src': G.kid_src, 'n_kids': [len(c) for c in G.kids],
-                        **{'h_' + a: G.hpar[a] for a in ['chronic', 'general', 'smoking', 'alcohol', 'exercise', 'stress', 'xd', 'xa']},
+                        'xi_d': G.xi[:, 0], 'xi_a': G.xi[:, 1], 'phq': G.phq, 'gad': G.gad, **G.sub, 'sig_d': G.sig[:, 0], 'sig_a': G.sig[:, 1], 'kid_src': G.kid_src, 'n_kids': [len(c) for c in G.kids],
+                        **{'h_' + a: G.hpar[a] for a in ['chronic', 'general', 'smoking', 'alcohol', 'exercise', 'stress', 'xd', 'xa', 'xs_d', 'xs_a']},
                         **{'k_' + a: v for a, v in G.kgss_y.items()}, **{'e_' + d: G.eta[:, j] for j, d in enumerate(FACT)}, **{'v_' + str(j): G.vz[:, j] for j in range(10)}})
     keep_int.append(inn[ok])
 P = pd.concat(keep, ignore_index=True).iloc[:N]; INT = pd.concat(keep_int, ignore_index=True).iloc[:N]

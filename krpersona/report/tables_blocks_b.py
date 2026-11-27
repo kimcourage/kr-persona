@@ -27,7 +27,7 @@ IB7 = ['2,000 미만', '2,000–3,500', '3,500–5,000', '5,000–7,000', '7,000
 AB5 = ['61–64', '65–69', '70–74', '75–79', '80+']
 # reference profile for the effect table (a common profile instead of the first level of every parent, so that contrasts of parents in an
 # interaction pair are read at a plausible level of the other parent): man aged 45-54, married, wage worker, etc.; parents not listed: level 0
-REF = dict(sex=0, ag7=3, edu5=3, edu4=2, mar4=1, emp5=0, emp2=0, inc4=1, urban2=0, reg7=0, chronic=0, xd=2, xa=2, general=2, smoking=0, alcohol=2,
+REF = dict(sex=0, ag7=3, edu5=3, edu4=2, mar4=1, emp5=0, emp2=0, inc4=1, urban2=0, reg7=0, chronic=0, xd=2, xa=2, xs_d=2, xs_a=2, general=2, smoking=0, alcohol=2,
            exercise=1, emp_l=0, occ10=3, ind12=1, s17=0, size=2, hh5=3, nemp4=1, metro=0, ib7=3, ab5=0, gh=1)
 
 
@@ -111,9 +111,12 @@ def main():
     F, F8 = load('family_models.pkl'), load('family_models_80.pkl')
     rows, eff = [], []
     # ---------------- health
-    hctx = {a: H['models'][a]['labels'] for a in H['models']}; hctx.update(xd=Q5, xa=Q5)
+    hctx = {a: H['models'][a]['labels'] for a in H['models']}; hctx.update(xd=Q5, xa=Q5, xs_d=Q5, xs_a=Q5)
     for a, m in H['models'].items():
-        rows.append(model_row('건강', a, '국민건강영양조사 2022' + ('' if a == 'chronic' else ' (잠재 점수 5회 대체, 응답자 단위 CV)'), m, H8['models'][a]))
+        st = m.get('sig_test'); st8 = H8['models'][a].get('sig_test')
+        ex = {'신체 특수 요인 부모': ('사용' if st['used'] else '사용하지 않음') + f" (CV 로그우도 없음 {st['cv_without']:.2f}, 있음 {st['cv_with']:.2f})"} if st else None
+        if ex and st8: ex['신체 특수 요인 부모_80'] = '사용' if st8['used'] else '사용하지 않음'
+        rows.append(model_row('건강', a, '국민건강영양조사 2022' + ('' if a == 'chronic' else ' (잠재 점수 5회 대체, 응답자 단위 CV)'), m, H8['models'][a], ex))
         eff += effects('건강', a, m, hctx)
     # ---------------- labour, income
     lab = LI['labor']; inc = LI['income']
@@ -172,11 +175,15 @@ def main():
     # ---------------- health SEM
     s, s8 = H['sem'], H8['sem']; it = []
     for k, name in enumerate(s['items']):
+        kp, kp8 = s.get('kappa', np.zeros(16)), s8.get('kappa', np.zeros(16))
         it.append({'문항': ('PHQ-9 ' if k < 9 else 'GAD-7 ') + str(k + 1 if k < 9 else k - 8), '변수': ('BP_PHQ_' if k < 9 else 'BP_GAD_') + str(k + 1 if k < 9 else k - 8),
-                   '차원': '우울' if k < 9 else '불안', 'lambda': r(s['lam'][k]), 'tau_0|1': r(s['tau'][k, 0]), 'tau_1|2': r(s['tau'][k, 1]), 'tau_2|3': r(s['tau'][k, 2]),
-                   'lambda_80': r(s8['lam'][k]), 'tau_0|1_80': r(s8['tau'][k, 0]), 'tau_1|2_80': r(s8['tau'][k, 1]), 'tau_2|3_80': r(s8['tau'][k, 2])})
+                   '차원': '우울' if k < 9 else '불안', '하위 척도': '신체' if k in s.get('somatic', []) else '인지-정서',
+                   'lambda': r(s['lam'][k]), 'kappa(신체 특수 요인)': r(kp[k]), 'tau_0|1': r(s['tau'][k, 0]), 'tau_1|2': r(s['tau'][k, 1]), 'tau_2|3': r(s['tau'][k, 2]),
+                   'lambda_80': r(s8['lam'][k]), 'kappa_80': r(kp8[k]), 'tau_0|1_80': r(s8['tau'][k, 0]), 'tau_1|2_80': r(s8['tau'][k, 1]), 'tau_2|3_80': r(s8['tau'][k, 2])})
     save(pd.DataFrame(it), 'block_b_health_sem_items.csv')
-    g = [{'항목': c, '우울(xi_D)': r(s['G'][i, 0]), '불안(xi_A)': r(s['G'][i, 1]), '우울_80': r(s8['G'][i, 0]), '불안_80': r(s8['G'][i, 1])} for i, c in enumerate(s['chi'])]
+    g = [{'항목': c, '우울(xi_D)': r(s['G'][i, 0]), '불안(xi_A)': r(s['G'][i, 1]), '우울_80': r(s8['G'][i, 0]), '불안_80': r(s8['G'][i, 1]),
+          '신체_우울(sigma_D)': r(s['G_sig'][i, 0]) if 'G_sig' in s else None, '신체_불안(sigma_A)': r(s['G_sig'][i, 1]) if 'G_sig' in s else None,
+          '신체_우울_80': r(s8['G_sig'][i, 0]) if 'G_sig' in s8 else None, '신체_불안_80': r(s8['G_sig'][i, 1]) if 'G_sig' in s8 else None} for i, c in enumerate(s['chi'])]
     for nm, a, b in [('V (chi가 주어졌을 때 공분산)', s['V'], s8['V']), ('Sigma (신경증 분리 뒤 잔차 공분산)', s['Sigma'], s8['Sigma'])]:
         g.append({'항목': nm + ' 1행', '우울(xi_D)': r(a[0, 0]), '불안(xi_A)': r(a[0, 1]), '우울_80': r(b[0, 0]), '불안_80': r(b[0, 1])})
         g.append({'항목': nm + ' 2행', '우울(xi_D)': r(a[1, 0]), '불안(xi_A)': r(a[1, 1]), '우울_80': r(b[1, 0]), '불안_80': r(b[1, 1])})
@@ -184,6 +191,10 @@ def main():
     g.append({'항목': '원척도 잔차 상관 rho', '우울(xi_D)': r(s['rho_resid']), '불안(xi_A)': None, '우울_80': r(s8['rho_resid']), '불안_80': None})
     g.append({'항목': 'Phi_NN (성격 모형)', '우울(xi_D)': r(s['PhiNN']), '불안(xi_A)': None, '우울_80': r(s8['PhiNN']), '불안_80': None})
     g.append({'항목': 'r_D, r_A (문헌)', '우울(xi_D)': s['r'][0], '불안(xi_A)': s['r'][1], '우울_80': s8['r'][0], '불안_80': s8['r'][1]})
+    if 'V_sig' in s:
+        g.append({'항목': 'V_sigma (chi가 주어졌을 때 신체 특수 요인 분산, 대각)', '신체_우울(sigma_D)': r(s['V_sig'][0, 0]), '신체_불안(sigma_A)': r(s['V_sig'][1, 1]),
+                  '신체_우울_80': r(s8['V_sig'][0, 0]) if 'V_sig' in s8 else None, '신체_불안_80': r(s8['V_sig'][1, 1]) if 'V_sig' in s8 else None})
+        g.append({'항목': '가중 로그우도 / 모수 수', '우울(xi_D)': r(s['loglik']), '불안(xi_A)': s['n_par'], '우울_80': r(s8['loglik']) if 'loglik' in s8 else None, '불안_80': s8.get('n_par')})
     g.append({'항목': 'n', '우울(xi_D)': s['n'], '불안(xi_A)': None, '우울_80': s8['n'], '불안_80': None})
     save(pd.DataFrame(g), 'block_b_health_sem_gamma.csv')
     # ---------------- income cut points

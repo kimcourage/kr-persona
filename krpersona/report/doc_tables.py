@@ -21,7 +21,7 @@ from krpersona.generate.assign import build, SCHWARTZ
 from krpersona.generate import masks as MK
 from krpersona.generate.generator import KR_ADDED, DERIVED, Gen4
 from krpersona.generate.base import Gen0
-from krpersona.blocks import values as VM
+from krpersona.blocks import values as VM, health as HMm
 
 OUT = paths.ROOT / 'docs' / 'tables'
 
@@ -68,7 +68,7 @@ def attributes():
             how = '(3) 잠재 점수: 가치'; src = 'KGSS 2021 PVQ 문항'
         elif a in VM.VAL_STAR:
             how = '(3) 잠재 점수: 가치 문항'; src = 'KGSS 2021 PVQ 문항(가치 잠재 점수에서)'
-        elif new and a in ('kr_depression_level', 'kr_anxiety_level'):
+        elif new and a in ('kr_depression_level', 'kr_anxiety_level', *HMm.SUBSCALES):
             how = '(4) 조사 추정'; src = '국민건강영양조사 2022(PHQ-9, GAD-7)'
         elif new or a in kgss_attrs and a not in rows:
             how = '(4) 조사 추정'; src = '한국종합사회조사(KGSS)'

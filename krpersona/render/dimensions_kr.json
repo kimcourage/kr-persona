@@ -22131,6 +22131,60 @@
    "defaultValue": null
   },
   {
+   "id": "kr_depression_cogaff_level",
+   "label": "Depressive symptoms, mood and thinking (PHQ-9 cognitive-affective)",
+   "category": "Health: Mental",
+   "description": "Cognitive-affective depressive symptoms over the past 2 weeks (PHQ-9 items 1, 2, 6-9: little interest or pleasure, feeling down, feeling like a failure, trouble concentrating, slowed or restless movement, thoughts of being better off dead). Bands at the same average item score as the PHQ-9 total bands",
+   "values": [
+    "Minimal",
+    "Mild",
+    "Moderate",
+    "Moderately severe",
+    "Severe"
+   ],
+   "defaultValue": null
+  },
+  {
+   "id": "kr_depression_somatic_level",
+   "label": "Depressive symptoms, sleep, energy and appetite (PHQ-9 somatic)",
+   "category": "Health: Mental",
+   "description": "Somatic depressive symptoms over the past 2 weeks (PHQ-9 items 3-5: trouble sleeping or sleeping too much, feeling tired, poor appetite or overeating). Bands at the same average item score as the PHQ-9 total bands",
+   "values": [
+    "Minimal",
+    "Mild",
+    "Moderate",
+    "Moderately severe",
+    "Severe"
+   ],
+   "defaultValue": null
+  },
+  {
+   "id": "kr_anxiety_cogemo_level",
+   "label": "Anxiety symptoms, worry and fear (GAD-7 cognitive-emotional)",
+   "category": "Health: Mental",
+   "description": "Cognitive-emotional anxiety symptoms over the past 2 weeks (GAD-7 items 1-3 and 7: feeling nervous or on edge, not being able to stop or control worrying, worrying too much, feeling afraid something awful might happen). Bands at the same average item score as the GAD-7 total bands",
+   "values": [
+    "Minimal",
+    "Mild",
+    "Moderate",
+    "Severe"
+   ],
+   "defaultValue": null
+  },
+  {
+   "id": "kr_anxiety_somatic_level",
+   "label": "Anxiety symptoms, tension and restlessness (GAD-7 somatic)",
+   "category": "Health: Mental",
+   "description": "Somatic and tension anxiety symptoms over the past 2 weeks (GAD-7 items 4-6: trouble relaxing, being so restless it is hard to sit still, becoming easily annoyed or irritable). Bands at the same average item score as the GAD-7 total bands",
+   "values": [
+    "Minimal",
+    "Mild",
+    "Moderate",
+    "Severe"
+   ],
+   "defaultValue": null
+  },
+  {
    "id": "kr_subjective_class",
    "label": "Subjective social class",
    "category": "Demographic: Core",

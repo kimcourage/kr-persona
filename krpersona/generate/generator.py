@@ -103,7 +103,7 @@ class Base4(Base):
 
 class Gen4(Gen0):
     def __init__(self, sh, sp, seed=0, switch_on=True):
-        self.rng = np.random.default_rng(seed)
+        self.rng = np.random.default_rng(seed); self.rng_sig = np.random.default_rng([seed, 38])   # second stream: health somatic factors
         self.rows, K0, PH, self.ids, self.emit = build()
         self.K = set(K0) | set(SCHWARTZ) | set(VM.VAL_STAR) | set(KR_ADDED)
         self.PH = []; self.PH0 = PH; self.on = switch_on
@@ -116,7 +116,8 @@ class Gen4(Gen0):
         self.HM = pickle.load(open(M(f'health_models{X}.pkl'), 'rb')); self.LI = pickle.load(open(M(f'labor_income_models{X}.pkl'), 'rb'))
         self.KG = pickle.load(open(M(f'kgss_models{X}.pkl'), 'rb')); self.FM = pickle.load(open(M(f'family_models{X}.pkl'), 'rb'))
         self.part, self.part_all = KG.census_participation()
-        self.KR_NEW = [a for a in self.KG['order'] if a.startswith('kr_')] + ['kr_depression_level', 'kr_anxiety_level']
+        from krpersona.blocks import health as HMm
+        self.KR_NEW = [a for a in self.KG['order'] if a.startswith('kr_')] + ['kr_depression_level', 'kr_anxiety_level'] + list(HMm.SUBSCALES)
         self.DM = pickle.load(open(M(f'dev_models{X}.pkl'), 'rb'))
         self.NONDEV_VAL, self.NONDEV_NA = nondev_plan(self.V)
         self.repair_on, self.repair_rounds = True, 40
@@ -498,14 +499,23 @@ class Gen4(Gen0):
         chi = np.stack(cols, 1)
         xi = chi @ sem['G'] + np.outer(eta[:, 4] - mu[:, 4], sem['beta_N']) + rng.standard_normal((n, 2)) @ np.linalg.cholesky(sem['Sigma']).T
         self.xi = xi; par['xd'] = np.digitize(xi[:, 0], H['xi_cuts']); par['xa'] = np.digitize(xi[:, 1], H['xi_cuts'])
+        # somatic specific factors (PHQ-9 3-5, GAD-7 4-6): own covariate effects, independent of xi and of neuroticism (assumption).
+        # Drawn from a separate random stream so that every other draw keeps the sequence it had without them.
+        kap = sem.get('kappa', np.zeros(16))
+        sig = chi @ sem['G_sig'] + self.rng_sig.standard_normal((n, 2)) @ np.linalg.cholesky(sem['V_sig']).T if 'G_sig' in sem else np.zeros((n, 2))
+        self.sig = sig; par['xs_d'] = np.digitize(sig[:, 0], H['xi_cuts']); par['xs_a'] = np.digitize(sig[:, 1], H['xi_cuts'])
         for a in ['general', 'smoking', 'alcohol', 'exercise', 'stress']: par[a] = draw(a)
         from krpersona.blocks import health as HMm
         for a in ['chronic', 'general', 'smoking', 'alcohol', 'exercise', 'stress']:
             node, sets, _ = HMm.SETS[a]; self._put(node, [sets[c] for c in par[a]])
-        dim = np.array([0] * 9 + [1] * 7); y = (sem['tau'][None, :, :] < (sem['lam'][None, :] * xi[:, dim] + rng.standard_normal((n, 16)))[:, :, None]).sum(2)
+        dim = np.array([0] * 9 + [1] * 7)
+        y = (sem['tau'][None, :, :] < (sem['lam'][None, :] * xi[:, dim] + kap[None, :] * sig[:, dim] + rng.standard_normal((n, 16)))[:, :, None]).sum(2)
         phq, gad = y[:, :9].sum(1), y[:, 9:].sum(1); self.phq, self.gad = phq, gad
         self.out['kr_depression_level'] = np.array([l for _, l in DEP], dtype=object)[np.digitize(phq, [c for c, _ in DEP[1:]])]
         self.out['kr_anxiety_level'] = np.array([l for _, l in ANX], dtype=object)[np.digitize(gad, [c for c, _ in ANX[1:]])]
+        self.sub = {}   # subscale scores of the same item responses (cognitive-affective / somatic), stored in internal.parquet
+        for a, (score, lab) in HMm.subscale_bands(y).items():
+            self.out[a] = lab; self.sub[HMm.SUBSCALES[a][3]] = score
         good = np.isin(par['general'], [0, 1])
         mh = np.select([(phq >= 20) | (gad >= 15), (phq >= 10) | (gad >= 10), (phq >= 5) | (gad >= 5), good], ['In crisis', 'Struggling', 'Stable', 'Thriving'], 'Stable')
         self._set('health_mental_health', mh.astype(object))

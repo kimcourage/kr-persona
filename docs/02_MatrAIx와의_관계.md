@@ -22,7 +22,7 @@ MatrAIx(https://github.com/MatrAIx-ai/MatrAIx-Persona-8B)는 페르소나를 LLM
 | Worldview: Beliefs | 67 | Skills: Programming | 44 |
 | Expertise: Skills | 64 | 그 밖 30개 분류 | 469 |
 
-1,290개 가운데 1,126개는 `defaultValue`가 있다(예: 성격 하위 요인은 Average, `gender_identity`는 Prefer not to say). 이 값은 아래 렌더러에서 "정보 없음"으로 취급된다. 이 저장소가 출력하는 1,311개는 이 1,290개에 새 한국 속성 21개를 더한 것이다(4.4절).
+1,290개 가운데 1,126개는 `defaultValue`가 있다(예: 성격 하위 요인은 Average, `gender_identity`는 Prefer not to say). 이 값은 아래 렌더러에서 "정보 없음"으로 취급된다. 이 저장소가 출력하는 1,315개는 이 1,290개에 새 한국 속성 25개를 더한 것이다(4.4절).
 
 ### 그래프
 
@@ -176,7 +176,7 @@ hard 규칙을 하나 이상 어긴 페르소나는 한국 문화 Native의 76.3
 | 샘플러 | `persona/synthesis/sampler/sampler.py` | `krpersona/matraix/sampler.py`(`KRSampler`) | 한국 값을 행마다 먼저 고정하고 나머지만 MatrAIx 식으로 추출한다(아래, 7.2절) |
 | 한국 속성이 대상인 MatrAIx 마스크 | `full_dag.json`의 `conditional_masks` | `matraix/classify_masks.py`, `matraix/own_masks.py`, `generate/run.py` | 생성 중 금지 규칙에서 제외하고, 일부는 생성 뒤 거부 검사로 옮긴다 |
 | 출력 범주 | `dimensions.json`의 값 목록 | `mapping/변수대응표.xlsx`(`범주 대응`), `generate/generator.py` | 스키마는 유지하고 MatrAIx 범주가 없는 한국 값을 출력 값으로 사용한다(4.3절) |
-| 속성 목록 파일 | `persona/schema/dimensions.json` | `krpersona/render/dimensions_kr.json` | 1,290개는 순서와 내용이 같고 `cog_assertiveness`의 이름 하나만 바꿨다. 새 한국 속성 21개를 뒤에 덧붙였다 |
+| 속성 목록 파일 | `persona/schema/dimensions.json` | `krpersona/render/dimensions_kr.json` | 1,290개는 순서와 내용이 같고 `cog_assertiveness`의 이름 하나만 바꿨다. 새 한국 속성 25개를 뒤에 덧붙였다 |
 | 렌더러 | `src/matraix/persona_dimension_catalog.py` | `krpersona/render/render.py` | 같은 함수 이름과 출력 형식으로 다시 썼다. 값을 제외하지 않는다 |
 | 프롬프트 생성 | `environment/agents/matraix/agents/persona/templating.py` | `krpersona/render/templating.patch` | import 한 줄을 `krpersona.render`로 변경한다 |
 
@@ -213,7 +213,7 @@ MatrAIx의 값 목록은 변경하지 않는다. 한국 값에 맞는 MatrAIx �
 
 `render/render.py`는 MatrAIx 렌더러와 같은 함수(`collect_dimension_items`, `build_dimension_narrative`, `build_template_context_extras`, `overlay_labels_from_persona_path`)와 같은 출력 형식("### 절", "- 이름: 값")을 사용하며, 다음이 다르다.
 
-1. 값을 제외하지 않는다. MatrAIx 렌더러는 기본값과 같은 값과 "none" 류 값을 빼는데, 한국 페르소나에서 이렇게 제외되는 속성은 페르소나당 평균 670.7개(1,311개 중 51.2%, 최종 표본 `out_on`의 처음 5,000명, `validate/render_check.py`)다. 성격의 Average, 개발 관련 속성의 Not applicable도 정보이므로 모두 기록한다.
+1. 값을 제외하지 않는다. MatrAIx 렌더러는 기본값과 같은 값과 "none" 류 값을 빼는데, 한국 페르소나에서 이렇게 제외되는 속성은 페르소나당 평균 670.7개(1,315개 중 51.0%, 최종 표본 `out_on`의 처음 5,000명, `validate/render_check.py`)다. 성격의 Average, 개발 관련 속성의 Not applicable도 정보이므로 모두 기록한다.
 2. 직접 정의 범주를 포함해 값을 그대로 기록한다.
 3. 빈 값(null)은 생성 오류로 보고 `RenderError`를 발생시킨다.
 4. 절과 순서는 MatrAIx와 같고, 새 분류 `Health: Mental`(새 한국 속성 4개)은 Lifestyle & health에 포함한다.
@@ -227,7 +227,7 @@ MatrAIx의 값 목록은 변경하지 않는다. 한국 값에 맞는 MatrAIx �
 | 구성 요소 | kr-persona 파일 | MatrAIx에서 이것이 대신하는 것 | 문서 |
 |---|---|---|---|
 | 한국 속성 집합 $`K`$(221개)와 생성 방법 배정 | `generate/assign.py`(`build`), `generate/generator.py`(`KR_ADDED`) | 해당 속성의 그래프 추출 | 4.2절 |
-| 새 한국 속성 21개 | `blocks/kgss.py`, `blocks/health.py`, `render/dimensions_kr.json` | 없음 | 4.4절 |
+| 새 한국 속성 25개 | `blocks/kgss.py`, `blocks/health.py`, `render/dimensions_kr.json` | 없음 | 4.4절 |
 | 센서스 기본 집단(순차 CART)과 페르소나 추출 | `census/*`, `generate/base.py`(`Base`), `generate/generator.py`(`Base4`) | 뿌리 노드 86개의 독립 추출과 그 아래 인구 속성 | 5장 |
 | 조사 자료 블록 모형(성격, 가치, 건강, 노동, 소득, KGSS, 가족, 개발자 여부) | `blocks/*.py` | 해당 속성의 그래프 추출 | 6장 |
 | 규칙 속성과 범주 대응 | `generate/base.py`(`Gen0.make`), `generate/generator.py`(`Gen4.make`) | 해당 속성의 그래프 추출 | 4장, 7장 |
@@ -247,13 +247,13 @@ MatrAIx의 값 목록은 변경하지 않는다. 한국 값에 맞는 MatrAIx �
 
 | 파일 | 내용 |
 |---|---|
-| `personas.parquet` | `persona_id`(`krp-<시드>-<일곱 자리 번호>`)와 출력 속성 1,311개(문자열 범주). MatrAIx 속성을 생성하지 않는 실행(`off`)에서는 한국 속성 242개만 있다 |
+| `personas.parquet` | `persona_id`(`krp-<시드>-<일곱 자리 번호>`)와 출력 속성 1,315개(문자열 범주). MatrAIx 속성을 생성하지 않는 실행(`off`)에서는 한국 속성 246개만 있다 |
 | `internal.parquet` | 정확한 나이, 시도, 가구원 수, 소득 금액, 잠재 점수 등 내부 값. 공개하지 않는다 |
 | `personas_matraix.parquet` | MatrAIx `UNIFIED_SCHEMA` 형식 |
 | `persona_codes.schema.json` | `AttributeCodec.from_codes_schema`가 참조하는 열 목록(1,290개 속성과 MatrAIx 값 목록) |
 | `stats.json` | 시도 수, 통과율, 위반 수, 재추출 기록, 상수 |
 
-`personas_matraix.parquet`은 MatrAIx의 `AttributeCodec`으로 생성한다. `source`는 `kr_persona`, `source_record_id`는 `persona_id`이고, `attributes`에는 MatrAIx 속성 1,290개의 4비트 코드가 들어간다. MatrAIx 값 목록에 없는 값은 `attribute_overrides`에 문자열로, 값이 없는 속성은 `null_bitmap`에 적힌다. `has_description`은 거짓이고 `descriptions`, `grounding`, `metadata_json`은 비어 있다. `AttributeCodec`은 열이 정확히 1,290개라고 가정하므로 새 한국 속성 21개는 이 파일에 없고 `personas.parquet`에만 있다. `off` 실행에서는 MatrAIx 속성 1,069개가 모두 null이다. 이 파일은 MatrAIx의 공개 자료 도구(예: `AttributeCodec.decode_row`)로 디코딩할 수 있고, 한국 범주는 `attribute_overrides`로 전달된다.
+`personas_matraix.parquet`은 MatrAIx의 `AttributeCodec`으로 생성한다. `source`는 `kr_persona`, `source_record_id`는 `persona_id`이고, `attributes`에는 MatrAIx 속성 1,290개의 4비트 코드가 들어간다. MatrAIx 값 목록에 없는 값은 `attribute_overrides`에 문자열로, 값이 없는 속성은 `null_bitmap`에 적힌다. `has_description`은 거짓이고 `descriptions`, `grounding`, `metadata_json`은 비어 있다. `AttributeCodec`은 열이 정확히 1,290개라고 가정하므로 새 한국 속성 25개는 이 파일에 없고 `personas.parquet`에만 있다. `off` 실행에서는 MatrAIx 속성 1,069개가 모두 null이다. 이 파일은 MatrAIx의 공개 자료 도구(예: `AttributeCodec.decode_row`)로 디코딩할 수 있고, 한국 범주는 `attribute_overrides`로 전달된다.
 
 ## 2.6 라이선스와 인용
 
@@ -263,4 +263,4 @@ MatrAIx는 MIT 라이선스(`LICENSE`, "Copyright (c) 2026 MatrAIx")로 배포�
 
 한국 자료로 추정한 생성용 모형과 CART 기반 가상 인구 기본 집단은 `bundle/`에 포함한다. 원자료는 포함하지 않으며, 재추정과 검증에 필요한 자료의 준비 방법은 3장에 설명한다.
 
-이 저장소의 결과를 사용하는 연구는 MatrAIx도 인용해야 한다. 출력 속성 1,311개 가운데 1,069개는 MatrAIx 그래프에서 추출하고, 나머지도 MatrAIx의 속성 정의와 범주를 따르기 때문이다. 인용 형식은 2.1절의 BibTeX이다.
+이 저장소의 결과를 사용하는 연구는 MatrAIx도 인용해야 한다. 출력 속성 1,315개 가운데 1,069개는 MatrAIx 그래프에서 추출하고, 나머지도 MatrAIx의 속성 정의와 범주를 따르기 때문이다. 인용 형식은 2.1절의 BibTeX이다.

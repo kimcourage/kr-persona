@@ -14,7 +14,7 @@
 기본 속성,urbanicity,인구주택총조사,"동읍면부구분코드, 행정구역시도코드","동부, 그 밖의 시도",Suburban,Suburban,
 기본 속성,urbanicity,인구주택총조사,"동읍면부구분코드, 행정구역시도코드",읍부,Small town,Small town,
 기본 속성,urbanicity,인구주택총조사,"동읍면부구분코드, 행정구역시도코드",면부,Rural,Rural,
-기본 속성,highest_education,인구주택총조사,교육정도코드 × 수학구분코드,1 받지 않음,No formal,No formal,미졸업=재학·휴학·중퇴·수료. Vocational / cert는 생성하지 않음
+기본 속성,highest_education,인구주택총조사,교육정도코드 × 수학구분코드,1 받지 않음,No formal,No formal,"미졸업=재학, 휴학, 중퇴, 수료. Vocational / cert는 생성하지 않음"
 기본 속성,highest_education,인구주택총조사,교육정도코드 × 수학구분코드,2 초등학교 졸업,Primary,Primary,
 기본 속성,highest_education,인구주택총조사,교육정도코드 × 수학구분코드,2 초등학교 미졸업,No formal,No formal,
 기본 속성,highest_education,인구주택총조사,교육정도코드 × 수학구분코드,3 중학교 졸업,Secondary,Secondary,
@@ -32,7 +32,7 @@
 기본 속성,demo_marital_status,인구주택총조사,혼인상태코드,2 배우자 있음,Married,Married,
 기본 속성,demo_marital_status,인구주택총조사,혼인상태코드,3 사별,Widowed,Widowed,
 기본 속성,demo_marital_status,인구주택총조사,혼인상태코드,4 이혼,Divorced,Divorced,
-기본 속성,demo_employment_status,인구주택총조사,경제활동상태코드 × 종사상지위코드 × 수학구분 × 연령,"주로 일함 또는 일시휴직, 임금근로자",Full-time,Full-time,센서스에 근로시간·구직 여부가 없어 근사(가정). 결혼전취업유무·경력단절유무는 결혼 경험 여자만 응답(60세 이상 비취업 여자의 98.5%). 경력단절유무는 결혼전취업 있음인 경우만
+기본 속성,demo_employment_status,인구주택총조사,경제활동상태코드 × 종사상지위코드 × 수학구분 × 연령,"주로 일함 또는 일시휴직, 임금근로자",Full-time,Full-time,"센서스에 근로시간, 구직 여부가 없어 근사(가정). 결혼전취업유무, 경력단절유무는 결혼 경험 여성만 응답(60세 이상 비취업 여성의 98.5%). 경력단절유무는 결혼전취업 있음인 경우만"
 기본 속성,demo_employment_status,인구주택총조사,경제활동상태코드 × 종사상지위코드 × 수학구분 × 연령,"틈틈이 일함, 임금근로자",Part-time,Part-time,
 기본 속성,demo_employment_status,인구주택총조사,경제활동상태코드 × 종사상지위코드 × 수학구분 × 연령,"일함, 고용원 있는/없는 자영업자","{Self-employed, Gig / freelance}","{Self-employed, Gig / freelance}",
 기본 속성,demo_employment_status,인구주택총조사,경제활동상태코드 × 종사상지위코드 × 수학구분 × 연령,"일함, 무급가족종사자",Unpaid family worker (직접 정의),Self-employed,
@@ -85,7 +85,7 @@
 기본 속성,domain,인구주택총조사,산업대분류코드,R 예술·스포츠·여가,Arts & Humanities,Arts & Humanities,
 기본 속성,domain,인구주택총조사,산업대분류코드,S 협회·수리·개인서비스,"{Skilled Trades, Hospitality}","{Skilled Trades, Hospitality}",
 기본 속성,domain,인구주택총조사,산업대분류코드,Z 비경제활동,해당 없음,해당 없음,
-기본 속성,role_function,인구주택총조사,직업대분류코드 × 산업대분류코드,1 관리자,Executive,Executive,"직접 정의 범주는 프로필에 그대로 쓰고, MatrAIx 연결에는 조건용 범주를 씀"
+기본 속성,role_function,인구주택총조사,직업대분류코드 × 산업대분류코드,1 관리자,Executive,Executive,"직접 정의 범주는 프로필에 그대로 사용하며, MatrAIx 연결에는 조건용 범주를 적용"
 기본 속성,role_function,인구주택총조사,직업대분류코드 × 산업대분류코드,"2 전문가, 산업 P",Teaching,Teaching,
 기본 속성,role_function,인구주택총조사,직업대분류코드 × 산업대분류코드,"2 전문가, 산업 Q",Clinical,Clinical,
 기본 속성,role_function,인구주택총조사,직업대분류코드 × 산업대분류코드,"2 전문가, 산업 J",Engineering,Engineering,
@@ -108,25 +108,25 @@
 기본 속성,years_experience,인구주택총조사,현직업근무년수코드(하한),6 10–15년,하한 10년,하한 10년,
 기본 속성,years_experience,인구주택총조사,현직업근무년수코드(하한),7 15–20년,하한 15년,하한 15년,
 기본 속성,years_experience,인구주택총조사,현직업근무년수코드(하한),8 20년 이상,하한 20년,하한 20년,
-기본 속성,demo_relationship_length,인구주택총조사,"혼인상태코드, 초혼연령코드(5세 구간), 만연령","배우자 있음, 만연령−초혼연령 < 1년",Under 1 year,Under 1 year,결혼 연수=만연령−초혼연령. 초혼연령은 5세 구간이므로 구간 안에서 균등하게 뽑아 계산(초혼연령 ≤ 만연령). 재혼자도 첫 결혼부터 계산되어 길게 나옴(가정). 미혼의 연애 기간은 MatrAIx 확률
+기본 속성,demo_relationship_length,인구주택총조사,"혼인상태코드, 초혼연령코드(5세 구간), 만연령","배우자 있음, 만연령−초혼연령 < 1년",Under 1 year,Under 1 year,결혼 연수=만연령−초혼연령. 초혼연령은 5세 구간 내에서 균등 추출하여 계산한다(초혼연령 ≤ 만연령). 재혼자도 첫 결혼 시점을 기준으로 계산하므로 현재 결혼 기간보다 길게 산출될 수 있다(가정). 미혼자의 연애 기간에는 MatrAIx 확률을 적용한다.
 기본 속성,demo_relationship_length,인구주택총조사,"혼인상태코드, 초혼연령코드(5세 구간), 만연령",1–5년,1-5 years,1-5 years,
 기본 속성,demo_relationship_length,인구주택총조사,"혼인상태코드, 초혼연령코드(5세 구간), 만연령",5–15년,5-15 years,5-15 years,
 기본 속성,demo_relationship_length,인구주택총조사,"혼인상태코드, 초혼연령코드(5세 구간), 만연령",15년 이상,15+ years,15+ years,
 기본 속성,demo_relationship_length,인구주택총조사,"혼인상태코드, 초혼연령코드(5세 구간), 만연령",사별·이혼,Not in one,Not in one,
 기본 속성,demo_relationship_length,인구주택총조사,"혼인상태코드, 초혼연령코드(5세 구간), 만연령",미혼 중 Single,Not in one,Not in one,
 기본 속성,demo_relationship_length,인구주택총조사,"혼인상태코드, 초혼연령코드(5세 구간), 만연령",미혼 중 In a relationship·Engaged,"{Under 1 year, 1-5 years, 5-15 years}","{Under 1 year, 1-5 years, 5-15 years}",
-기본 속성,lifex_geographic_mobility,인구주택총조사,"출생지구분코드, 출생지_타행정구역시도코드, 5년전·1년전 거주지 구분코드와 시도, 행정구역시도코드",1년전 또는 5년전 거주지 5(북한·외국),Moved internationally,Moved internationally,출생지와 현재 거주지 비교라 중간 이동은 5년 안만 반영(가정). Serial relocator는 생성하지 않음. 출생지 4(북한·외국)는 목표 모집단에서 제외됨
+기본 속성,lifex_geographic_mobility,인구주택총조사,"출생지구분코드, 출생지_타행정구역시도코드, 5년전·1년전 거주지 구분코드와 시도, 행정구역시도코드",1년전 또는 5년전 거주지 5(북한·외국),Moved internationally,Moved internationally,"출생지와 현재 거주지 비교라 중간 이동은 5년 안만 반영(가정). Serial relocator는 생성하지 않음. 출생지 4(북한, 외국)는 목표 모집단에서 제외됨"
 기본 속성,lifex_geographic_mobility,인구주택총조사,"출생지구분코드, 출생지_타행정구역시도코드, 5년전·1년전 거주지 구분코드와 시도, 행정구역시도코드","출생지 3(다른 시군구), 출생 시도 ≠ 현재 시도",Moved nationally,Moved nationally,
 기본 속성,lifex_geographic_mobility,인구주택총조사,"출생지구분코드, 출생지_타행정구역시도코드, 5년전·1년전 거주지 구분코드와 시도, 행정구역시도코드","출생지 3, 출생 시도 = 현재 시도",Moved within region,Moved within region,
 기본 속성,lifex_geographic_mobility,인구주택총조사,"출생지구분코드, 출생지_타행정구역시도코드, 5년전·1년전 거주지 구분코드와 시도, 행정구역시도코드","출생지 1·2(같은 시군구), 5년전 거주지 4(다른 시군구)이고 그 시도 ≠ 현재 시도",Moved nationally,Moved nationally,
 기본 속성,lifex_geographic_mobility,인구주택총조사,"출생지구분코드, 출생지_타행정구역시도코드, 5년전·1년전 거주지 구분코드와 시도, 행정구역시도코드","출생지 1·2, 5년전 거주지 4이고 같은 시도",Moved within region,Moved within region,
 기본 속성,lifex_geographic_mobility,인구주택총조사,"출생지구분코드, 출생지_타행정구역시도코드, 5년전·1년전 거주지 구분코드와 시도, 행정구역시도코드","출생지 1·2, 5년전 거주지 2·3",Never left hometown,Never left hometown,
-기본 속성,lstyle_pet_ownership,인구주택총조사(가구),"반려동물유무, 반려동물_개유무, 반려동물_고양이유무, 반려동물_기타유무",개만,Dog,Dog,가구 단위 값을 가구원 모두에게 줌. 같은 종류 여러 마리는 구분할 수 없어 Dog·Cat으로 남음(가정)
+기본 속성,lstyle_pet_ownership,인구주택총조사(가구),"반려동물유무, 반려동물_개유무, 반려동물_고양이유무, 반려동물_기타유무",개만,Dog,Dog,가구 단위 값을 모든 가구원에게 부여. 동일한 종류의 여러 개체는 구분할 수 없어 Dog 또는 Cat으로 분류(가정)
 기본 속성,lstyle_pet_ownership,인구주택총조사(가구),"반려동물유무, 반려동물_개유무, 반려동물_고양이유무, 반려동물_기타유무",고양이만,Cat,Cat,
 기본 속성,lstyle_pet_ownership,인구주택총조사(가구),"반려동물유무, 반려동물_개유무, 반려동물_고양이유무, 반려동물_기타유무",기타만,Other,Other,
 기본 속성,lstyle_pet_ownership,인구주택총조사(가구),"반려동물유무, 반려동물_개유무, 반려동물_고양이유무, 반려동물_기타유무",두 종류 이상,Multiple pets,Multiple pets,
 기본 속성,lstyle_pet_ownership,인구주택총조사(가구),"반려동물유무, 반려동물_개유무, 반려동물_고양이유무, 반려동물_기타유무",반려동물 없음,None,None,
-기본 속성,demo_driver_status,인구주택총조사(인구+가구),"교통수단_승용차및소형승합차·트럭_이용여부, 통근통학구분코드, 자동차주차장소_자동차보유여부",통근·통학에 승용차 또는 트럭 이용,Daily driver,Daily driver,"근사(가정): 승용차 이용에 동승이 섞이고, 면허 여부는 센서스에 없음. { } 안은 MatrAIx 확률. Cannot drive는 생성하지 않음"
+기본 속성,demo_driver_status,인구주택총조사(인구+가구),"교통수단_승용차및소형승합차·트럭_이용여부, 통근통학구분코드, 자동차주차장소_자동차보유여부",통근·통학에 승용차 또는 트럭 이용,Daily driver,Daily driver,"근사(가정): 승용차 이용에 동승자가 포함되며, 면허 여부는 센서스에 없음. { } 안은 MatrAIx 확률. Cannot drive는 생성하지 않음"
 기본 속성,demo_driver_status,인구주택총조사(인구+가구),"교통수단_승용차및소형승합차·트럭_이용여부, 통근통학구분코드, 자동차주차장소_자동차보유여부","가구에 자동차 있음, 통근·통학에 차 안 씀 또는 비통근","{Occasional driver, Licensed, rarely drives, Non-driver}","{Occasional driver, Licensed, rarely drives, Non-driver}",
 기본 속성,demo_driver_status,인구주택총조사(인구+가구),"교통수단_승용차및소형승합차·트럭_이용여부, 통근통학구분코드, 자동차주차장소_자동차보유여부","가구에 자동차 없음, 통근·통학에 차 안 씀","{Licensed, rarely drives, Non-driver}","{Licensed, rarely drives, Non-driver}",
 노동 블록,company_size,지역별고용조사,"직장종사자규모코드, 산업, 종사상지위",고용원 없는 자영업자,Solo / freelance,Solo / freelance,"한국 조사 구간을 그대로 출력. Academia, NGO는 생성하지 않음"
@@ -153,7 +153,7 @@
 건강 블록,health_general_health,국민건강영양조사,D_1_1,2 좋음,Good,Good,
 건강 블록,health_general_health,국민건강영양조사,D_1_1,3 보통,Fair,Fair,
 건강 블록,health_general_health,국민건강영양조사,D_1_1,"4 나쁨, 5 매우 나쁨",Poor,Poor,
-건강 블록,health_chronic_condition,국민건강영양조사,"DI1_dg, DI2_dg, DE1_dg, DJ4_dg, DN1_dg",진단 0개,None,None,2022 공개 파일에는 고혈압·이상지질혈증·당뇨·천식·콩팥병만 있음. Undiagnosed concerns는 생성하지 않음
+건강 블록,health_chronic_condition,국민건강영양조사,"DI1_dg, DI2_dg, DE1_dg, DJ4_dg, DN1_dg",진단 0개,None,None,"2022 공개 파일에는 고혈압, 이상지질혈증, 당뇨, 천식, 콩팥병만 있음. Undiagnosed concerns는 생성하지 않음"
 건강 블록,health_chronic_condition,국민건강영양조사,"DI1_dg, DI2_dg, DE1_dg, DJ4_dg, DN1_dg",진단 1개,Managed,Managed,
 건강 블록,health_chronic_condition,국민건강영양조사,"DI1_dg, DI2_dg, DE1_dg, DJ4_dg, DN1_dg",진단 2개 이상,Multiple,Multiple,
 건강 블록,health_stress_level,국민건강영양조사,BP1,1 대단히 많이 느낀다,Very high,Very high,
@@ -169,7 +169,7 @@
 건강 블록,lstyle_alcohol_use,국민건강영양조사,"BD1, BD1_11","3 월 1회, 4 월 2–4회",Socially,Socially,
 건강 블록,lstyle_alcohol_use,국민건강영양조사,"BD1, BD1_11",5 주 2–3회,Regularly,Regularly,
 건강 블록,lstyle_alcohol_use,국민건강영양조사,"BD1, BD1_11",6 주 4회 이상,Heavily,Heavily,
-건강 블록,lstyle_exercise_freq,국민건강영양조사,BE3_31(1주일간 걷기 일수),8 7일,Daily,Daily,걷기로 근사(가정). 대안: 중·고강도 신체활동 일수
+건강 블록,lstyle_exercise_freq,국민건강영양조사,BE3_31(1주일간 걷기 일수),8 7일,Daily,Daily,걷기로 근사(가정). 대안: 중강도 및 고강도 신체활동 일수
 건강 블록,lstyle_exercise_freq,국민건강영양조사,BE3_31(1주일간 걷기 일수),3–7 2–6일,Weekly,Weekly,
 건강 블록,lstyle_exercise_freq,국민건강영양조사,BE3_31(1주일간 걷기 일수),2 1일,Monthly,Monthly,
 건강 블록,lstyle_exercise_freq,국민건강영양조사,BE3_31(1주일간 걷기 일수),1 전혀 안 함,"{Rarely, Never}","{Rarely, Never}",
@@ -187,6 +187,24 @@
 건강 블록,kr_anxiety_level (새 속성),국민건강영양조사,mh_GAD_S,5–9,Mild,Mild,
 건강 블록,kr_anxiety_level (새 속성),국민건강영양조사,mh_GAD_S,10–14,Moderate,Moderate,
 건강 블록,kr_anxiety_level (새 속성),국민건강영양조사,mh_GAD_S,15–21,Severe,Severe,
+건강 블록,kr_depression_cogaff_level (새 속성),국민건강영양조사,"BP_PHQ_1, 2, 6, 7, 8, 9 합(0–18)",0–3,Minimal,Minimal,"하위 척도 문항 평균이 PHQ-9 총점 경계의 문항 평균(5/9, 10/9, 15/9, 20/9)에 이르는 점수(가정). 문항: 흥미 상실, 우울감, 자기 비하, 집중 곤란, 거동 변화, 자해 생각"
+건강 블록,kr_depression_cogaff_level (새 속성),국민건강영양조사,"BP_PHQ_1, 2, 6, 7, 8, 9 합(0–18)",4–6,Mild,Mild,
+건강 블록,kr_depression_cogaff_level (새 속성),국민건강영양조사,"BP_PHQ_1, 2, 6, 7, 8, 9 합(0–18)",7–9,Moderate,Moderate,
+건강 블록,kr_depression_cogaff_level (새 속성),국민건강영양조사,"BP_PHQ_1, 2, 6, 7, 8, 9 합(0–18)",10–13,Moderately severe,Moderately severe,
+건강 블록,kr_depression_cogaff_level (새 속성),국민건강영양조사,"BP_PHQ_1, 2, 6, 7, 8, 9 합(0–18)",14–18,Severe,Severe,
+건강 블록,kr_depression_somatic_level (새 속성),국민건강영양조사,"BP_PHQ_3, 4, 5 합(0–9)",0–1,Minimal,Minimal,"같은 규칙(가정). 문항: 수면, 피곤감, 식욕"
+건강 블록,kr_depression_somatic_level (새 속성),국민건강영양조사,"BP_PHQ_3, 4, 5 합(0–9)",2–3,Mild,Mild,
+건강 블록,kr_depression_somatic_level (새 속성),국민건강영양조사,"BP_PHQ_3, 4, 5 합(0–9)",4,Moderate,Moderate,
+건강 블록,kr_depression_somatic_level (새 속성),국민건강영양조사,"BP_PHQ_3, 4, 5 합(0–9)",5–6,Moderately severe,Moderately severe,
+건강 블록,kr_depression_somatic_level (새 속성),국민건강영양조사,"BP_PHQ_3, 4, 5 합(0–9)",7–9,Severe,Severe,
+건강 블록,kr_anxiety_cogemo_level (새 속성),국민건강영양조사,"BP_GAD_1, 2, 3, 7 합(0–12)",0–2,Minimal,Minimal,"하위 척도 문항 평균이 GAD-7 총점 경계의 문항 평균(5/7, 10/7, 15/7)에 이르는 점수(가정). 문항: 초조와 불안, 걱정 조절 불가, 과도한 걱정, 두려움"
+건강 블록,kr_anxiety_cogemo_level (새 속성),국민건강영양조사,"BP_GAD_1, 2, 3, 7 합(0–12)",3–5,Mild,Mild,
+건강 블록,kr_anxiety_cogemo_level (새 속성),국민건강영양조사,"BP_GAD_1, 2, 3, 7 합(0–12)",6–8,Moderate,Moderate,
+건강 블록,kr_anxiety_cogemo_level (새 속성),국민건강영양조사,"BP_GAD_1, 2, 3, 7 합(0–12)",9–12,Severe,Severe,
+건강 블록,kr_anxiety_somatic_level (새 속성),국민건강영양조사,"BP_GAD_4, 5, 6 합(0–9)",0–2,Minimal,Minimal,"같은 규칙(가정). 문항: 편하게 있기 어려움, 안절부절, 짜증"
+건강 블록,kr_anxiety_somatic_level (새 속성),국민건강영양조사,"BP_GAD_4, 5, 6 합(0–9)",3–4,Mild,Mild,
+건강 블록,kr_anxiety_somatic_level (새 속성),국민건강영양조사,"BP_GAD_4, 5, 6 합(0–9)",5–6,Moderate,Moderate,
+건강 블록,kr_anxiety_somatic_level (새 속성),국민건강영양조사,"BP_GAD_4, 5, 6 합(0–9)",7–9,Severe,Severe,
 건강 블록,health_sleep_quality,국민건강영양조사,BP16_1(수면 시간),—,MatrAIx에 맡김,MatrAIx에 맡김,수면 시간은 수면의 질과 다른 개념이라 대응하지 않음
 태도/가치관/사회인식 블록,demo_religion_affiliation,KGSS,RELIG,"1 불교, 6 SGI",Buddhist,Buddhist,
 태도/가치관/사회인식 블록,demo_religion_affiliation,KGSS,RELIG,5 원불교,Won Buddhist (직접 정의),Buddhist,
@@ -221,7 +239,7 @@
 태도/가치관/사회인식 블록,risk_tolerance,KGSS,MORERISK,"3 다소 동의, 4 중립",Balanced,Balanced,
 태도/가치관/사회인식 블록,risk_tolerance,KGSS,MORERISK,5 다소 반대,Cautious,Cautious,
 태도/가치관/사회인식 블록,risk_tolerance,KGSS,MORERISK,"6 반대, 7 매우 반대",Risk-averse,Risk-averse,
-태도/가치관/사회인식 블록,dospert_financial_risk_tolerance,KGSS,HIGHRTRN,1 매우 동의,Very high,Very high,상대 척도이므로 MatrAIx 기본 분포 비율에 맞춰 점수 분위로 자르는 대안 가능
+태도/가치관/사회인식 블록,dospert_financial_risk_tolerance,KGSS,HIGHRTRN,1 매우 동의,Very high,Very high,상대 척도이므로 MatrAIx 기본 분포 비율에 맞춰 점수 분위로 구분하는 대안 가능
 태도/가치관/사회인식 블록,dospert_financial_risk_tolerance,KGSS,HIGHRTRN,2 동의,High,High,
 태도/가치관/사회인식 블록,dospert_financial_risk_tolerance,KGSS,HIGHRTRN,"3 다소 동의, 4 중립",Average,Average,
 태도/가치관/사회인식 블록,dospert_financial_risk_tolerance,KGSS,HIGHRTRN,5 다소 반대,Low,Low,
@@ -254,7 +272,7 @@
 태도/가치관/사회인식 블록,lifex_travel_breadth,KGSS,"TRVLCN, TRVLJP, TRVLTW, TRVLSEA, TRVLEUR, TRVLNAM",0개 지역,Never left country,Never left country,"Lived abroad, Global nomad는 생성하지 않음"
 태도/가치관/사회인식 블록,lifex_travel_breadth,KGSS,"TRVLCN, TRVLJP, TRVLTW, TRVLSEA, TRVLEUR, TRVLNAM",1–2개 지역,A few countries,A few countries,
 태도/가치관/사회인식 블록,lifex_travel_breadth,KGSS,"TRVLCN, TRVLJP, TRVLTW, TRVLSEA, TRVLEUR, TRVLNAM",3개 지역 이상,Well-traveled,Well-traveled,
-태도/가치관/사회인식 블록,lstyle_volunteering,KGSS,VOLUN12M,1 주 1회 이상,"{Daily, Weekly}","{Daily, Weekly}","2023년 문항. 센서스 사회활동_사회분야단체와 같은 해 조사된 KGSS 문항이 없어 2단계 규칙(가정): KGSS로 P(봉사함|배경)를 추정하고, 센서스 참여자는 봉사함으로 두고 빈도만 KGSS 봉사자 분포에서 뽑음. 비참여자의 봉사 확률은 (P(봉사함|배경)−P(참여|배경))/(1−P(참여|배경))로 낮춰 전체 비율을 맞춤"
+태도/가치관/사회인식 블록,lstyle_volunteering,KGSS,VOLUN12M,1 주 1회 이상,"{Daily, Weekly}","{Daily, Weekly}","2023년 문항. 센서스 사회활동_사회분야단체와 동일 연도에 조사된 KGSS 문항이 없어 2단계 규칙을 적용한다(가정). KGSS에서 P(봉사함|배경)를 추정하고, 센서스 참여자는 봉사자로 설정한 뒤 빈도를 KGSS 봉사자 분포에서 추출한다. 비참여자의 봉사 확률은 (P(봉사함|배경)−P(참여|배경))/(1−P(참여|배경))로 조정하여 전체 비율을 일치시킨다."
 태도/가치관/사회인식 블록,lstyle_volunteering,KGSS,VOLUN12M,2 월 1회 이상,Monthly,Monthly,
 태도/가치관/사회인식 블록,lstyle_volunteering,KGSS,VOLUN12M,"3 3개월 1회, 4 6개월 1회, 5 거의 안 함",Rarely,Rarely,
 태도/가치관/사회인식 블록,lstyle_volunteering,KGSS,VOLUN12M,6 전혀 안 함,Never,Never,
@@ -268,20 +286,20 @@
 태도/가치관/사회인식 블록,lstyle_planning_horizon,KGSS,NOFUTURE,3 보통,Monthly,Monthly,
 태도/가치관/사회인식 블록,lstyle_planning_horizon,KGSS,NOFUTURE,2 별로 그렇지 않다,Yearly,Yearly,
 태도/가치관/사회인식 블록,lstyle_planning_horizon,KGSS,NOFUTURE,1 전혀 그렇지 않다,Multi-year,Multi-year,
-태도/가치관/사회인식 블록,health_energy_level,KGSS,FEELACTV,1 항상,Very high,Very high,"부모: health_general_health(블록 밖 속성). KGSS에서는 같은 해 주관적 건강 문항(HEALTHY 2010, HEALTH21 2021)으로 관계를 추정하고, 생성 때는 건강 블록에서 만든 값을 넣음. 우울(kr_depression_level)은 같은 해 조사가 없어 부모로 못 씀"
+태도/가치관/사회인식 블록,health_energy_level,KGSS,FEELACTV,1 항상,Very high,Very high,"부모: health_general_health(블록 밖 속성). KGSS에서는 같은 해 주관적 건강 문항(HEALTHY 2010, HEALTH21 2021)으로 관계를 추정하고, 생성 시에는 건강 블록의 산출값을 적용. 우울(kr_depression_level)은 같은 해 조사가 없어 부모 변수로 사용 불가"
 태도/가치관/사회인식 블록,health_energy_level,KGSS,FEELACTV,2 자주,High,High,
 태도/가치관/사회인식 블록,health_energy_level,KGSS,FEELACTV,3 가끔,Moderate,Moderate,
 태도/가치관/사회인식 블록,health_energy_level,KGSS,FEELACTV,4 별로,Low,Low,
 태도/가치관/사회인식 블록,health_energy_level,KGSS,FEELACTV,5 전혀,None,None,
-태도/가치관/사회인식 블록,health_pain_level,KGSS,PAIN,1 전혀 방해 없음,None,None,"부모: health_general_health(블록 밖 속성). KGSS에서는 같은 해 주관적 건강 문항(HEALTHY 2010, HEALTH21 2021)으로 관계를 추정하고, 생성 때는 건강 블록에서 만든 값을 넣음. 우울은 부모로 못 씀"
+태도/가치관/사회인식 블록,health_pain_level,KGSS,PAIN,1 전혀 방해 없음,None,None,"부모: health_general_health(블록 밖 속성). KGSS에서는 같은 해 주관적 건강 문항(HEALTHY 2010, HEALTH21 2021)으로 관계를 추정하고, 생성 시에는 건강 블록의 산출값을 적용. 우울은 부모 변수로 사용 불가"
 태도/가치관/사회인식 블록,health_pain_level,KGSS,PAIN,2 별로 없음,Mild,Mild,
 태도/가치관/사회인식 블록,health_pain_level,KGSS,PAIN,3 가끔,Moderate,Moderate,
 태도/가치관/사회인식 블록,health_pain_level,KGSS,PAIN,"4 자주, 5 항상",Severe,Severe,
-태도/가치관/사회인식 블록,health_insurance_status,KGSS,TYPEINSR,2 국민건강보험 + 민간보험,Comprehensive,Comprehensive,"부모: health_general_health(블록 밖 속성). KGSS에서는 같은 해 주관적 건강 문항(HEALTHY 2010·2011, HEALTH21 2021, HEALTH23 2023·2025)으로 관계를 추정하고, 생성 때는 건강 블록에서 만든 값을 넣음. 부모: kr_depression_level(KGSS CESD 2023·2025로 매개). 우울을 부모로 쓸 수 있는 KGSS 건강 속성은 이것 하나"
+태도/가치관/사회인식 블록,health_insurance_status,KGSS,TYPEINSR,2 국민건강보험 + 민간보험,Comprehensive,Comprehensive,"부모: health_general_health(블록 밖 속성). KGSS에서는 같은 해 주관적 건강 문항(HEALTHY 2010, 2011, HEALTH21 2021, HEALTH23 2023, 2025)으로 관계를 추정하고, 생성 시에는 건강 블록의 산출값을 적용. 부모: kr_depression_level(KGSS CESD 2023, 2025로 매개). 우울을 부모 변수로 사용할 수 있는 KGSS 건강 속성은 해당 속성으로 한정"
 태도/가치관/사회인식 블록,health_insurance_status,KGSS,TYPEINSR,1 국민건강보험만,Basic,Basic,
 태도/가치관/사회인식 블록,health_insurance_status,KGSS,TYPEINSR,3 민간보험만,Minimal,Minimal,
 태도/가치관/사회인식 블록,health_insurance_status,KGSS,TYPEINSR,4 둘 다 없음,Uninsured,Uninsured,
-태도/가치관/사회인식 블록,health_health_literacy,KGSS,PRSCHELP,1 전혀 필요 없음,Very high,Very high,"처방전 이해 도움 필요도로 근사. 2021년 문항. 부모: health_general_health(블록 밖 속성). KGSS에서는 같은 해 주관적 건강 문항(HEALTH21 2021)으로 관계를 추정하고, 생성 때는 건강 블록에서 만든 값을 넣음. 우울은 부모로 못 씀"
+태도/가치관/사회인식 블록,health_health_literacy,KGSS,PRSCHELP,1 전혀 필요 없음,Very high,Very high,"처방전 이해 도움 필요도로 근사. 2021년 문항. 부모: health_general_health(블록 밖 속성). KGSS에서는 같은 해 주관적 건강 문항(HEALTH21 2021)으로 관계를 추정하고, 생성 시에는 건강 블록의 산출값을 적용. 우울은 부모 변수로 사용 불가"
 태도/가치관/사회인식 블록,health_health_literacy,KGSS,PRSCHELP,2 거의 필요 없음,High,High,
 태도/가치관/사회인식 블록,health_health_literacy,KGSS,PRSCHELP,3 가끔,Moderate,Moderate,
 태도/가치관/사회인식 블록,health_health_literacy,KGSS,PRSCHELP,4 자주,Low,Low,
@@ -314,11 +332,11 @@
 태도/가치관/사회인식 블록,values_priority,KGSS,IMPLF1(2006–2009),"2 친구, 4 이웃",Community,Community,
 태도/가치관/사회인식 블록,values_priority,KGSS,IMPLF1(2006–2009),8 종교,Tradition,Tradition,
 태도/가치관/사회인식 블록,values_priority,KGSS,IMPLF1(2006–2009),9 가족,"{Security, Community, Tradition}","{Security, Community, Tradition}",
-태도/가치관/사회인식 블록,demo_birth_order,KGSS,"SIBNO1+SIBNO2(손위), SIBNO4+SIBNO5(손아래)",형제자매 0명,Only child,Only child,사망자 포함 형제 수. Twin / multiple은 생성하지 않음. 2006·2016년
+태도/가치관/사회인식 블록,demo_birth_order,KGSS,"SIBNO1+SIBNO2(손위), SIBNO4+SIBNO5(손아래)",형제자매 0명,Only child,Only child,"사망자 포함 형제 수. Twin / multiple은 생성하지 않음. 2006, 2016년"
 태도/가치관/사회인식 블록,demo_birth_order,KGSS,"SIBNO1+SIBNO2(손위), SIBNO4+SIBNO5(손아래)","손위 0, 손아래 1명 이상",Eldest,Eldest,
 태도/가치관/사회인식 블록,demo_birth_order,KGSS,"SIBNO1+SIBNO2(손위), SIBNO4+SIBNO5(손아래)","손위 1명 이상, 손아래 0",Youngest,Youngest,
 태도/가치관/사회인식 블록,demo_birth_order,KGSS,"SIBNO1+SIBNO2(손위), SIBNO4+SIBNO5(손아래)",손위·손아래 모두 있음,Middle,Middle,
-태도/가치관/사회인식 블록,lstyle_cooking_freq,KGSS,HOUWK1(저녁식사 준비),1 거의 매일,Daily,Daily,2006·2016년
+태도/가치관/사회인식 블록,lstyle_cooking_freq,KGSS,HOUWK1(저녁식사 준비),1 거의 매일,Daily,Daily,"2006, 2016년"
 태도/가치관/사회인식 블록,lstyle_cooking_freq,KGSS,HOUWK1(저녁식사 준비),"2 주 몇 번, 3 주 1회",Weekly,Weekly,
 태도/가치관/사회인식 블록,lstyle_cooking_freq,KGSS,HOUWK1(저녁식사 준비),4 월 1회,Monthly,Monthly,
 태도/가치관/사회인식 블록,lstyle_cooking_freq,KGSS,HOUWK1(저녁식사 준비),"5 년 몇 번, 6 년 1회",Rarely,Rarely,
@@ -327,49 +345,49 @@
 태도/가치관/사회인식 블록,lstyle_giving,KGSS,DONN6(2011),2 다소 동의,Occasional,Occasional,
 태도/가치관/사회인식 블록,lstyle_giving,KGSS,DONN6(2011),3 중립,Rare,Rare,
 태도/가치관/사회인식 블록,lstyle_giving,KGSS,DONN6(2011),"4 다소 반대, 5 매우 반대",Never,Never,
-태도/가치관/사회인식 블록,musg_classical,KGSS,MUSIC1(2008),1 매우 좋아한다,Love,Love,한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,musg_classical,KGSS,MUSIC1(2008),1 매우 좋아한다,Love,Love,단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,musg_classical,KGSS,MUSIC1(2008),2 약간 좋아한다,Like,Like,
 태도/가치관/사회인식 블록,musg_classical,KGSS,MUSIC1(2008),3 중립,Neutral,Neutral,
 태도/가치관/사회인식 블록,musg_classical,KGSS,MUSIC1(2008),"4 약간 싫어한다, 5 매우 싫어한다",Dislike,Dislike,
-태도/가치관/사회인식 블록,musg_rock,KGSS,MUSIC2(2008),1 매우 좋아한다,Love,Love,한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,musg_rock,KGSS,MUSIC2(2008),1 매우 좋아한다,Love,Love,단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,musg_rock,KGSS,MUSIC2(2008),2 약간 좋아한다,Like,Like,
 태도/가치관/사회인식 블록,musg_rock,KGSS,MUSIC2(2008),3 중립,Neutral,Neutral,
 태도/가치관/사회인식 블록,musg_rock,KGSS,MUSIC2(2008),"4 약간 싫어한다, 5 매우 싫어한다",Dislike,Dislike,
-태도/가치관/사회인식 블록,musg_pop,KGSS,MUSIC4(2008),1 매우 좋아한다,Love,Love,한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,musg_pop,KGSS,MUSIC4(2008),1 매우 좋아한다,Love,Love,단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,musg_pop,KGSS,MUSIC4(2008),2 약간 좋아한다,Like,Like,
 태도/가치관/사회인식 블록,musg_pop,KGSS,MUSIC4(2008),3 중립,Neutral,Neutral,
 태도/가치관/사회인식 블록,musg_pop,KGSS,MUSIC4(2008),"4 약간 싫어한다, 5 매우 싫어한다",Dislike,Dislike,
-태도/가치관/사회인식 블록,habit_naps,KGSS,LTAC14(2007),1 거의 매일,Daily,Daily,한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,habit_naps,KGSS,LTAC14(2007),1 거의 매일,Daily,Daily,단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,habit_naps,KGSS,LTAC14(2007),2 주 몇 번,Weekly,Weekly,
 태도/가치관/사회인식 블록,habit_naps,KGSS,LTAC14(2007),3 월 몇 번,Monthly,Monthly,
 태도/가치관/사회인식 블록,habit_naps,KGSS,LTAC14(2007),4 년 몇 번,Rarely,Rarely,
 태도/가치관/사회인식 블록,habit_naps,KGSS,LTAC14(2007),5 전혀 안 함,Never,Never,
-태도/가치관/사회인식 블록,lstyle_reading_freq,KGSS,LTAC04(2007),1 거의 매일,Daily,Daily,한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,lstyle_reading_freq,KGSS,LTAC04(2007),1 거의 매일,Daily,Daily,단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,lstyle_reading_freq,KGSS,LTAC04(2007),2 주 몇 번,Weekly,Weekly,
 태도/가치관/사회인식 블록,lstyle_reading_freq,KGSS,LTAC04(2007),3 월 몇 번,Monthly,Monthly,
 태도/가치관/사회인식 블록,lstyle_reading_freq,KGSS,LTAC04(2007),4 년 몇 번,Rarely,Rarely,
 태도/가치관/사회인식 블록,lstyle_reading_freq,KGSS,LTAC04(2007),5 전혀 안 함,Never,Never,
-태도/가치관/사회인식 블록,hob_karaoke,KGSS,LTAC16(2007),"1 거의 매일, 2 주 몇 번",Avid,Avid,한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,hob_karaoke,KGSS,LTAC16(2007),"1 거의 매일, 2 주 몇 번",Avid,Avid,단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,hob_karaoke,KGSS,LTAC16(2007),3 월 몇 번,Active,Active,
 태도/가치관/사회인식 블록,hob_karaoke,KGSS,LTAC16(2007),4 년 몇 번,Occasional,Occasional,
 태도/가치관/사회인식 블록,hob_karaoke,KGSS,LTAC16(2007),5 전혀 안 함,"{Curious, Never}","{Curious, Never}",
-태도/가치관/사회인식 블록,lstyle_gaming_freq,KGSS,CULACT03(2007),6 주 3회 이상,Daily,Daily,주 3회 이상을 Daily로 근사(가정). 한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,lstyle_gaming_freq,KGSS,CULACT03(2007),6 주 3회 이상,Daily,Daily,주 3회 이상을 Daily로 근사(가정). 단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,lstyle_gaming_freq,KGSS,CULACT03(2007),5 주 1–2회,Weekly,Weekly,
 태도/가치관/사회인식 블록,lstyle_gaming_freq,KGSS,CULACT03(2007),"3 두 달 1–2회, 4 월 2–3회",Monthly,Monthly,
 태도/가치관/사회인식 블록,lstyle_gaming_freq,KGSS,CULACT03(2007),"1 년 1회, 2 년 2–5회",Rarely,Rarely,
 태도/가치관/사회인식 블록,lstyle_gaming_freq,KGSS,CULACT03(2007),0 전혀 안 함,Never,Never,
-태도/가치관/사회인식 블록,lstyle_music_listening,KGSS,CULACT01(2007),6 주 3회 이상,"{All day, Daily}","{All day, Daily}",한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,lstyle_music_listening,KGSS,CULACT01(2007),6 주 3회 이상,"{All day, Daily}","{All day, Daily}",단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,lstyle_music_listening,KGSS,CULACT01(2007),3–5 두 달 1–2회~주 1–2회,Sometimes,Sometimes,
 태도/가치관/사회인식 블록,lstyle_music_listening,KGSS,CULACT01(2007),0–2 년 2–5회 이하,Rarely,Rarely,
-태도/가치관/사회인식 블록,val_family,KGSS,FAMILY(2003),1 매우 중요,Core value,Core value,한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,val_family,KGSS,FAMILY(2003),1 매우 중요,Core value,Core value,단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,val_family,KGSS,FAMILY(2003),2 다소 중요,Important,Important,
 태도/가치관/사회인식 블록,val_family,KGSS,FAMILY(2003),3 별로 중요하지 않음,"{Moderate, Minor}","{Moderate, Minor}",
 태도/가치관/사회인식 블록,val_family,KGSS,FAMILY(2003),4 전혀 중요하지 않음,Irrelevant,Irrelevant,
-태도/가치관/사회인식 블록,val_health,KGSS,HEALTH(2003),1 매우 중요,Core value,Core value,한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,val_health,KGSS,HEALTH(2003),1 매우 중요,Core value,Core value,단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,val_health,KGSS,HEALTH(2003),2 다소 중요,Important,Important,
 태도/가치관/사회인식 블록,val_health,KGSS,HEALTH(2003),3 별로 중요하지 않음,"{Moderate, Minor}","{Moderate, Minor}",
 태도/가치관/사회인식 블록,val_health,KGSS,HEALTH(2003),4 전혀 중요하지 않음,Irrelevant,Irrelevant,
-태도/가치관/사회인식 블록,val_spirituality_faith,KGSS,RELIGION(2003),1 매우 중요,Core value,Core value,한 해에만 실린 문항: 그 뒤 변화 없음 가정
+태도/가치관/사회인식 블록,val_spirituality_faith,KGSS,RELIGION(2003),1 매우 중요,Core value,Core value,단일 연도 조사 문항: 이후 시점의 변화가 없다고 가정
 태도/가치관/사회인식 블록,val_spirituality_faith,KGSS,RELIGION(2003),2 다소 중요,Important,Important,
 태도/가치관/사회인식 블록,val_spirituality_faith,KGSS,RELIGION(2003),3 별로 중요하지 않음,"{Moderate, Minor}","{Moderate, Minor}",
 태도/가치관/사회인식 블록,val_spirituality_faith,KGSS,RELIGION(2003),4 전혀 중요하지 않음,Irrelevant,Irrelevant,
@@ -379,7 +397,7 @@
 태도/가치관/사회인식 블록,att_labor_unions,KGSS,CONLABOR(노동조합 지도층 신뢰),1 매우 신뢰,"{Enthusiast, Positive}","{Enthusiast, Positive}",MatrAIx 속성과 같은 개념이 아닌 근사 문항(가정). 전 연도
 태도/가치관/사회인식 블록,att_labor_unions,KGSS,CONLABOR(노동조합 지도층 신뢰),2 다소 신뢰,Neutral,Neutral,
 태도/가치관/사회인식 블록,att_labor_unions,KGSS,CONLABOR(노동조합 지도층 신뢰),3 거의 신뢰하지 않음,"{Skeptical, Opposed}","{Skeptical, Opposed}",
-태도/가치관/사회인식 블록,att_authority,KGSS,"PATRACH1(2006–2018), PATRACH123(2023·2025)",전적으로 찬성,Enthusiast,Enthusiast,MatrAIx 속성과 같은 개념이 아닌 근사 문항(가정)(아버지의 권위 존중). 주의: PATRACH123은 코드 방향이 반대(1=전적으로 반대)이므로 뒤집어 통합
+태도/가치관/사회인식 블록,att_authority,KGSS,"PATRACH1(2006–2018), PATRACH123(2023·2025)",전적으로 찬성,Enthusiast,Enthusiast,MatrAIx 속성과 같은 개념이 아닌 근사 문항(가정)(아버지의 권위 존중). 주의: PATRACH123은 코드 방향이 반대(1=전적으로 반대)이므로 역코딩 후 통합
 태도/가치관/사회인식 블록,att_authority,KGSS,"PATRACH1(2006–2018), PATRACH123(2023·2025)",상당히 찬성,Positive,Positive,
 태도/가치관/사회인식 블록,att_authority,KGSS,"PATRACH1(2006–2018), PATRACH123(2023·2025)","약간 찬성, 중립",Neutral,Neutral,
 태도/가치관/사회인식 블록,att_authority,KGSS,"PATRACH1(2006–2018), PATRACH123(2023·2025)","약간 반대, 상당히 반대",Skeptical,Skeptical,
@@ -389,7 +407,7 @@
 태도/가치관/사회인식 블록,att_immigration,KGSS,"LETIN1(2003·2013·2023), 보조 FORNWKER(2008·2018)",3 지금 수준,Neutral,Neutral,
 태도/가치관/사회인식 블록,att_immigration,KGSS,"LETIN1(2003·2013·2023), 보조 FORNWKER(2008·2018)",4 약간 줄어야,Skeptical,Skeptical,
 태도/가치관/사회인식 블록,att_immigration,KGSS,"LETIN1(2003·2013·2023), 보조 FORNWKER(2008·2018)",5 많이 줄어야,Opposed,Opposed,
-태도/가치관/사회인식 블록,demo_political_engagement,KGSS,"SIGNPET, JOINDEM, ATTRALLY(2004–2018)",시위 또는 정치집회에 지난 1년 참여,Protest participant (직접 정의),Activist,"투표가 아니라 서명·시위·집회 참여를 묻는 문항이라 직접 정의 범주로 출력. 부모: 센서스 사회활동_정치분야단체(기본 속성). KGSS에서는 GRPPARTY(정당 소속, 2004·2014)로 관계를 추정"
+태도/가치관/사회인식 블록,demo_political_engagement,KGSS,"SIGNPET, JOINDEM, ATTRALLY(2004–2018)",시위 또는 정치집회에 지난 1년 참여,Protest participant (직접 정의),Activist,"투표가 아니라 서명, 시위, 집회 참여를 묻는 문항이라 직접 정의 범주로 출력. 부모: 센서스 사회활동_정치분야단체(기본 속성). KGSS에서는 GRPPARTY(정당 소속, 2004, 2014)로 관계를 추정"
 태도/가치관/사회인식 블록,demo_political_engagement,KGSS,"SIGNPET, JOINDEM, ATTRALLY(2004–2018)",세 활동 중 하나라도 과거 참여,Has participated (직접 정의),Engaged voter,
 태도/가치관/사회인식 블록,demo_political_engagement,KGSS,"SIGNPET, JOINDEM, ATTRALLY(2004–2018)","참여 경험 없음, 앞으로 할 수 있음",Might participate (직접 정의),Occasional voter,
 태도/가치관/사회인식 블록,demo_political_engagement,KGSS,"SIGNPET, JOINDEM, ATTRALLY(2004–2018)",셋 모두 앞으로도 하지 않음,Never participates (직접 정의),Disengaged,
@@ -433,7 +451,7 @@
 새 한국 속성,kr_unification_need,KGSS,UNIFI,2 다소 필요,Somewhat necessary,Somewhat necessary,
 새 한국 속성,kr_unification_need,KGSS,UNIFI,3 별로 필요하지 않음,Not very necessary,Not very necessary,
 새 한국 속성,kr_unification_need,KGSS,UNIFI,4 전혀 필요하지 않음,Not necessary at all,Not necessary at all,
-새 한국 속성,kr_trust_in_institutions,KGSS,"CONGOVT, CONLEGIS, CONJUDGE 평균(1=매우 신뢰, 3=거의 신뢰 안 함)",평균 ≤ 1.5,High,High,중앙정부·국회·대법원. 전 연도. 세 문항 중 응답한 것만 평균
+새 한국 속성,kr_trust_in_institutions,KGSS,"CONGOVT, CONLEGIS, CONJUDGE 평균(1=매우 신뢰, 3=거의 신뢰 안 함)",평균 ≤ 1.5,High,High,"중앙정부, 국회, 대법원. 전 연도. 세 문항 중 응답한 것만 평균"
 새 한국 속성,kr_trust_in_institutions,KGSS,"CONGOVT, CONLEGIS, CONJUDGE 평균(1=매우 신뢰, 3=거의 신뢰 안 함)",1.67–2.33,Moderate,Moderate,
 새 한국 속성,kr_trust_in_institutions,KGSS,"CONGOVT, CONLEGIS, CONJUDGE 평균(1=매우 신뢰, 3=거의 신뢰 안 함)",≥ 2.5,Low,Low,
 새 한국 속성,kr_life_satisfaction,KGSS,LIFESAT,1 매우 만족,Very satisfied,Very satisfied,6개 연도(2006–2025)
@@ -474,7 +492,7 @@
 새 한국 속성,kr_country_felt_closest,KGSS,SEDISTAN,3 북한,North Korea,North Korea,
 새 한국 속성,kr_country_felt_closest,KGSS,SEDISTAN,4 중국,China,China,
 새 한국 속성,kr_country_felt_closest,KGSS,SEDISTAN,5 러시아,Russia,Russia,
-새 한국 속성,kr_trust_in_news_media,KGSS,"CONPRESS, CONTV 평균",평균 1.0–1.5,High,High,신문사·TV 방송국. 17개 연도. 한 문항만 응답하면 그 값
+새 한국 속성,kr_trust_in_news_media,KGSS,"CONPRESS, CONTV 평균",평균 1.0–1.5,High,High,"신문사, TV 방송국. 17개 연도. 한 문항만 응답한 경우 해당 값 사용"
 새 한국 속성,kr_trust_in_news_media,KGSS,"CONPRESS, CONTV 평균",2.0,Moderate,Moderate,
 새 한국 속성,kr_trust_in_news_media,KGSS,"CONPRESS, CONTV 평균",2.5–3.0,Low,Low,
 새 한국 속성,kr_trust_in_big_business,KGSS,CONBUS,1 매우 신뢰,High,High,대기업(재벌) 신뢰. 17개 연도
@@ -494,8 +512,8 @@
 새 한국 속성,kr_confidants,KGSS,BESTFRND(믿어 주는 친구 수),1명,One,One,
 새 한국 속성,kr_confidants,KGSS,BESTFRND(믿어 주는 친구 수),2–3명,A few,A few,
 새 한국 속성,kr_confidants,KGSS,BESTFRND(믿어 주는 친구 수),4명 이상,Many,Many,
-새 한국 속성,kr_children_necessity,KGSS,FAMVAL2(결혼하더라도 아이 불필요),"1 전적으로 찬성, 2 상당히 찬성",Not necessary,Not necessary,2006·2016년. 그 뒤 변화 없음 가정
+새 한국 속성,kr_children_necessity,KGSS,FAMVAL2(결혼하더라도 아이 불필요),"1 전적으로 찬성, 2 상당히 찬성",Not necessary,Not necessary,"2006, 2016년. 그 뒤 변화 없음 가정"
 새 한국 속성,kr_children_necessity,KGSS,FAMVAL2(결혼하더라도 아이 불필요),"3 약간 찬성, 4 중립, 5 약간 반대",Undecided,Undecided,
 새 한국 속성,kr_children_necessity,KGSS,FAMVAL2(결혼하더라도 아이 불필요),"6 상당히 반대, 7 전적으로 반대",Necessary,Necessary,
 가치 모형,"Schwartz 10개 가치, val_* 12개(val_power_influence 포함)",KGSS,"VALUES1–22(2021, 6점 척도)",6점 응답 → 역코딩(1=전혀 비슷하지 않음 … 6=매우 비슷함),원형 모형으로 추정 후 MatrAIx 기본 분포에 맞춰 5단계 범주화,원형 모형으로 추정 후 MatrAIx 기본 분포에 맞춰 5단계 범주화,문항-가치 대응은 KGSS 코드북의 척도 구성 확인 필요
-성격 모형,"BFI-2 요인·하위 요인, IPIP, MBTI 등",KGSS,"EXTROVRT 등 10문항(2009·2011·2012), POSAFF1–6·NEGAFF1–4(2005)","7점(2009–2012), 5점(2005) → 연도별 표준화",성·연령 효과와 요인 간 상관 추정에 사용,성·연령 효과와 요인 간 상관 추정에 사용,성격 속성 범주는 설계안 A3의 경계로 생성. 학력은 넣지 않음
+성격 모형,"BFI-2 요인·하위 요인, IPIP, MBTI 등",KGSS,"EXTROVRT 등 10문항(2009·2011·2012), POSAFF1–6·NEGAFF1–4(2005)","7점(2009–2012), 5점(2005) → 연도별 표준화",성·연령 효과와 요인 간 상관 추정에 사용,성·연령 효과와 요인 간 상관 추정에 사용,성격 속성 범주는 설계안 A3의 경계로 생성. 학력은 포함하지 않음

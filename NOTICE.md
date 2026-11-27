@@ -4,7 +4,7 @@
 
 이 저장소는 [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B)(commit 3633d8d)를 기반으로 한다. 실행할 때 MatrAIx 저장소의 속성 그래프(`persona/synthesis/graph/full_dag.json`), 속성 정의(`dimensions.json`), 샘플러와 템플릿을 불러와 사용한다. 이 저장소에 들어 있는 MatrAIx 유래 자료는 다음과 같다.
 
-- `krpersona/render/dimensions_kr.json`: MatrAIx `dimensions.json`의 사본에 라벨 하나를 수정하고 새 한국 속성 21개를 더한 것.
+- `krpersona/render/dimensions_kr.json`: MatrAIx `dimensions.json`의 사본에 라벨 하나를 수정하고 새 한국 속성 25개를 더한 것.
 - `krpersona/render/templating.patch`: MatrAIx `templating.py`의 import 한 줄을 바꾸는 패치.
 - `krpersona/rules/catalogs/*.json`, `docs/tables/attributes.csv`: MatrAIx 속성의 id, 라벨, 분류, 설명, 값 목록을 담은 표.
 - `krpersona/matraix/sampler.py`: MatrAIx 샘플러의 계산 방식을 따라 다시 사용한 수정 샘플러(차이는 `docs/07_생성.md`).
