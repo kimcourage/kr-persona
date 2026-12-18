@@ -12,7 +12,7 @@ def phi(sex, age):
     a = np.asarray(age); X = [np.ones(len(a)), (np.asarray(sex) == 2).astype(float)]
     for lo, hi in zip(AGES[1:], AGES[2:] + [200]): X.append(((a >= lo) & (a < hi)).astype(float))
     return np.stack(X, 1)
-NAMES = ['절편', '여성', '30–39세', '40–49세', '50–59세', '60–69세', '70세 이상']
+NAMES = ['Intercept', 'Female', 'Age 30–39', 'Age 40–49', 'Age 50–59', 'Age 60–69', 'Age 70 or older']
 
 def fit():
     items = [v for p in IT.values() for v in p]

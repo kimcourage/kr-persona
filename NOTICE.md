@@ -1,15 +1,15 @@
-# 출처 및 라이선스
+# Attribution and sources
 
 ## MatrAIx
 
-이 저장소는 [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B)(commit 3633d8d)를 기반으로 한다. 실행할 때 MatrAIx 저장소의 속성 그래프(`persona/synthesis/graph/full_dag.json`), 속성 정의(`dimensions.json`), 샘플러와 템플릿을 불러와 사용한다. 이 저장소에 들어 있는 MatrAIx 유래 자료는 다음과 같다.
+This project uses [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B) at commit `3633d8d`. It loads the graph (`persona/synthesis/graph/full_dag.json`), attribute definitions (`dimensions.json`), sampler and templates from the upstream checkout. This repository includes the following adaptations.
 
-- `krpersona/render/dimensions_kr.json`: MatrAIx `dimensions.json`의 사본에 라벨 하나를 수정하고 새 한국 속성 25개를 더한 것.
-- `krpersona/render/templating.patch`: MatrAIx `templating.py`의 import 한 줄을 바꾸는 패치.
-- `krpersona/rules/catalogs/*.json`, `docs/tables/attributes.csv`: MatrAIx 속성의 id, 라벨, 분류, 설명, 값 목록을 담은 표.
-- `krpersona/matraix/sampler.py`: MatrAIx 샘플러의 계산 방식을 따라 다시 사용한 수정 샘플러(차이는 `docs/07_생성.md`).
+- `krpersona/render/dimensions_kr.json` copies the upstream dimensions, changes one label and adds 25 attributes.
+- `krpersona/render/templating.patch` changes one import in the upstream `templating.py` module.
+- `krpersona/rules/catalogs/*.json` and `docs/tables/attributes.csv` contain derived identifiers, labels, categories, descriptions and values.
+- `krpersona/matraix/sampler.py` adapts the upstream sampling calculations. See [Sampling](docs/07_generation.md).
 
-MatrAIx는 다음 MIT 라이선스로 배포된다.
+The following license applies to MatrAIx.
 
 ```
 MIT License
@@ -35,7 +35,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-MatrAIx를 인용할 때는 MatrAIx가 정한 다음 문헌을 인용한다.
+Please use the upstream citation for MatrAIx.
 
 ```bibtex
 @article{li2026matraix,
@@ -51,26 +51,26 @@ MatrAIx를 인용할 때는 MatrAIx가 정한 다음 문헌을 인용한다.
 }
 ```
 
-## 자료
+## Data providers
 
-이 저장소에는 자료 제공처에서 받은 원자료 파일이 없다. 모형 추정과 검증에 사용한 자료는 다음과 같으며, 각 자료의 이용 조건에 따라 이용자가 제공 기관에서 직접 받아야 한다(`docs/03_자료.md`). 이 저장소의 결과는 제공 기관의 공식 통계가 아니며, 해석과 오류의 책임은 이 저장소에 있다.
+The project does not distribute source microdata. Obtain each dataset from its provider under the applicable terms. The [source register](docs/03_data_sources.md) lists the releases and providers. The project authors are responsible for the interpretations and any errors. Results are project estimates, independent of the providers’ official statistics.
 
-| 자료 | 제공 |
+| Dataset | Provider |
 |---|---|
-| 2020 인구주택총조사 2% 표본(제공용) | 통계청(마이크로데이터 통합서비스) |
-| 국민건강영양조사 2022(제9기 1차년도) | 질병관리청 |
-| 가계금융복지조사 2025 | 통계청, 한국은행, 금융감독원(마이크로데이터 통합서비스) |
-| 지역별고용조사 2025년 상반기 A형과 B형 | 통계청(마이크로데이터 통합서비스) |
-| 한국종합사회조사(KGSS) 2003–2025 누적 자료 | 성균관대학교 동아시아학술원 서베이리서치센터 |
-| 고령화연구패널(KLoSA) 10차 | 한국고용정보원 |
-| OECD BFI-2-S 집계표(PIAAC 2주기) | OECD |
+| 2020 Population and Housing Census, 2% public-use sample | Statistics Korea, Microdata Integrated Service (MDIS) |
+| Korea National Health and Nutrition Examination Survey 2022 (cycle IX, year 1) | Korea Disease Control and Prevention Agency |
+| Survey of Household Finances and Living Conditions 2025 | Statistics Korea, Bank of Korea and Financial Supervisory Service, via MDIS |
+| Local Area Labour Force Survey, first half of 2025, types A and B | Statistics Korea, via MDIS |
+| Korean General Social Survey (KGSS), cumulative 2003–2025 file | Survey Research Center, Academy of East Asian Studies, Sungkyunkwan University |
+| Korean Longitudinal Study of Aging (KLoSA), wave 10 | Korea Employment Information Service |
+| OECD BFI-2-S aggregate tables (PIAAC cycle 2) | OECD |
 
-## 문헌
+## References
 
 - Choi, J., Kim, N., Zhang, B., Park, S. W., Cho, S., Sohn, Y. W., Soto, C. J., & John, O. P. (2026). The Big Five Inventory-2 in Korea: Validation and cross-cultural comparisons with the U.S. and Chinese versions. *Assessment*, 33(5), 866–889. https://doi.org/10.1177/10731911251357466
-- 장승민. 한국판 IPIP-NEO-300 및 단축형 IPIP-NEO 척도의 개발 및 타당화. 2017년 선정 중견연구자지원사업 결과보고서(과제번호 2017S1A5A2A01027581). 성균관대학교 심리학과.
+- Jang, Seungmin (장승민). Development and validation of the Korean IPIP-NEO-300 and short IPIP-NEO scales. Final report for the 2017 Mid-Career Researcher Program, project 2017S1A5A2A01027581. Department of Psychology, Sungkyunkwan University. Original title and citation in Korean follow. 한국판 IPIP-NEO-300 및 단축형 IPIP-NEO 척도의 개발 및 타당화. 2017년 선정 중견연구자지원사업 결과보고서(과제번호 2017S1A5A2A01027581). 성균관대학교 심리학과.
 - Davenport, R. A., Krug, I., Rickerby, N., Dang, P. L., Forte, E., & Kiropoulos, L. (2024). Personality and cognitive factors implicated in depression and anxiety in multiple sclerosis: A systematic review and meta-analysis. *Journal of Affective Disorders Reports*, 17, 100832. https://doi.org/10.1016/j.jadr.2024.100832
 - Gosling, S. D., Rentfrow, P. J., & Swann, W. B., Jr. (2003). A very brief measure of the Big-Five personality domains. *Journal of Research in Personality*, 37(6), 504–528.
 - Parks-Leduc, L., Feldman, G., & Bardi, A. (2015). Personality traits and personal values: A meta-analysis. *Personality and Social Psychology Review*, 19(1), 3–29.
 
-문헌의 값과 적용 위치는 `docs/03_자료.md` 3.10절에 있다.
+See [source notes, section 3.10](docs/03_data_sources.md) for the complete bibliography, parameter values and applications.

@@ -23,6 +23,6 @@ if __name__ == '__main__':
     kind = {}
     for rid, cols in used.items():
         ink = [c for c in cols if c in K or c.startswith('kr_')]; out = [c for c in cols if c not in ink]
-        kind[rid] = '한국 속성만' if cols and not out else ('MatrAIx 속성만' if cols and not ink else ('섞임' if cols else '열 없음'))
+        kind[rid] = 'Korean only' if cols and not out else ('MatrAIx only' if cols and not ink else ('Mixed' if cols else 'No columns'))
     pickle.dump(dict(used=used, kind=kind), open(sys.argv[2], 'wb'))
     print(pd.Series(kind).value_counts())

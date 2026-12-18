@@ -5,6 +5,7 @@ from scipy.optimize import minimize
 from krpersona import paths
 from krpersona.blocks import core
 VALS = ['self_direction', 'stimulation', 'hedonism', 'achievement', 'power', 'security', 'conformity', 'tradition', 'benevolence', 'universalism']
+VALUE_NAMES = [v.replace('_', '-').capitalize() for v in VALS]
 KO = ['자기주도', '자극', '쾌락', '성취', '권력', '안전', '순응', '전통', '박애', '보편주의']
 THETA0 = np.deg2rad(np.arange(10) * 36.0)
 # KGSS 2021 VALUES1-22 (ESS PVQ-21 order + item 21 "help people and contribute to society")
@@ -28,7 +29,7 @@ R_LIT = {'self_direction': dict(O=.52), 'stimulation': dict(O=.36, E=.36), 'hedo
 FACT = ['O', 'C', 'E', 'A', 'N']
 CUTS = [-1.60, -0.57, 0.57, 1.60]    # z -> Very low, Low, Average, High, Very high
 COH = [1950, 1960, 1970, 1980, 1990]  # birth cohorts: <=1949, 1950s, 1960s, 1970s, 1980s, 1990+
-NAMES = ['절편', '여성', '1950년대생', '1960년대생', '1970년대생', '1980년대생', '1990년 이후생', '전문대·대졸', '대학원졸']
+NAMES = ['Intercept', 'Female', 'Born in the 1950s', 'Born in the 1960s', 'Born in the 1970s', 'Born in the 1980s', 'Born in 1990 or later', 'Junior college or university graduate', 'Graduate degree']
 
 def phiV(sex, by, edu3):
     by = np.asarray(by); X = [np.ones(len(by)), (np.asarray(sex) == 2).astype(float)]
@@ -177,14 +178,14 @@ if __name__ == '__main__':
     json.dump(out, open(paths.art('models', f'value_params{core.SUF}.json', mkdir=True), 'w'), ensure_ascii=False, indent=1)
     print('n', f['n'], '| MDS eig', eig[:4].round(2), '| held-out SS theory %.3f MDS %.3f, MDS better %.0f%%' % (test['ss_theory'], test['ss_mds'], 100 * test['mds_better']))
     print(pd.DataFrame(dict(theory=np.rad2deg(THETA0), mds=np.rad2deg(th_mds).round(), radius=radius.round(2), half_sd=test['half_circ_sd_deg'], psi2=f['psi2'].round(3),
-                            alpha=alpha.round(2), sd=sd.round(3), link_share=share.round(3)), index=KO))
+                            alpha=alpha.round(2), sd=sd.round(3), link_share=share.round(3)), index=VALS))
     print('sigma2 %.4f (theory angles %.4f)  mean psi2 %.4f  sigma0^2 %.4f  r0 %.3f  link shrink %.3f' % (f['sigma2'], f0['sigma2'], f['psi2'].mean(), f['sigma0_2'], f['sigma2'] / (f['sigma2'] + f['psi2'].mean()), cshr))
     print(pd.DataFrame(G.T, index=NAMES, columns=['nu1', 'nu2']).round(3))
-    print('implied vs literature r\n', pd.DataFrame(np.hstack([imp.round(2), Rl]), index=KO, columns=[c + '_mod' for c in FACT] + [c + '_lit' for c in FACT]))
+    print('implied vs literature r\n', pd.DataFrame(np.hstack([imp.round(2), Rl]), index=VALS, columns=[c + '_mod' for c in FACT] + [c + '_lit' for c in FACT]))
     print('within-group relative-score corr: observed (used) vs design (vector + iid e)')
     for j in range(10):
-        k = (j + 1) % 10; print(f'  {KO[j]}-{KO[k]} {Rw[j, k]:.2f} / {Rd[j, k]:.2f}', end='')
-        k = (j + 5) % 10; print(f' | {KO[j]}-{KO[k]} {Rw[j, k]:.2f} / {Rd[j, k]:.2f}')
+        k = (j + 1) % 10; print(f'  {VALS[j]}-{VALS[k]} {Rw[j, k]:.2f} / {Rd[j, k]:.2f}', end='')
+        k = (j + 5) % 10; print(f' | {VALS[j]}-{VALS[k]} {Rw[j, k]:.2f} / {Rd[j, k]:.2f}')
     # simulate population check
     rng = np.random.default_rng(0); m = 20000; idx = rng.choice(len(V), m, p=w / w.sum())
     Bphi = np.zeros((m, 5)); eta = rng.multivariate_normal(np.zeros(5), Phi, m)

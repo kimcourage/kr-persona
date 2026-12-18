@@ -1,4 +1,4 @@
-﻿대상 속성,조건 속성,조건 값,금지되는 대상 값
+﻿target_attribute,condition_attribute,condition_value,forbidden_target_value
 lifex_relationship_history,demo_marital_status,Single,Married once
 lifex_relationship_history,demo_marital_status,Single,Remarried
 lifex_relationship_history,demo_marital_status,Single,Widowed

@@ -1,12 +1,14 @@
-"""KGSS attribute codes: the KGSS variables of each attribute (sheet '범주 대응' of the mapping workbook) and the combined items built from several variables."""
+"""KGSS attribute codes: the KGSS variables of each attribute (sheet 'Category mapping' of the mapping workbook) and the combined items built from several variables."""
 import re,numpy as np,pandas as pd,openpyxl
 from krpersona import paths
 EXTRA=['LOTR1','LOTR2','LOTR3','LOTR4','LOTR5','LOTR6']
 def attr_vars(xlsx=None):
-    ws=openpyxl.load_workbook(xlsx or paths.MAPPING)['범주 대응']; A={}
+    wb=openpyxl.load_workbook(xlsx or paths.MAPPING, read_only=True)
+    ws=wb['Category mapping' if 'Category mapping' in wb else '범주 대응']; A={}
     for r in ws.iter_rows(min_row=5,values_only=True):
-        if r[1] and r[2]=='KGSS' and not str(r[1]).startswith(('Schwartz','BFI')):
+        if r[1] and r[2]=='KGSS' and r[0] not in ('Values model', 'Personality model') and not str(r[1]).startswith(('Schwartz','BFI')):
             A[r[1]]=[v for v in re.findall(r'\b[A-Z][A-Z0-9_]{2,}\b',str(r[3])) if v not in('KGSS','ISSP')]
+    wb.close()
     A['trait_hope_optimism']=EXTRA
     return A
 def validity(df,m,allv):

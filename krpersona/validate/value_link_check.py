@@ -27,12 +27,12 @@ if __name__ == '__main__':
     for a in A:
         y = kgss.recode(C[a].fillna(-99).to_numpy(), K['models'][a]['cat']['codes'])[ok]; m = y >= 0
         for j in range(10):
-            rows.append((a, VP['ko'][j], int(m.sum()), wcorr(z[m, j], y[m].astype(float), w[m]),
+            rows.append((a, VM.VALUE_NAMES[j], int(m.sum()), wcorr(z[m, j], y[m].astype(float), w[m]),
                          float(np.corrcoef(I1[f'v_{j}'], I1[f'k_{a}'])[0, 1]), float(np.corrcoef(I0[f'v_{j}'], I0[f'k_{a}'])[0, 1])))
-    R = pd.DataFrame(rows, columns=['속성', '가치', '분리분 응답 수', '분리분 상관', '연결 후 생성 상관', '연결 전 생성 상관'])
+    R = pd.DataFrame(rows, columns=['attribute', 'value', 'holdout_n', 'holdout_correlation', 'synthetic_with_links', 'synthetic_without_links'])
     pickle.dump(R, open(sys.argv[3], 'wb'))
-    n = int(R['분리분 응답 수'].median())
+    n = int(R['holdout_n'].median())
     print('attributes', len(A), 'pairs', len(R), 'held-out n (median)', n, 'noise |r| ~', round(np.sqrt(2 / np.pi / n), 3))
-    for c in ['분리분 상관', '연결 후 생성 상관', '연결 전 생성 상관']: print(c, 'mean |r|', round(R[c].abs().mean(), 3))
-    print('pattern corr with held-out: with links', round(np.corrcoef(R['분리분 상관'], R['연결 후 생성 상관'])[0, 1], 3),
-          'without', round(np.corrcoef(R['분리분 상관'], R['연결 전 생성 상관'])[0, 1], 3))
+    for c in ['holdout_correlation', 'synthetic_with_links', 'synthetic_without_links']: print(c, 'mean |r|', round(R[c].abs().mean(), 3))
+    print('pattern corr with held-out: with links', round(np.corrcoef(R['holdout_correlation'], R['synthetic_with_links'])[0, 1], 3),
+          'without', round(np.corrcoef(R['holdout_correlation'], R['synthetic_without_links'])[0, 1], 3))

@@ -1,9 +1,9 @@
-"""Developer status (step 5, round 2) from the EAPS B형 2025 상반기 file (KSCO 8차 3-digit occupation, employed, 19+).
-classes among 1-digit occupation 2 (전문가 및 관련 종사자) workers:
-  1 'Professional developer'    = 222 컴퓨터 시스템 및 소프트웨어 전문가, 223 네트워크 및 정보 보안 전문가, 224 데이터 전문가
-  2 'Non-developer technologist' = 221 컴퓨터 하드웨어 및 통신공학 전문가, 225 정보 시스템 및 웹 운영자
+"""Developer status (step 5, round 2) from the EAPS type B, 2025 H1 file (KSCO revision 8 3-digit occupation, employed, 19+).
+classes among 1-digit occupation 2 (professionals and related workers) workers:
+  1 'Professional developer'    = 222 computer systems and software specialists, 223 network and information security specialists, 224 data specialists
+  2 'Non-developer technologist' = 221 computer hardware and telecommunications engineers, 225 information systems and web operators
   0 other professionals
-model: multinomial logistic regression (L2, weights = 시도전국가중값) on sex, 7 age groups, 5 education levels, 12 industry groups.
+model: multinomial logistic regression (L2, weights = national survey weight (province-based)) on sex, 7 age groups, 5 education levels, 12 industry groups.
 Everyone outside 1-digit occupation 2 is 'Not a developer' (no data on hobby / student / former developers)."""
 import sys, pickle, numpy as np, pandas as pd
 from krpersona import paths

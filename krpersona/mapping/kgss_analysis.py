@@ -4,6 +4,7 @@ A: for attributes asked both in 2003-2010 and 2016-2025, age-group TVD of the 20
 P: per attribute the estimation window (2016-2025 if >= 1,000 valid answers there, else all years), the years used, the year used at generation,
    the age treatment, and up to 3 KGSS parents chosen greedily (log-likelihood gain >= 2%, background sex, age group, education, year).
 Output: artifacts/mapping/kgss_analysis.pkl ({'A', 'B', 'P'}). Usage: python -m krpersona.mapping.kgss_analysis"""
+
 import sys,pyreadstat,pandas as pd,numpy as np,warnings,pickle,time
 warnings.filterwarnings('ignore')
 from krpersona import paths
@@ -46,10 +47,10 @@ for a in A:
     ta,tc=tab('ag'),tab('coh'); cl=dl.coh.clip(tc.index.min(),tc.index.max())
     P0=np.tile([np.average(ye==c,weights=de.FINALWT) for c in cls],(len(dl),1))
     RB.append((a,tvd_age(P0,cls,yl,w,ag),tvd_age(ta.reindex(dl.ag).values,cls,yl,w,ag),tvd_age(np.nan_to_num(tc.reindex(cl).values),cls,yl,w,ag)))
-RA=pd.DataFrame(RA,columns=['속성','2003–2010 응답','2016–2025 응답','전 연도·주효과','전 연도·연령×시기','2016–2025만'])
-RB=pd.DataFrame(RB,columns=['속성','변화 없음','연령 고정','출생 코호트 고정'])
-print('7A n',len(RA),RA.iloc[:,3:].median().round(2).to_dict(),'main>2pp',(RA['전 연도·주효과']>2).mean().round(2),round(time.time()-t0))
-print('7B',RB.iloc[:,1:].median().round(2).to_dict(),'cohort<age',(RB['출생 코호트 고정']<RB['연령 고정']).mean().round(2))
+RA=pd.DataFrame(RA,columns=['attribute','2003–2010 responses','2016–2025 responses','All years, main effects','All years, age × period','2016–2025 only'])
+RB=pd.DataFrame(RB,columns=['attribute','No change','Fixed age','Fixed birth cohort'])
+print('7A n',len(RA),RA.iloc[:,3:].median().round(2).to_dict(),'main>2pp',(RA['All years, main effects']>2).mean().round(2),round(time.time()-t0))
+print('7B',RB.iloc[:,1:].median().round(2).to_dict(),'cohort<age',(RB['Fixed birth cohort']<RB['Fixed age']).mean().round(2))
 # ===== P: parents within the KGSS block
 WIN={a:(LATE if (O[a]&LATE).sum()>=1000 else pd.Series(True,index=df.index)) for a in A}
 first=['demo_religion_affiliation','religiosity','political_lean','kr_subjective_class','kr_view_of_north_korea','kr_unification_need','kr_trust_in_institutions','kr_trust_in_news_media','kr_trust_in_big_business','att_organized_religion','att_labor_unions','val_patriotism','kr_country_felt_closest']
@@ -74,7 +75,7 @@ def select(a,R,elig,crit):
     for j,b in enumerate(sel):
         mk=R.copy()
         for c in sel[:j+1]: mk&=O[c]
-        yy=y[mk].astype(int).values; l0=ll(design(sel[:j],mk),yy); l1=ll(design(sel[:j+1],mk),yy); gains.append(f"{b} +{(l1-l0)/abs(l0)*100:.1f}%(논리)")
+        yy=y[mk].astype(int).values; l0=ll(design(sel[:j],mk),yy); l1=ll(design(sel[:j+1],mk),yy); gains.append(f"{b} +{(l1-l0)/abs(l0)*100:.1f}% (logical)")
     scr=sorted([(cmi(y[R],C.loc[R,b],S[R]),b) for b in elig if b not in sel],reverse=True); cand=[b for c,b in scr[:8] if c>0]
     K=y[R].nunique(); base=R.copy()
     for b in sel: base&=O[b]
@@ -99,13 +100,13 @@ for i,a in enumerate(order):
     selB,_,_=select(a,R,elig,'BIC')
     yw=[t for t in yrs[a] if (WIN[a] is not LATE) or t>=2016]
     lo=[t for t in yw if t<=2020]; hi=[t for t in yw if t>=2020]
-    gen=(f"{max(lo)}·{min(hi)} 보간({min(hi)-2020}:{2020-max(lo)})" if lo and hi and min(hi)-max(lo)<=7 and max(lo)!=min(hi) else f"{min(yw,key=lambda t:(abs(t-2020),-t))}년")
+    gen=(f"Interpolate {max(lo)} and {min(hi)} ({min(hi)-2020}:{2020-max(lo)})" if lo and hi and min(hi)-max(lo)<=7 and max(lo)!=min(hi) else f"{min(yw,key=lambda t:(abs(t-2020),-t))}")
     old=max(yw)<=2011; late_any=(O[a]&LATE).sum()>0
-    agep='출생 코호트 맞춤' if old else ('연령 그대로' if WIN[a] is LATE else '연령×시기 상호작용')
-    rows.append((i+1,a,'2016–2025' if WIN[a] is LATE else '전 연도',Nw[a],', '.join(map(str,yw)),gen,agep,len(elig),', '.join(sel) if sel else '(배경 변수만)',', '.join(gains),', '.join(selB) if selB else '(배경 변수만)'))
+    agep='Birth cohort alignment' if old else ('Current age' if WIN[a] is LATE else 'Age × period interaction')
+    rows.append((i+1,a,'2016–2025' if WIN[a] is LATE else 'All years',Nw[a],', '.join(map(str,yw)),gen,agep,len(elig),', '.join(sel) if sel else '(Background only)',', '.join(gains),', '.join(selB) if selB else '(Background only)'))
     if i%12==0: print(i,a,round(time.time()-t0),flush=True)
-P=pd.DataFrame(rows,columns=['순서','속성','추정 기간','유효 응답(추정 기간)','추정에 쓰는 연도','생성 시 연도','연령 처리','부모 자격 속성 수','선택 부모(최대 3)','부모별 로그우도 개선','참고: BIC 기준 선택'])
+P=pd.DataFrame(rows,columns=['order','attribute','estimation_period','valid_responses','estimation_years','generation_years','age_handling','eligible_parents','selected_parents_max_3','log_likelihood_gain_by_parent','bic_selection'])
 pickle.dump({'A':RA,'B':RB,'P':P},open(paths.art('mapping','kgss_analysis.pkl',mkdir=True),'wb'))
 pd.set_option('display.width',400); pd.set_option('display.max_colwidth',120)
-print(P[['순서','속성','추정 기간','생성 시 연도','연령 처리','부모 자격 속성 수','부모별 로그우도 개선','참고: BIC 기준 선택']].to_string(index=False))
-print('no parent',(P['선택 부모(최대 3)']=='(배경 변수만)').sum(),'BIC none',(P['참고: BIC 기준 선택']=='(배경 변수만)').sum(),'done',round(time.time()-t0))
+print(P[['order','attribute','estimation_period','generation_years','age_handling','eligible_parents','log_likelihood_gain_by_parent','bic_selection']].to_string(index=False))
+print('no parent',(P['selected_parents_max_3']=='(Background only)').sum(),'BIC none',(P['bic_selection']=='(Background only)').sum(),'done',round(time.time()-t0))

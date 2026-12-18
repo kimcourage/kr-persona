@@ -106,7 +106,7 @@ def conflict_masks(V, K):
     ms += excl('seniority', ['Founder'], 'lifex_entrepreneurship_history', NEVER_ENT)
     ms += excl('lifex_career_path_shape', ['Entrepreneurial'], 'lifex_entrepreneurship_history', NEVER_ENT)
     ms += excl('lifex_entrepreneurship_history', NEVER_ENT, 'major_life_events', ['Started a business'])
-    # education -> institution type (Korean system: 전문대 = community college; 4-year and graduate degrees = universities, the open/cyber universities counted as universities)
+    # education -> institution type (Korean system: junior colleges map to community colleges, 4-year and graduate degrees = universities, the open/cyber universities counted as universities)
     ms += [('institution_tier', {'highest_education': ['No formal', 'Primary']}, bad('institution_tier', COL)),
            ('institution_tier', {'highest_education': ['Secondary'], 'demo_employment_status': NONSTUDENT}, bad('institution_tier', COL)),
            ('institution_tier', {'highest_education': ['Some college']}, bad('institution_tier', ['Not applicable', 'Self-taught'])),

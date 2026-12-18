@@ -19,26 +19,26 @@ def mask_hits(out, m):
 
 def rules(G, kept_masks):
     o, D, n = G.out, G.D, len(G.D); age = D.age.to_numpy(); R = {}
-    R['경력 하한 > 나이 − 15'] = np.array([EXP_LB[x] for x in o['years_experience']]) > age - 15
-    R['학력별 최소 나이 미달'] = np.array([age[i] < EDU_MIN.get(x, 0) for i, x in enumerate(o['highest_education'])])
-    R['자녀와 나이 차 15세 미만'] = np.array([any(age[i] - c < 15 for c in G.kids[i]) for i in range(n)])
+    R["Minimum work experience exceeds age minus 15"] = np.array([EXP_LB[x] for x in o['years_experience']]) > age - 15
+    R["Below the minimum age for educational attainment"] = np.array([age[i] < EDU_MIN.get(x, 0) for i, x in enumerate(o['highest_education'])])
+    R["Age gap with a child below 15 years"] = np.array([any(age[i] - c < 15 for c in G.kids[i]) for i in range(n)])
     cc, ps, pj = o['demo_children_count'], o['demo_parental_status'], o['lifex_parenting_journey']
-    R['자녀 수·부모 상태·육아 경험 불일치'] = ((cc == 'None') != (ps == 'Not a parent')) | ((cc == 'None') != (pj == 'No children'))
+    R["Child count, parental status and parenting history disagree"] = ((cc == 'None') != (ps == 'Not a parent')) | ((cc == 'None') != (pj == 'No children'))
     dom = o['dominant_trait']; bad = np.zeros(n, bool)
     for v, d in DOMAIN_OF.items(): bad |= (dom == v) & ~np.isin(o[d], ['High', 'Very high'])
-    R['우세 성격과 요인 범주 불일치'] = bad
-    R['국내 출생 내국인인데 한국어 Native 아님'] = o['lang_korean'] != 'Native'
-    R['종교 없음인데 종교성 Observant·Devout'] = np.isin(o['demo_religion_affiliation'], ['None', 'Atheist / agnostic']) & np.isin(o['religiosity'], ['Observant', 'Devout'])
-    R['시각 Blind인데 운전'] = (o['health_vision'] == 'Blind') & ~np.isin(o['demo_driver_status'], ['Non-driver', 'Cannot drive'])
+    R["Dominant trait conflicts with the corresponding factor level"] = bad
+    R["Korean proficiency below Native for a domestic-born Korean citizen"] = o['lang_korean'] != 'Native'
+    R["Observant or Devout with no religious affiliation"] = np.isin(o['demo_religion_affiliation'], ['None', 'Atheist / agnostic']) & np.isin(o['religiosity'], ['Observant', 'Devout'])
+    R["Driving despite vision marked Blind"] = (o['health_vision'] == 'Blind') & ~np.isin(o['demo_driver_status'], ['Non-driver', 'Cannot drive'])
     ms, rl = o['demo_marital_status'], o['demo_relationship_length']
-    R['혼인 상태와 관계 기간 불일치'] = (np.isin(ms, ['Married', 'In a relationship', 'Engaged']) & (rl == 'Not in one')) | ((ms == 'Single') & (rl != 'Not in one'))
+    R["Marital status and relationship duration disagree"] = (np.isin(ms, ['Married', 'In a relationship', 'Engaged']) & (rl == 'Not in one')) | ((ms == 'Single') & (rl != 'Not in one'))
     if 'lifex_relationship_history' in o:
-        R['미혼인데 연애 이력이 결혼·재혼·사별'] = np.isin(ms, ['Single', 'In a relationship', 'Engaged']) & np.isin(o['lifex_relationship_history'], ['Married once', 'Remarried', 'Widowed'])
-        R['사별인데 상실 경험에 배우자·자녀 없음'] = (ms == 'Widowed') & ~np.isin(o['lifex_loss_experience'], ['Lost a partner / child', 'Multiple bereavements'])
-        R['석사 미만인데 학업 경로 Advanced degrees'] = ~np.isin(o['highest_education'], ["Master's", 'Doctorate', 'Postdoc']) & (o['lifex_education_journey'] == 'Advanced degrees')
+        R["Never married with a relationship history of marriage, remarriage or widowhood"] = np.isin(ms, ['Single', 'In a relationship', 'Engaged']) & np.isin(o['lifex_relationship_history'], ['Married once', 'Remarried', 'Widowed'])
+        R["Widowed without a reported loss of a partner or child"] = (ms == 'Widowed') & ~np.isin(o['lifex_loss_experience'], ['Lost a partner / child', 'Multiple bereavements'])
+        R["Advanced degrees in education history but attainment below a master's degree"] = ~np.isin(o['highest_education'], ["Master's", 'Doctorate', 'Postdoc']) & (o['lifex_education_journey'] == 'Advanced degrees')
         w = np.isin(o['demo_employment_status'], WORKING)
-        R['취업·비취업과 근무 일정 불일치'] = (w & (o['lstyle_work_schedule'] == 'Unemployed')) | (~w & (o['lstyle_work_schedule'] != 'Unemployed'))
+        R["Employment status and work schedule disagree"] = (w & (o['lstyle_work_schedule'] == 'Unemployed')) | (~w & (o['lstyle_work_schedule'] != 'Unemployed'))
     for m in kept_masks:
         h = mask_hits(o, m)
-        if h is not None: R[f"MatrAIx 규칙 {m['mask_id']}"] = h
+        if h is not None: R[f"MatrAIx rule {m['mask_id']}"] = h
     return pd.DataFrame(R)

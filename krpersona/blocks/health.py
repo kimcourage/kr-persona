@@ -4,7 +4,7 @@ import sys, pickle, json, numpy as np, pandas as pd, pyreadstat
 from krpersona import paths
 from krpersona.blocks import core
 R_D, R_A = 0.59, 0.58   # neuroticism - depression / anxiety correlations: Davenport et al. (2024, J Affect Disord Rep 17:100832) Tables 1-2 pooled r
-HT6 = ['1인', '부부', '부부+자녀', '한부모+자녀', '3세대 이상', '기타']
+HT6 = ['Single-person household', 'Couple', 'Couple with children', 'Single parent with children', 'Three or more generations', 'Other']
 
 def load():
     cols = ['sex', 'age', 'edu', 'marri_1', 'marri_2', 'EC1_1', 'EC_stt_1', 'ho_incm', 'town_t', 'genertn', 'cfam', 'wt_itvex', 'D_1_1', 'BP1', 'BS1_1', 'BS3_1',
@@ -41,7 +41,7 @@ def chi_matrix(d):
     for k in range(1, 4): X.append((d.inc4 == k).to_numpy(float))
     for k in range(1, 3): X.append((d.chronic == k).to_numpy(float))
     return np.stack(X, 1)
-CHI = ['절편', '여성'] + [f'{a}대' for a in ['30', '40', '50', '60', '70+']] + ['배우자 있음', '사별', '이혼·별거'] + HT6[1:] + ['비취업'] + ['중졸', '고졸', '대졸 이상'] + ['소득 중하', '소득 중상', '소득 상'] + ['만성질환 1개', '만성질환 2개+']
+CHI = ['Intercept', 'Female'] + ['Age 30–39', 'Age 40–49', 'Age 50–59', 'Age 60–69', 'Age 70+'] + ['Married with spouse', 'Widowed', 'Divorced or separated'] + HT6[1:] + ['Not employed'] + ['Middle school graduate', 'High school', 'College graduate or higher (including junior college)'] + ['Lower-middle income', 'Upper-middle income', 'High income'] + ['One chronic condition', 'Two or more chronic conditions']
 
 ITEMS = [f'p{i}' for i in range(1, 10)] + [f'g{i}' for i in range(1, 8)]
 
@@ -185,12 +185,12 @@ def posterior_draws(sem, d, M=5, rng=None, G_N=41, lim=4.0, chunk=400):
     return xi, sg
 
 # ---------------------------------------------------------------- block attributes
-SETS = {'chronic': ('health_chronic_condition', [['None'], ['Managed'], ['Multiple']], ['진단 0개', '1개', '2개 이상']),
-        'general': ('health_general_health', [['Excellent'], ['Good'], ['Fair'], ['Poor']], ['매우 좋음', '좋음', '보통', '나쁨']),
-        'smoking': ('lstyle_smoking', [['Never'], ['Former'], ['Occasional'], ['Regular']], ['비흡연', '과거 흡연', '가끔', '매일']),
-        'alcohol': ('lstyle_alcohol_use', [['Never'], ['Rarely'], ['Socially'], ['Regularly'], ['Heavily']], ['안 마심', '월 1회 미만', '월 1–4회', '주 2–3회', '주 4회 이상']),
-        'exercise': ('lstyle_exercise_freq', [['Daily'], ['Weekly'], ['Monthly'], ['Rarely', 'Never']], ['7일', '2–6일', '1일', '0일']),
-        'stress': ('health_stress_level', [['Very high'], ['High'], ['Moderate'], ['Low', 'None']], ['대단히 많이', '많이', '조금', '거의 안 느낌'])}
+SETS = {'chronic': ('health_chronic_condition', [['None'], ['Managed'], ['Multiple']], ['No diagnoses', '1 diagnosis', '2 or more diagnoses']),
+        'general': ('health_general_health', [['Excellent'], ['Good'], ['Fair'], ['Poor']], ['Very good', 'Good', 'Fair', 'Poor']),
+        'smoking': ('lstyle_smoking', [['Never'], ['Former'], ['Occasional'], ['Regular']], ['Never smoked', 'Former smoker', 'Occasionally', 'Daily']),
+        'alcohol': ('lstyle_alcohol_use', [['Never'], ['Rarely'], ['Socially'], ['Regularly'], ['Heavily']], ['Never', 'Less than monthly', '1–4 times per month', '2–3 times per week', '4 or more times per week']),
+        'exercise': ('lstyle_exercise_freq', [['Daily'], ['Weekly'], ['Monthly'], ['Rarely', 'Never']], ['7 days', '2–6 days', '1 day', '0 days']),
+        'stress': ('health_stress_level', [['Very high'], ['High'], ['Moderate'], ['Low', 'None']], ['Extremely high', 'High', 'Some', 'Almost none'])}
 ORDER = ['chronic', 'general', 'smoking', 'alcohol', 'exercise', 'stress']
 BGP = ['sex', 'ag7', 'edu4', 'mar4', 'emp5', 'inc4', 'urban2']
 PAIRS = [('sex', 'ag7'), ('ag7', 'edu4'), ('sex', 'mar4'), ('ag7', 'emp5')]
@@ -246,7 +246,7 @@ if __name__ == '__main__':
     else: sem = fit_sem(d)
     print('SEM n', sem['n'], 'rho resid', round(sem['rho_resid'], 3), 'V', np.round(sem['V'], 3)); print('lambda', np.round(sem['lam'], 2))
     print('kappa (somatic items)', np.round(sem['kappa'][SOMATIC], 3), 'loglik', round(sem.get('loglik', np.nan), 2), 'parameters', sem.get('n_par'))
-    print(pd.DataFrame(np.hstack([sem['G'], sem['G_sig']]), index=CHI, columns=['우울', '불안', '신체_우울', '신체_불안']).round(3).to_string())
+    print(pd.DataFrame(np.hstack([sem['G'], sem['G_sig']]), index=CHI, columns=['Depression', 'Anxiety', 'Somatic depression', 'Somatic anxiety']).round(3).to_string())
     # neuroticism link
     P = json.load(open(paths.art('models', f'pers_params{core.SUF}.json'))); PhiNN = np.array(P['Phi'])[4, 4]; V = sem['V']
     beta = np.array([R_D * np.sqrt(V[0, 0]) / np.sqrt(PhiNN), R_A * np.sqrt(V[1, 1]) / np.sqrt(PhiNN)])

@@ -13,8 +13,8 @@ run render_check_full $PY -m krpersona.validate.render_check "$SO/personas.parqu
 run compare           $PY -m krpersona.validate.compare "$SO/internal.parquet" "$SO/personas.parquet" "$V/compare_out_on.pkl"
 run sampler_check     $PY tests/test_sampler.py
 run audit             $PY -m krpersona.validate.audit "$SO/personas.parquet" "$V/audit_out_on.pkl"
-run language_check    $PY -m krpersona.validate.language_check "$V/language_check.pkl" "검증 표본=$SV/personas.parquet" "최종 표본=$SO/personas.parquet"
+run language_check    $PY -m krpersona.validate.language_check "$V/language_check.pkl" "Validation=$SV/personas.parquet" "Final=$SO/personas.parquet"
 # consistency rate with each rule set (validation sample, final sample and MatrAIx Korean-culture-Native adults)
-T=("검증 표본(80% 모형)=$SV/personas.parquet" "최종 표본(100% 모형)=$SO/personas.parquet")
+T=("Validation (80% models)=$SV/personas.parquet" "Final (100% models)=$SO/personas.parquet")
 for k in 4 3 2 1; do run rules_set$k $PY -m krpersona.validate.rules_summary $k "$V/rules_set$k.pkl" "${T[@]}"; done
 run rules_groups_set4 $PY -m krpersona.validate.rules_groups 4 "$V/rules4_groups.pkl" "${T[@]}"

@@ -1,47 +1,47 @@
-﻿규칙,지표,검증 표본(80% 모형),최종 표본(100% 모형),MatrAIx 한국 Native 성인
-세트 4,n,20000.0,20000.0,37237.0
-세트 4,hard 하나 이상(전체),0.1619,0.16045,0.9964014286865215
-세트 4,soft 하나 이상,0.2452,0.24185,1.0
-세트 4,hard 하나 이상(인구 정의 규칙 제외),0.1619,0.16045,0.9951660982356259
-세트 4,hard 하나 이상: 인구 정의 규칙,0.0,0.0,0.26194376560947447
-세트 4,hard 하나 이상: 한국 속성 관련 규칙(한국 속성만 + 섞임),0.0,0.0,0.979509627521014
-세트 4,hard 하나 이상: 한국 속성만 규칙,0.0,0.0,0.8818379568708543
-세트 4,한국 속성만 hard 규칙 수(적용된 것),81.0,81.0,79.0
-세트 4,hard 하나 이상: 섞임 규칙,0.0,0.0,0.8552783521765985
-세트 4,섞임 hard 규칙 수(적용된 것),36.0,36.0,36.0
-세트 4,hard 하나 이상: MatrAIx 속성만 규칙,0.1619,0.16045,0.8200982893358756
-세트 4,MatrAIx 속성만 hard 규칙 수(적용된 것),46.0,46.0,46.0
-세트 3,n,20000.0,20000.0,37237.0
-세트 3,hard 하나 이상(전체),0.0003,0.0004,0.9999462899803958
-세트 3,soft 하나 이상,0.80145,0.79585,1.0
-세트 3,hard 하나 이상(인구 정의 규칙 제외),0.0003,0.0004,0.9999462899803958
-세트 3,hard 하나 이상: 인구 정의 규칙,0.0,0.0,0.26194376560947447
-세트 3,hard 하나 이상: 한국 속성 관련 규칙(한국 속성만 + 섞임),0.0003,0.0004,0.998308134382469
-세트 3,hard 하나 이상: 한국 속성만 규칙,0.0003,0.0003,0.9633429116201627
-세트 3,한국 속성만 hard 규칙 수(적용된 것),48.0,48.0,46.0
-세트 3,hard 하나 이상: 섞임 규칙,0.0,0.0001,0.96240298627709
-세트 3,섞임 hard 규칙 수(적용된 것),41.0,41.0,41.0
-세트 3,hard 하나 이상: MatrAIx 속성만 규칙,0.0,0.0,0.9826248086580551
-세트 3,MatrAIx 속성만 hard 규칙 수(적용된 것),44.0,44.0,44.0
-세트 2,n,20000.0,20000.0,37237.0
-세트 2,hard 하나 이상(전체),0.0,0.0001,0.9998657249509896
-세트 2,soft 하나 이상,0.6093,0.60905,1.0
-세트 2,hard 하나 이상(인구 정의 규칙 제외),0.0,0.0001,0.9997583049117813
-세트 2,hard 하나 이상: 인구 정의 규칙,0.0,0.0,0.26194376560947447
-세트 2,hard 하나 이상: 한국 속성 관련 규칙(한국 속성만 + 섞임),0.0,0.0001,0.9973950640491984
-세트 2,hard 하나 이상: 한국 속성만 규칙,0.0,0.0,0.9252893627306173
-세트 2,한국 속성만 hard 규칙 수(적용된 것),35.0,35.0,34.0
-세트 2,hard 하나 이상: 섞임 규칙,0.0,0.0001,0.9563874640814244
-세트 2,섞임 hard 규칙 수(적용된 것),36.0,36.0,36.0
-세트 2,hard 하나 이상: MatrAIx 속성만 규칙,0.0,0.0,0.9480087010231759
-세트 2,MatrAIx 속성만 hard 규칙 수(적용된 것),30.0,30.0,30.0
-세트 1,n,20000.0,20000.0,37237.0
-세트 1,hard 하나 이상(전체),0.0,0.0,1.0
-세트 1,soft 하나 이상,0.66935,0.66405,0.9999194349705938
-세트 1,hard 하나 이상: 한국 속성 관련 규칙(한국 속성만 + 섞임),0.0,0.0,1.0
-세트 1,hard 하나 이상: 한국 속성만 규칙,0.0,0.0,1.0
-세트 1,한국 속성만 hard 규칙 수(적용된 것),28.0,28.0,27.0
-세트 1,hard 하나 이상: 섞임 규칙,0.0,0.0,0.8875312189488949
-세트 1,섞임 hard 규칙 수(적용된 것),17.0,17.0,17.0
-세트 1,hard 하나 이상: MatrAIx 속성만 규칙,0.0,0.0,0.20149313854499556
-세트 1,MatrAIx 속성만 hard 규칙 수(적용된 것),10.0,10.0,10.0
+﻿rule_set,metric,validation_80,final_100,matraix_korean_native_adults
+Set 4,n,20000.0,20000.0,37237.0
+Set 4,At least one hard violation (all),0.1619,0.16045,0.9964014286865215
+Set 4,At least one soft violation,0.2452,0.24185,1.0
+Set 4,At least one hard violation excluding population definitions,0.1619,0.16045,0.9951660982356259
+Set 4,"At least one hard violation, Population definition",0.0,0.0,0.26194376560947447
+Set 4,At least one hard violation involving Korean attributes (Korean-only and mixed rules),0.0,0.0,0.979509627521014
+Set 4,"At least one hard violation, Korean only",0.0,0.0,0.8818379568708543
+Set 4,"Applicable hard rules, Korean only",81.0,81.0,79.0
+Set 4,"At least one hard violation, Mixed",0.0,0.0,0.8552783521765985
+Set 4,"Applicable hard rules, Mixed",36.0,36.0,36.0
+Set 4,"At least one hard violation, MatrAIx only",0.1619,0.16045,0.8200982893358756
+Set 4,"Applicable hard rules, MatrAIx only",46.0,46.0,46.0
+Set 3,n,20000.0,20000.0,37237.0
+Set 3,At least one hard violation (all),0.0003,0.0004,0.9999462899803958
+Set 3,At least one soft violation,0.80145,0.79585,1.0
+Set 3,At least one hard violation excluding population definitions,0.0003,0.0004,0.9999462899803958
+Set 3,"At least one hard violation, Population definition",0.0,0.0,0.26194376560947447
+Set 3,At least one hard violation involving Korean attributes (Korean-only and mixed rules),0.0003,0.0004,0.998308134382469
+Set 3,"At least one hard violation, Korean only",0.0003,0.0003,0.9633429116201627
+Set 3,"Applicable hard rules, Korean only",48.0,48.0,46.0
+Set 3,"At least one hard violation, Mixed",0.0,0.0001,0.96240298627709
+Set 3,"Applicable hard rules, Mixed",41.0,41.0,41.0
+Set 3,"At least one hard violation, MatrAIx only",0.0,0.0,0.9826248086580551
+Set 3,"Applicable hard rules, MatrAIx only",44.0,44.0,44.0
+Set 2,n,20000.0,20000.0,37237.0
+Set 2,At least one hard violation (all),0.0,0.0001,0.9998657249509896
+Set 2,At least one soft violation,0.6093,0.60905,1.0
+Set 2,At least one hard violation excluding population definitions,0.0,0.0001,0.9997583049117813
+Set 2,"At least one hard violation, Population definition",0.0,0.0,0.26194376560947447
+Set 2,At least one hard violation involving Korean attributes (Korean-only and mixed rules),0.0,0.0001,0.9973950640491984
+Set 2,"At least one hard violation, Korean only",0.0,0.0,0.9252893627306173
+Set 2,"Applicable hard rules, Korean only",35.0,35.0,34.0
+Set 2,"At least one hard violation, Mixed",0.0,0.0001,0.9563874640814244
+Set 2,"Applicable hard rules, Mixed",36.0,36.0,36.0
+Set 2,"At least one hard violation, MatrAIx only",0.0,0.0,0.9480087010231759
+Set 2,"Applicable hard rules, MatrAIx only",30.0,30.0,30.0
+Set 1,n,20000.0,20000.0,37237.0
+Set 1,At least one hard violation (all),0.0,0.0,1.0
+Set 1,At least one soft violation,0.66935,0.66405,0.9999194349705938
+Set 1,At least one hard violation involving Korean attributes (Korean-only and mixed rules),0.0,0.0,1.0
+Set 1,"At least one hard violation, Korean only",0.0,0.0,1.0
+Set 1,"Applicable hard rules, Korean only",28.0,28.0,27.0
+Set 1,"At least one hard violation, Mixed",0.0,0.0,0.8875312189488949
+Set 1,"Applicable hard rules, Mixed",17.0,17.0,17.0
+Set 1,"At least one hard violation, MatrAIx only",0.0,0.0,0.20149313854499556
+Set 1,"Applicable hard rules, MatrAIx only",10.0,10.0,10.0

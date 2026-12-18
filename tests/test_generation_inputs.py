@@ -48,7 +48,7 @@ def test_local_model_overrides_bundle_per_file(inputs):
 
 def test_changed_bundle_file_is_rejected(inputs):
     (inputs / 'models/dev_models.pkl').write_bytes(b'changed')
-    with pytest.raises(ValueError, match='변경되었거나 손상'):
+    with pytest.raises(ValueError, match='changed or corrupted'):
         check_inputs()
 
 
@@ -57,18 +57,18 @@ def test_unexpected_manifest_entry_is_rejected(inputs):
     data = json.loads(manifest.read_text())
     data['files'][0]['file'] = '../private.pkl'
     manifest.write_text(json.dumps(data))
-    with pytest.raises(ValueError, match='파일 구성'):
+    with pytest.raises(ValueError, match='file list'):
         check_bundle(inputs)
 
 
 def test_missing_file_has_actionable_error(inputs):
     (inputs / 'census/syn_s1_P.parquet').unlink()
-    with pytest.raises(FileNotFoundError, match='bundle 폴더'):
+    with pytest.raises(FileNotFoundError, match='bundle directory'):
         check_inputs()
 
 
 def test_validation_requires_separate_inputs(inputs):
-    with pytest.raises(FileNotFoundError, match='80% 모형'):
+    with pytest.raises(FileNotFoundError, match='80% models'):
         check_inputs(holdout=True)
 
 
@@ -80,5 +80,5 @@ def test_mask_compilation_can_omit_previous_rule_masks(inputs, monkeypatch):
 
 def test_missing_matraix_has_actionable_error(inputs):
     paths.graph_path().unlink()
-    with pytest.raises(FileNotFoundError, match='MatrAIx 경로'):
+    with pytest.raises(FileNotFoundError, match='MatrAIx path'):
         check_inputs()

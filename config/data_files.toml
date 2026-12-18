@@ -1,5 +1,5 @@
 # Raw data files, relative to data_dir (config/paths.toml).
-# The files are not part of this repository; see docs/03_자료.md for how to obtain them.
+# The files are not part of this repository; see docs/03_data_sources.md for how to obtain them.
 # When a source is replaced by a newer release, change the file name here only.
 
 [census2020]

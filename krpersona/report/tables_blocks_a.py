@@ -16,7 +16,7 @@ From the saved models (artifacts/models; '100%' = all data, '80%' = KR_HOLDOUT=1
 From the raw data (only if config/paths.toml points to the microdata): fit of the 80% models on the held-out 20%
   block_a_holdout_pers.csv     R^2 of the sex-age model and residual correlations, training vs held-out (KGSS 2009/2011/2012)
   block_a_holdout_values.csv   within-group correlations of relative value scores: held-out vs model S_w vs design model (KGSS 2021)
-  block_a_holdout_dev.csv      class shares and log-likelihood among held-out professionals (지역별고용조사 2025 상반기 B형)
+  block_a_holdout_dev.csv      class shares and log-likelihood among held-out professionals (Local Area Labour Force Survey 2025 H1, type B)
 usage: python -m krpersona.report.tables_blocks_a
 """
 import json, pickle
@@ -34,7 +34,7 @@ F = PM.FACT
 
 def save(df, name):
     OUT.mkdir(parents=True, exist_ok=True)
-    df.to_csv(OUT / name, index=False, encoding='utf-8-sig')
+    df.to_csv(OUT / name, index=False, encoding='utf-8-sig', lineterminator='\n')
     print(name, df.shape)
 
 
@@ -49,7 +49,7 @@ def pers_tables():
     for lab, suf in MODELS:
         p = load(f'pers_params{suf}.json')
         for mat in ['B', 'Bobs', 'se']:
-            for nm, row in zip(p['names'], p[mat]):
+            for nm, row in zip(PM.NAMES, p[mat], strict=True):
                 coef.append(dict(model=lab, matrix=mat, term=nm, **{f: round(v, 4) for f, v in zip(F, row)}))
         Phi = np.array(p['Phi']); d = np.sqrt(np.diag(Phi))
         for mat, M in [('Phi', Phi), ('R', Phi / np.outer(d, d)), ('corr_obs', np.array(p['corr_obs']))]:
@@ -65,7 +65,7 @@ def pers_tables():
                              source='Choi et al. (2025) Table 3, KOR employee T1 (n = 856)'))
         for f in IPIP[d]:
             b = SAME_FACET.get(f); r = dict(instrument='IPIP-NEO', domain=d, facet=f, attribute=f'big5_{f}', loading=LAM_IPIP[f],
-                                            source='장승민 (2017) 표 7, 성인 표본 (N = 334)')
+                                            source='Jang (2017), Table 7, adult sample (N = 334)')
             if b:
                 lb, l = LAM_BFI2[b], LAM_IPIP[f]
                 rho = float(np.clip((SAME_FACET_R - lb * l) / np.sqrt((1 - lb ** 2) * (1 - l ** 2)), 0, 1))
@@ -86,20 +86,20 @@ def values_tables():
         th = np.deg2rad(p['theta_deg']); U = np.stack([np.cos(th), np.sin(th)], 1); CG = np.array(p['C_Gamma']); sd = np.array(p['sd'])
         gshare = np.einsum('jk,kl,jl->j', U, CG, U) / sd ** 2
         for j, v in enumerate(p['vals']):
-            summ.append(dict(model=lab, value=v, ko=p['ko'][j], theta_theory=p['theta_theory_deg'][j], theta_mds=p['theta_deg'][j], mds_radius=p['mds_radius'][j],
+            summ.append(dict(model=lab, value=v, ko=VM.VALUE_NAMES[j], theta_theory=p['theta_theory_deg'][j], theta_mds=p['theta_deg'][j], mds_radius=p['mds_radius'][j],
                              half_circ_sd_deg=p['heldout']['half_circ_sd_deg'][j], psi2_mds=round(p['psi2'][j], 4), psi2_theory=round(p['theory_fit']['psi2'][j], 4),
                              vbar=round(p['vbar'][j], 4), alpha=round(p['alpha'][j], 4), sd_total=round(sd[j], 4), link_share=round(p['link_share'][j], 4),
                              group_share=round(float(gshare[j]), 4)))
         se = np.array(p['se'])
-        for k, nm in enumerate(p['names']):
+        for k, nm in enumerate(VM.NAMES):
             gam.append(dict(model=lab, term=nm, nu1=round(p['G'][0][k], 4), nu2=round(p['G'][1][k], 4), se_nu1=round(se[0, k], 4), se_nu2=round(se[1, k], 4)))
-        for j, v in enumerate(p['ko']):
-            sw.append(dict(model=lab, value=v, **{w: round(x, 4) for w, x in zip(p['ko'], p['Sw'][j])}))
+        for j, v in enumerate(VM.VALUE_NAMES):
+            sw.append(dict(model=lab, value=v, **{w: round(x, 4) for w, x in zip(p['vals'], p['Sw'][j])}))
             link.append(dict(model=lab, value=v, **{f'L_{f}': round(x, 4) for f, x in zip(F, p['L_pers'][j])},
                              **{f'r_model_{f}': round(x, 3) for f, x in zip(F, p['r_implied'][j])}, **{f'r_lit_{f}': x for f, x in zip(F, p['r_lit'][j])}))
         for j in range(10):
             for k in range(j + 1, 10):
-                corr.append(dict(model=lab, value_1=p['ko'][j], value_2=p['ko'][k], r_within_obs=round(p['r_within_obs'][j][k], 3),
+                corr.append(dict(model=lab, value_1=VM.VALUE_NAMES[j], value_2=VM.VALUE_NAMES[k], r_within_obs=round(p['r_within_obs'][j][k], 3),
                                  r_within_design=round(p['r_within_design'][j][k], 3)))
         for q, v in [('n', p['n']), ('sigma2', p['sigma2']), ('sigma2_theory_angles', p['theory_fit']['sigma2']), ('psi2_mean', float(np.mean(p['psi2']))),
                      ('r0', p['sigma2'] / (p['sigma2'] + float(np.mean(p['psi2'])))), ('sigma0_2', p['sigma0_2']), ('heldout_ss_theory', p['heldout']['ss_theory']),
@@ -123,7 +123,7 @@ def values_tables():
 
 # ---------------------------------------------------------------- developer status
 def dev_tables():
-    terms = ['절편', '여성'] + [f'ag7={x}' for x in core.BG['ag7'][0][1:]] + [f'edu5={x}' for x in core.BG['edu5'][0][1:]]
+    terms = ['Intercept', 'Female'] + [f'ag7={x}' for x in core.BG['ag7'][0][1:]] + [f'edu5={x}' for x in core.BG['edu5'][0][1:]]
     from krpersona.blocks.labor_income import IND12_LAB
     terms += [f'ind12={x}' for x in IND12_LAB[1:]]
     rows = []
@@ -181,7 +181,7 @@ def holdout_kgss():
     rows = []
     for j in range(10):
         for k in range(j + 1, 10):
-            rows.append(dict(value_1=VM.KO[j], value_2=VM.KO[k], held_out=round(Rh[j, k], 3), model_Sw=round(v80['r_within_obs'][j][k], 3),
+            rows.append(dict(value_1=VM.VALUE_NAMES[j], value_2=VM.VALUE_NAMES[k], held_out=round(Rh[j, k], 3), model_Sw=round(v80['r_within_obs'][j][k], 3),
                              design_iid=round(v80['r_within_design'][j][k], 3)))
     t = pd.DataFrame(rows)
     t.loc[len(t)] = dict(value_1='(mean |diff| vs held-out)', value_2=f'n = {len(d)}', held_out=None,

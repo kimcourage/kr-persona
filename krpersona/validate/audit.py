@@ -30,7 +30,7 @@ def run(M, REF):
         s = scope(M); h = hit(M) & s
         if sev == 'hard': any_h |= h
         out.append((rid, grp, sev, desc, int(s.sum()), float(h.sum() / s.sum()) if s.sum() else np.nan))
-    return pd.DataFrame(out, columns=['id', '묶음', '종류', '설명', '해당 수', '위반 비율']), float(any_h.mean())
+    return pd.DataFrame(out, columns=['id', 'rule_group', 'kind', 'description', 'eligible', 'violation_rate']), float(any_h.mean())
 adult = np.isin(MKR[:, ci['age_bracket']], [vals['age_bracket'].index(b) for b in dc.ADULT_BRACKETS])
 MA = MKR[adult]
 P = pd.read_parquet(sys.argv[1])
@@ -39,14 +39,14 @@ for j, c in enumerate(cols):
     if c in P.columns:
         lut = {v: i for i, v in enumerate(vals[c])}; M[:, j] = P[c].astype(object).map(lambda v: lut.get(v, 255)).to_numpy(np.uint8)
 ra, ha = run(MA, 2026); rb, hb = run(M, 2020)
-T = ra[['id', '묶음', '종류', '설명']].copy(); T['MatrAIx 한국 Native 성인'] = ra['위반 비율']; T['생성 표본'] = rb['위반 비율']
-T = T[T['MatrAIx 한국 Native 성인'].notna() | T['생성 표본'].notna()]
+T = ra[['id', 'rule_group', 'kind', 'description']].copy(); T['matraix_korean_native_adults'] = ra['violation_rate']; T['generated_sample'] = rb['violation_rate']
+T = T[T['matraix_korean_native_adults'].notna() | T['generated_sample'].notna()]
 A, B = an.checks(MA), an.checks(M)
 keys = ['lang_korean_native_or_fluent', 'lang_korean_none', 'primary_mandarin', 'lang_mandarin_native', 'also_china_native', 'also_japan_native',
         'cultural_background_collectivist_east_asian', 'ethnicity_east_asian', 'immig_first_gen', 'citizen_by_birth_AND_first_gen_immigrant',
         'monocultural_AND_multiple_native_cultures', 'never_left_hometown_AND_other_native_culture', 'zero_native_languages', 'monolingual_with_2plus_native_langs',
         'age18_24_doctorate_or_postdoc', 'age13_24_exp_11plus_years', 'age13_24_director_vp_csuite', 'employment_retired_AND_age_under_45',
         'dominant_extraversion_AND_bfi2_extraversion_low', 'corr_bfi2_extraversion_vs_ipip_facet_mean', 'corr_bfi2_extraversion_vs_own_facets']
-K2 = pd.DataFrame([(k, A[k], B[k]) for k in keys], columns=['점검', 'MatrAIx 한국 Native 성인', '생성 표본'])
+K2 = pd.DataFrame([(k, A[k], B[k]) for k in keys], columns=['check', 'matraix_korean_native_adults', 'generated_sample'])
 pd.to_pickle({'demo': T, 'any_hard': (ha, hb), 'kr': K2, 'n': (len(MA), len(M))}, sys.argv[2])
 pd.set_option('display.width', 220); print(T.round(4).to_string(index=False)); print('any hard', round(ha, 4), round(hb, 4)); print(K2.round(4).to_string(index=False))

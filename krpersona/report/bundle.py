@@ -26,27 +26,27 @@ def check_storage(root):
 
     sem = read('models/health_models.pkl')['sem']
     if {'X', 'idx'} & sem.keys():
-        raise ValueError('건강 모형에 응답자별 설계행렬 또는 행 번호가 포함되어 있습니다.')
+        raise ValueError('The health model contains respondent-level design rows or row indices.')
     for values, weights in read('models/labor_income_models.pkl')['income']['donors'].values():
         if len(values) != 200 or len(weights) != 200 or not np.all(np.asarray(weights) == 1):
-            raise ValueError('소득 모형에는 구간별 200개 분위값과 동일 가중치가 필요합니다.')
+            raise ValueError('Each income band requires 200 equally weighted quantiles.')
     groups = Counter((tuple(gaps), float(weight))
                      for pool in read('models/family_models.pkl')['donors'].values()
                      for gaps, weight in pool)
     if not groups or min(groups.values()) < 5:
-        raise ValueError('가족 모형의 묶음 평균 구조를 확인해 주세요. 최소 묶음 크기는 5입니다.')
+        raise ValueError('Family model groups must contain at least five records.')
     gaps = read('census/aggregates.pkl')['gap']
     if not isinstance(gaps, dict) or not {'value', 'count'} <= gaps.keys():
-        raise ValueError('자녀 연령 차이는 개별 기록 배열이 아닌 빈도표여야 합니다.')
+        raise ValueError('Age gaps between children must be stored as frequency tables.')
     if len(gaps['value']) != len(gaps['count']) or not len(gaps['count']) or min(gaps['count']) < 10:
-        raise ValueError('자녀 연령 차이 빈도표의 범주별 빈도는 10 이상이어야 합니다.')
+        raise ValueError('Each child age-gap category requires at least ten observations.')
 
 
 def build():
     source, destination = paths.art(), paths.bundle()
     for name in sorted(BUNDLE_FILES):
         if not (source / name).is_file():
-            raise FileNotFoundError(f'생성 입력 파일이 없습니다: {name}')
+            raise FileNotFoundError(f'Missing generation input: {name}')
     check_storage(source)
     entries = []
     for name in sorted(BUNDLE_FILES):

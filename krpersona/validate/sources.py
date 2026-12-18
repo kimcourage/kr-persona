@@ -50,7 +50,7 @@ def census():
              lifex_geographic_mobility=lab_map([['Moved internationally'], ['Moved nationally'], ['Moved within region'], ['Never left hometown']]),
              lstyle_pet_ownership=lab_map([['None'], ['Dog'], ['Cat'], ['Other'], ['Multiple pets']]),
              lstyle_commute_mode=lab_map([['Walk'], ['Bike'], ['Car'], ['Public transit'], ['Rideshare'], ['Other'], ['Remote'], ['Not applicable']]))
-    return dict(name='인구주택총조사 2020(20% 가구)', real=R, w=P.hw.to_numpy(float), to_class=T, extra=dict(k=k, rel=P.rel.to_numpy(), age=age))
+    return dict(name='Census 2020 (20% of households)', real=R, w=P.hw.to_numpy(float), to_class=T, extra=dict(k=k, rel=P.rel.to_numpy(), age=age))
 
 # ---------------------------------------------------------------- KNHANES
 def knhanes():
@@ -76,8 +76,8 @@ def knhanes():
              kr_depression_level=lab_map([['Minimal'], ['Mild'], ['Moderate'], ['Moderately severe'], ['Severe']]), kr_anxiety_level=lab_map([['Minimal'], ['Mild'], ['Moderate'], ['Severe']]),
              health_mental_health=lab_map([['Thriving'], ['Stable'], ['Struggling'], ['In crisis']]))
     R.loc[R.highest_education.isna(), 'highest_education'] = -1
-    # KNHANES edu4: 1 초졸 이하, 2 중졸, 3 고졸, 4 대졸 이상 -> classes {초졸 이하}, {중졸, 고졸, 대학 미졸업}, {전문대졸 이상}
-    return dict(name='국민건강영양조사 2022(20%)', real=R, w=d.w.to_numpy(float), to_class=T, extra=dict(phq=phq.to_numpy(), gen=gen))
+    # KNHANES edu4: 1 elementary school or below, 2 middle school, 3 high school, 4 college or above -> classes {elementary school or below}, {middle school, high school, incomplete college}, {junior college or above}
+    return dict(name='KNHANES 2022 (20%)', real=R, w=d.w.to_numpy(float), to_class=T, extra=dict(phq=phq.to_numpy(), gen=gen))
 
 # ---------------------------------------------------------------- EAPS
 def eaps():
@@ -88,7 +88,7 @@ def eaps():
     T = dict(gender_identity=F_SEX, age_bracket=lab_map([['18-24'], ['25-34'], ['35-44'], ['45-54'], ['55-64'], ['65-74'], ['75-84', '85+']]),
              highest_education=lab_map([['No formal', 'Primary', 'Secondary', 'Some college'], ["Associate's"], ["Bachelor's"], ["Master's", 'Doctorate', 'Postdoc']]),
              company_size=lab_map([['Solo / freelance'], ['Public sector'], ['1-4 employees'], ['5-9 employees'], ['10-29 employees'], ['30-99 employees'], ['100-299 employees'], ['300+ employees']]))
-    return dict(name='지역별고용조사 2025 상반기 취업자(20%)', real=R, w=e.w.to_numpy(float), to_class=T,
+    return dict(name='Local Area Labour Force Survey 2025 H1 (20%, employed)', real=R, w=e.w.to_numpy(float), to_class=T,
                 scope=lambda P: P.demo_employment_status.astype(str).isin(['Full-time', 'Part-time', 'Self-employed', 'Gig / freelance', 'Unpaid family worker']).to_numpy())
 
 # ---------------------------------------------------------------- HFCS (household attributes, adult weighted)
@@ -100,7 +100,7 @@ def hfcs():
     R = pd.DataFrame(dict(demo_household_income=usd, socioeconomic_band=ses))
     T = dict(demo_household_income=lab_map([['<$25k'], ['$25k-50k'], ['$50k-100k'], ['$100k-200k'], ['$200k+']]),
              socioeconomic_band=lab_map([['Low income'], ['Lower-middle'], ['Middle'], ['Upper-middle'], ['High income']]))
-    return dict(name='가계금융복지조사 2025(20% 가구, 성인 가중)', real=R, w=(h.w * h.nad).to_numpy(float), to_class=T,
+    return dict(name='Household Finances and Living Conditions 2025 (20% of households, adult weighted)', real=R, w=(h.w * h.nad).to_numpy(float), to_class=T,
                 extra=dict(own=h.own.to_numpy(), mort=h.mort.to_numpy(), wad=(h.w * h.nad).to_numpy(float)))
 
 # ---------------------------------------------------------------- KGSS (2016-2025 held-out respondents)
@@ -116,7 +116,7 @@ def kgss():
     years = {}
     for a in K['order']:
         M = K['models'][a]
-        if M['age_mode'] == '출생 코호트 맞춤' or not any(y >= 2016 for y in M['years']): continue
+        if M['age_mode'] == 'Birth cohort alignment' or not any(y >= 2016 for y in M['years']): continue
         it = M['cat']; y = KG.recode(C[a].fillna(-99).to_numpy(), it['codes'])
         # comparison classes: merge Korean categories that share an output label (custom or MatrAIx), so MatrAIx personas can be mapped too
         par = list(range(len(it['codes'])))

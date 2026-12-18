@@ -1,4 +1,4 @@
-﻿속성,n,s,CV이득_1인당,max_abs_delta,n_80,s_80,CV이득_1인당_80,max_abs_delta_80
+﻿attribute,n,s,cv_gain_per_person,max_abs_delta,n_80,s_80,cv_gain_per_person_80,max_abs_delta_80
 demo_religion_affiliation,1149.0,0.1,0.00567,0.034,940.0,0.1,0.00615,0.0253
 religiosity,1140.0,0.05,0.00143,0.0068,932.0,0.05,0.00031,0.0068
 political_lean,1136.0,0.025,0.0008,0.0006,932.0,0.025,0.00051,0.0006

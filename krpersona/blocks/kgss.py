@@ -85,7 +85,7 @@ SPEC = {
 # (read an English newspaper / talk with English speakers / write a letter; 1 = very well ... 5 = not at all), mean of the 3 items:
 # <= 1.5 Fluent (C1-C2), <= 3 (average or better) Intermediate (B1-B2), 5 on all items None, otherwise Basic (A1-A2)  [assumed mapping]
 ADD_ATTRS = {'english_proficiency': ['ENGPROF1', 'ENGPROF2', 'ENGPROF3']}
-ADD_ROWS = [{'속성': 'english_proficiency', '추정에 쓰는 연도': '2018', '생성 시 연도': '2018년', '연령 처리': '출생 코호트 맞춤', '선택 부모(최대 3)': '(배경 변수만)'}]
+ADD_ROWS = [{'attribute': 'english_proficiency', 'estimation_years': '2018', 'generation_years': '2018', 'age_handling': 'Birth cohort alignment', 'selected_parents_max_3': '(Background only)'}]
 SPEC['english_proficiency'] = [([0], 'Fluent (C1-C2)'), ([1], 'Intermediate (B1-B2)'), ([2], 'Basic (A1-A2)'), ([3], 'None')]
 QUANT = ['Signature', 'Strong', 'Moderate', 'Slight', 'Absent']
 BGK = ['sex', 'ag7', 'edu5', 'mar4', 'emp2', 'urban2', 'reg7']      # KGSS background parents
@@ -131,7 +131,7 @@ def load(keep_all=False):
     E = pd.concat([g(v) for v in ADD_ATTRS['english_proficiency']], axis=1); me = E.mean(axis=1).where(E.notna().all(1))
     C['english_proficiency'] = pd.Series(np.select([me <= 1.5, me <= 3, me >= 5], [0, 1, 3], 2), index=df.index).where(me.notna())
     # background codes on the generator's levels
-    e = df.EDUC.to_numpy(); gr = df.GRADUATE.to_numpy(); grad = ~np.isin(gr, [2, 3])     # 중퇴·재학 중 = not completed; missing -> completed
+    e = df.EDUC.to_numpy(); gr = df.GRADUATE.to_numpy(); grad = ~np.isin(gr, [2, 3])     # dropout or enrolled = incomplete, missing -> completed
     B = pd.DataFrame(index=df.index)
     B['sex'] = (df.SEX == 2).astype(int); B['ag7'] = core.ag7(df.AGE)
     B['edu5'] = np.select([np.isin(e, [0, 1, 2, 8]) | ((e == 3) & ~grad), (e == 3) | (np.isin(e, [4, 5]) & ~grad), e == 4, (e == 5) | (np.isin(e, [6, 7]) & ~grad), np.isin(e, [6, 7])], [0, 1, 2, 3, 4], -1)
@@ -177,8 +177,8 @@ def load(keep_all=False):
 
 # ---------------------------------------------------------------- estimation
 def years_of(row):
-    yrs = [int(x) for x in str(row['추정에 쓰는 연도']).split(', ')]
-    gtxt = row['생성 시 연도']; m_ = re.match(r'(\d{4})·(\d{4}) 보간\((\d+):(\d+)\)', gtxt)
+    yrs = [int(x) for x in str(row['estimation_years']).split(', ')]
+    gtxt = row['generation_years']; m_ = re.match(r'Interpolate (\d{4}) and (\d{4}) \((\d+):(\d+)\)', gtxt)
     gw = {int(m_.group(1)): int(m_.group(3)), int(m_.group(2)): int(m_.group(4))} if m_ else {int(gtxt[:4]): 1}
     t = sum(gw.values()); return yrs, {k: v / t for k, v in gw.items()}
 
@@ -190,16 +190,16 @@ def block_table():
 def fit_all(quick=False, only=None):
     t0 = time.time(); df, C, B, X_, mx = load()
     T = block_table()
-    info = {a: cat_info(a, mx.values) for a in T['속성']}
-    Y = {a: pd.Series(recode(C[a].fillna(-99).to_numpy(), info[a]['codes']), index=df.index) for a in T['속성']}
+    info = {a: cat_info(a, mx.values) for a in T['attribute']}
+    Y = {a: pd.Series(recode(C[a].fillna(-99).to_numpy(), info[a]['codes']), index=df.index) for a in T['attribute']}
     w_all = df.FINALWT.to_numpy(float)
     models = {}
     for _, row in T.iterrows():
-        a = row['속성']
+        a = row['attribute']
         if only and a not in only: continue
-        yrs, gw = years_of(row); age_mode = row['연령 처리']
-        bgk = BGC if age_mode == '출생 코호트 맞춤' else BGK
-        par_in = [] if row['선택 부모(최대 3)'] == '(배경 변수만)' else [p.strip() for p in row['선택 부모(최대 3)'].split(',')]
+        yrs, gw = years_of(row); age_mode = row['age_handling']
+        bgk = BGC if age_mode == 'Birth cohort alignment' else BGK
+        par_in = [] if row['selected_parents_max_3'] == '(Background only)' else [p.strip() for p in row['selected_parents_max_3'].split(',')]
         R = (Y[a] >= 0) & df.YEAR.isin(yrs)
         for k in bgk: R &= B[k] >= 0
         for p in par_in: R &= Y[p] >= 0
@@ -221,11 +221,11 @@ def fit_all(quick=False, only=None):
             if not miss: R &= x.notna()
         Xa = np.stack(cols, 1)[R.to_numpy()]; ya = Y[a][R].to_numpy(); wa = w_all[R.to_numpy()]; wa = wa / wa.mean()
         pairs = [(0, 1), (1, 2)]
-        if age_mode == '연령×시기 상호작용' and len(yrs) > 1: pairs.append((1, len(bgk)))
+        if age_mode == 'Age × period interaction' and len(yrs) > 1: pairs.append((1, len(bgk)))
         it = info[a]; target = a if it['mx'] else None; cats = it['cond'] if it['mx'] else [None] * len(it['codes'])
         if it['mx'] and a == 'demo_religion_affiliation': cats = [s + ['Spiritual but unaffiliated'] if 'None' in s else s for s in cats]
         Mdl = core.fit_attr(mx, a, target, cats, it['labels'], parents, levels, Xa, ya, wa, pairs=pairs, quick=quick)
-        Mdl.update(years=yrs, gen_w=gw, age_mode=age_mode, cohort_shift=(2020 - max(gw)) if age_mode == '출생 코호트 맞춤' else 0, bg=bgk,
+        Mdl.update(years=yrs, gen_w=gw, age_mode=age_mode, cohort_shift=(2020 - max(gw)) if age_mode == 'Birth cohort alignment' else 0, bg=bgk,
                    par_in=par_in, outb=OUTB.get(a, []), cat=it, n_window=n0)
         models[a] = Mdl
         print(f"{a:34s} n {Mdl['n']:5d} K {len(it['codes'])} par {par_in + OUTB.get(a, [])} s {Mdl['info'].get('s_main')}/{Mdl['info'].get('s_int')} "
@@ -244,8 +244,8 @@ def fit_all(quick=False, only=None):
     extra = dict(party_offset=off.tolist(), party_years=yr, party_n=int(R.sum()), party_share=party_share)
     if only:
         K0 = pickle.load(open(paths.art('models', f'kgss_models{core.SUF}.pkl'), 'rb')); K0['models'].update(models); models = K0['models']
-    vl = fit_value_links(df, C, B, X_, Y, models, list(T['속성']))
-    pickle.dump(dict(models=models, extra=extra, order=list(T['속성']), vlinks=vl), open(paths.art('models', f'kgss_models{core.SUF}.pkl', mkdir=True), 'wb'))
+    vl = fit_value_links(df, C, B, X_, Y, models, list(T['attribute']))
+    pickle.dump(dict(models=models, extra=extra, order=list(T['attribute']), vlinks=vl), open(paths.art('models', f'kgss_models{core.SUF}.pkl', mkdir=True), 'wb'))
     return models, extra
 
 # ---------------------------------------------------------------- values -> attitudes
@@ -299,7 +299,7 @@ def fit_value_links(df, C, B, X_, Y, models, order, grid=(0.025, 0.05, 0.1, 0.2,
     Z = value_scores(df); out = {}
     for a in order:
         M = models[a]
-        if 2021 not in M['years'] or M['age_mode'] == '출생 코호트 맞춤': continue
+        if 2021 not in M['years'] or M['age_mode'] == 'Birth cohort alignment': continue
         X, R = rows_for(M, a, df, B, Y, X_); R &= (df.YEAR == 2021).to_numpy() & ~np.isnan(Z).any(1)
         if R.sum() < 300: continue
         Xr = X[R].copy()
@@ -323,7 +323,7 @@ def fit_value_links(df, C, B, X_, Y, models, order, grid=(0.025, 0.05, 0.1, 0.2,
 
 # ---------------------------------------------------------------- generation
 def census_participation():
-    """P(사회분야단체 참여 | sex, ag7, edu5) from the census sample (person weights, age 20+), for the volunteering two-stage rule.
+    """P(participation in civic organizations | sex, ag7, edu5) from the census sample (person weights, age 20+), for the volunteering two-stage rule.
     Read from the census aggregates (krpersona/census/aggregates.py; computed there from the raw census)."""
     from krpersona.census import aggregates
     return aggregates.load()['participation']

@@ -5,7 +5,6 @@ from scipy.stats import norm
 from krpersona import paths
 from krpersona.census import aggregates
 from krpersona.generate.base import Gen0, Base, NA, REAL_P, FMAGE, JTEN_LB, EXP_BINS, IND, BFI2, BFI2_DOMAIN, IPIP, DOM, LEVELS, TAU, FACT, level
-from krpersona.matraix.sampler import KRSampler
 from krpersona.matraix.graph import graph_values
 from krpersona.generate.assign import build, SCHWARTZ
 from krpersona.generate.masks import NOT_DEV, NA_DEV, nondev_plan, nondev_masks, rule_pair_masks, conflict_masks, dyn_language_masks
@@ -15,7 +14,7 @@ from krpersona.blocks import core, pers, values as VM, kgss as KG, family as FM
 LAM_BFI2 = {'sociability': .86, 'assertiveness': .55, 'energy_level': .72, 'compassion': .72, 'respectfulness': .65, 'trust': .54,
             'organization': .79, 'productiveness': .76, 'responsibility': .65, 'anxiety': .90, 'depression': .81, 'emotional_volatility': .80,
             'intellectual_curiosity': .86, 'aesthetic_sensitivity': .58, 'creative_imagination': .64}
-# IPIP-NEO facets: Korean IPIP-NEO-300, adult sample (N = 334), 5-factor EFA of facet scores, loading on the facet's own domain (장승민, 2017 연구보고서, 표 7)
+# IPIP-NEO facets: Korean IPIP-NEO-300, adult sample (N = 334), 5-factor EFA of facet scores, loading on the facet's own domain (Jang, 2017 research report, Table 7)
 LAM_IPIP = {'anxiety': .86, 'anger': .66, 'depression': .62, 'self_consciousness': .58, 'immoderation': .33, 'vulnerability': .71,
             'friendliness': .83, 'gregariousness': .91, 'assertiveness': .58, 'activity_level': .35, 'excitement_seeking': .48, 'cheerfulness': .53,
             'imagination': .72, 'artistic_interest': .63, 'emotionality': .63, 'adventurousness': .52, 'intellect': .66, 'liberalism': .34,
@@ -28,7 +27,7 @@ SAME_FACET = {'gregariousness': 'sociability', 'assertiveness': 'assertiveness',
               'trust': 'trust', 'orderliness': 'organization', 'achievement_striving': 'productiveness', 'dutifulness': 'responsibility', 'anxiety': 'anxiety',
               'depression': 'depression', 'anger': 'emotional_volatility', 'intellect': 'intellectual_curiosity', 'artistic_interest': 'aesthetic_sensitivity', 'imagination': 'creative_imagination'}
 SAME_FACET_R = 0.6
-HT6 = {91: 0, 11: 1, 21: 2, 26: 2, 22: 3, 23: 3, 31: 4, 32: 4, 33: 4, 39: 4, 49: 4, 59: 4}     # census 세대유형 -> KNHANES household type (else 기타)
+HT6 = {91: 0, 11: 1, 21: 2, 26: 2, 22: 3, 23: 3, 31: 4, 32: 4, 33: 4, 39: 4, 49: 4, 59: 4}     # census household generation type -> KNHANES household type (else other)
 DEP = [(0, 'Minimal'), (5, 'Mild'), (10, 'Moderate'), (15, 'Moderately severe'), (20, 'Severe')]
 ANX = [(0, 'Minimal'), (5, 'Mild'), (10, 'Moderate'), (15, 'Severe')]
 SES = ['Low income', 'Lower-middle', 'Middle', 'Upper-middle', 'High income']
@@ -37,7 +36,7 @@ METRO_SIDO = [11, 23, 31]
 IND12 = {'A': 0, 'B': 1, 'C': 1, 'D': 2, 'E': 2, 'F': 3, 'G': 4, 'H': 5, 'I': 6, 'J': 7, 'K': 8, 'L': 9, 'M': 9, 'N': 9, 'O': 10, 'P': 10, 'Q': 10, 'R': 11, 'S': 11, 'T': 11, 'U': 10}
 SIZE_OUT = ['1-4 employees', '5-9 employees', '10-29 employees', '30-99 employees', '100-299 employees', '300+ employees']
 SIZE_SETS = [['Startup (<50)'], ['Startup (<50)'], ['Startup (<50)'], ['Startup (<50)', 'SMB (50-500)'], ['SMB (50-500)'], ['SMB (50-500)', 'Mid (500-5k)', 'Enterprise (5k+)']]
-KR_ADDED = ['english_proficiency', 'lang_english', 'dev_professional_status'] + ['trait_curiosity', 'cog_curiosity', 'trait_creativity', 'trait_appreciation_of_beauty', 'trait_open_mindedness', 'cog_open_mindedness', 'cog_ambiguity_tolerance', 'need_for_closure', 'att_rapid_change', 'pref_novelty_vs_familiarity', 'pref_routine_vs_variety', 'pref_stability_vs_change', 'trait_discipline', 'trait_perseverance', 'trait_prudence', 'trait_self_regulation', 'trait_ambition', 'cog_procrastination', 'lstyle_tidiness', 'pref_plan_vs_spontaneous', 'cog_decision_speed', 'trait_zest', 'trait_leadership', 'skill_leadership', 'interpersonal_agency_dominance', 'cog_assertiveness', 'pref_big_group_vs_one_on_one', 'trait_competitiveness', 'pref_competition_vs_collab', 'trait_kindness', 'trait_humility', 'trait_honesty', 'interpersonal_communion_warmth', 'cog_politeness', 'trait_resilience', 'cog_optimism', 'pref_logic_vs_intuition']   # the last 37 = DERIVED attributes; English ability (KGSS 2018), developer status (EAPS B형 occupation)
+KR_ADDED = ['english_proficiency', 'lang_english', 'dev_professional_status'] + ['trait_curiosity', 'cog_curiosity', 'trait_creativity', 'trait_appreciation_of_beauty', 'trait_open_mindedness', 'cog_open_mindedness', 'cog_ambiguity_tolerance', 'need_for_closure', 'att_rapid_change', 'pref_novelty_vs_familiarity', 'pref_routine_vs_variety', 'pref_stability_vs_change', 'trait_discipline', 'trait_perseverance', 'trait_prudence', 'trait_self_regulation', 'trait_ambition', 'cog_procrastination', 'lstyle_tidiness', 'pref_plan_vs_spontaneous', 'cog_decision_speed', 'trait_zest', 'trait_leadership', 'skill_leadership', 'interpersonal_agency_dominance', 'cog_assertiveness', 'pref_big_group_vs_one_on_one', 'trait_competitiveness', 'pref_competition_vs_collab', 'trait_kindness', 'trait_humility', 'trait_honesty', 'interpersonal_communion_warmth', 'cog_politeness', 'trait_resilience', 'cog_optimism', 'pref_logic_vs_intuition']   # the last 37 = DERIVED attributes; English ability (KGSS 2018), developer status (EAPS type B occupation)
 # MatrAIx personality-like attributes made from the Korean personality scores instead of the MatrAIx graph.
 # (attribute, source score, sign, r, anchors). z = sign * r * source + sqrt(1 - r^2) * noise, cut at the MatrAIx prior proportions (first value = top).
 # anchors (attribute, sign): the value may not sit at the opposite extreme of an anchor (sign +1: first value goes with the anchor's first value).
@@ -103,6 +102,7 @@ class Base4(Base):
 
 class Gen4(Gen0):
     def __init__(self, sh, sp, seed=0, switch_on=True):
+        from krpersona.matraix.sampler import KRSampler
         self.rng = np.random.default_rng(seed); self.rng_sig = np.random.default_rng([seed, 38])   # second stream: health somatic factors
         self.rows, K0, PH, self.ids, self.emit = build()
         self.K = set(K0) | set(SCHWARTZ) | set(VM.VAL_STAR) | set(KR_ADDED)
@@ -131,7 +131,7 @@ class Gen4(Gen0):
 
     # ------------------------------------------------------------ developer status, re-draw of contradicting MatrAIx parts
     def _dev(self, work, occ, letter, bgc, s01, rng):
-        """1-digit occupation 2 workers: EAPS B형 model -> Professional developer / Non-developer technologist / other; everyone else 'Not a developer'"""
+        """1-digit occupation 2 workers: EAPS type B model -> Professional developer / Non-developer technologist / other; everyone else 'Not a developer'"""
         from krpersona.blocks import dev as DEVM
         n = len(work); cls = np.zeros(n, int); m = work & (occ == 2)
         if m.any():
@@ -247,7 +247,7 @@ class Gen4(Gen0):
         self._set('lstyle_commute_mode', cm)
         lim = D.lim.fillna(0).astype(int).to_numpy(); nb = np.array([bin(x).count('1') for x in lim])
         # census activity limitation bits: 1 vision, 2 hearing, 4 physical, 8 mental, 16 intellectual/autism, 32 speech
-        # (speech alone -> Physical, as in the Korean classification 외부 신체기능 장애; Sensory would contradict normal vision and hearing)
+        # (speech alone -> Physical, as in the Korean classification external physical impairment; Sensory would contradict normal vision and hearing)
         self._set('demo_disability_status', np.select([lim == 0, nb >= 2, np.isin(lim, [1, 2]), np.isin(lim, [4, 32])], ['No disability', 'Multiple', 'Sensory', 'Physical'], 'Cognitive'))
         self._alloc('health_vision', [['Low vision', 'Blind'] if x & 1 else ['Normal', 'Corrected'] for x in lim])
         self._alloc('health_hearing', [['Moderate loss', 'Deaf / hard of hearing'] if x & 2 else ['Normal', 'Mild loss'] for x in lim])
@@ -372,7 +372,7 @@ class Gen4(Gen0):
         self.kids = kids
 
     def _labor(self, D, work, st, occ, letter, bgc, rng):
-        """company size (EAPS A형 model with 시도; own-account -> Solo / freelance, public administration -> Public sector) and own wage band (internal)"""
+        """company size (EAPS type A model with province; own-account -> Solo / freelance, public administration -> Public sector) and own wage band (internal)"""
         Lm = self.LI['labor']; n = len(D)
         occ10 = np.where(work & (occ == occ), np.where(occ == 10, 0, occ), 0).astype(int)
         ind12 = np.array([IND12.get(l, 0) for l in letter])

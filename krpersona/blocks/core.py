@@ -14,38 +14,38 @@ from krpersona.blocks import pml
 # ---------------------------------------------------------------- background variables shared by surveys and the generator
 # name -> (labels, MatrAIx parent node, MatrAIx categories per level or None)
 BG = {
-    'sex': (['남', '여'], 'gender_identity', [['Man'], ['Woman']]),
+    'sex': (['Male', 'Female'], 'gender_identity', [['Man'], ['Woman']]),
     'ag7': (['19–24', '25–34', '35–44', '45–54', '55–64', '65–74', '75+'], 'age_bracket',
             [['18-24'], ['25-34'], ['35-44'], ['45-54'], ['55-64'], ['65-74'], ['75-84', '85+']]),
-    'edu5': (['중졸 이하', '고졸', '전문대졸', '대졸', '대학원졸'], 'highest_education',
+    'edu5': (['Middle school or less', 'High school', 'Junior college', "Bachelor's degree", 'Graduate degree'], 'highest_education',
              [['No formal', 'Primary', 'Secondary'], ['Secondary', 'Some college'], ["Associate's"], ["Bachelor's"], ["Master's", 'Doctorate', 'Postdoc']]),
-    'edu4': (['초졸 이하', '중졸', '고졸', '대졸 이상'], 'highest_education',
+    'edu4': (['Elementary school or less', 'Middle school graduate', 'High school', 'College graduate or higher (including junior college)'], 'highest_education',
              [['No formal', 'Primary'], ['Secondary'], ['Secondary', 'Some college'], ["Associate's", "Bachelor's", "Master's", 'Doctorate', 'Postdoc']]),
-    'mar4': (['미혼', '배우자 있음', '사별', '이혼·별거'], 'demo_marital_status',
+    'mar4': (['Never married', 'Married with spouse', 'Widowed', 'Divorced or separated'], 'demo_marital_status',
              [['Single', 'In a relationship', 'Engaged'], ['Married'], ['Widowed'], ['Divorced', 'Separated']]),
-    'emp5': (['임금근로', '고용원 있는 자영', '고용원 없는 자영', '무급가족', '비취업'], 'demo_employment_status',
+    'emp5': (['Wage worker', 'Self-employed with employees', 'Self-employed without employees', 'Unpaid family worker', 'Not employed'], 'demo_employment_status',
              [['Full-time', 'Part-time'], ['Self-employed'], ['Self-employed', 'Gig / freelance'], ['Self-employed'], ['Student', 'Unemployed', 'Retired', 'Homemaker']]),
-    'emp2': (['취업', '비취업'], 'demo_employment_status',
+    'emp2': (['Employed', 'Not employed'], 'demo_employment_status',
              [['Full-time', 'Part-time', 'Self-employed', 'Gig / freelance'], ['Student', 'Unemployed', 'Retired', 'Homemaker']]),
-    'occ10': (['비취업', '관리자', '전문가', '사무', '서비스', '판매', '농림어업', '기능원', '장치·기계', '단순노무'], 'role_function',
+    'occ10': (['Not employed', 'Managers', 'Professionals', 'Clerical work', 'Services', 'Sales', 'Agriculture, forestry and fisheries', 'Craft workers', 'Plant and machine operators', 'Elementary occupations'], 'role_function',
               [None, ['Executive'], ['Research', 'Engineering', 'Design', 'Teaching', 'Clinical', 'Legal', 'Finance'], ['Operations', 'Finance', 'HR'],
                ['Operations'], ['Sales / GTM'], ['Operations'], ['Operations'], ['Operations'], ['Operations']]),
-    'urban2': (['동', '읍면'], 'urbanicity', [['Dense urban', 'Suburban'], ['Small town', 'Rural']]),
-    'inc4': (['하', '중하', '중상', '상'], 'socioeconomic_band', [['Low income'], ['Lower-middle'], ['Middle', 'Upper-middle'], ['High income']]),
-    'reg7': (['서울', '인천경기', '강원', '충청', '경상', '전라', '제주'], None, None),
-    'metro': (['비수도권', '수도권'], None, None),
-    'hh5': (['1명', '2명', '3명', '4명', '5명 이상'], 'lstyle_household_size', [['Lives alone'], ['2 people'], ['3-4 people'], ['3-4 people'], ['5+ people']]),
-    'nemp4': (['0명', '1명', '2명', '3명 이상'], None, None),
+    'urban2': (['Dong', 'Eup/myeon'], 'urbanicity', [['Dense urban', 'Suburban'], ['Small town', 'Rural']]),
+    'inc4': (['Low', 'Lower-middle', 'Upper-middle', 'High'], 'socioeconomic_band', [['Low income'], ['Lower-middle'], ['Middle', 'Upper-middle'], ['High income']]),
+    'reg7': (['Seoul', 'Incheon and Gyeonggi', 'Gangwon', 'Chungcheong', 'Gyeongsang', 'Jeolla', 'Jeju'], None, None),
+    'metro': (['Outside the Seoul Capital Area', 'Seoul Capital Area'], None, None),
+    'hh5': (['1 person', '2 people', '3 people', '4 people', '5 or more people'], 'lstyle_household_size', [['Lives alone'], ['2 people'], ['3-4 people'], ['3-4 people'], ['5+ people']]),
+    'nemp4': (['0 people', '1 person', '2 people', '3 or more people'], None, None),
 }
 SIDO_REG7 = {11: 0, 23: 1, 31: 1, 32: 2, 25: 3, 29: 3, 33: 3, 34: 3, 21: 4, 22: 4, 26: 4, 37: 4, 38: 4, 24: 5, 35: 5, 36: 5, 39: 6}
 
 def ag7(age): return np.digitize(np.asarray(age), [25, 35, 45, 55, 65, 75])
 def edu5_census(edu, sch):
-    """completed level (enrolled, on leave or dropped out at a level counts as the level below): 중졸 이하, 고졸, 전문대졸, 대졸, 대학원졸"""
+    """completed level (enrolled, on leave or dropped out at a level counts as the level below): middle school or below, high school, junior college, university, graduate school"""
     e, s = np.asarray(edu), np.asarray(sch); g = s == 1
     return np.select([(e <= 3) | ((e == 4) & ~g), (e == 4) | (np.isin(e, [5, 6]) & ~g), e == 5, e == 6, (e >= 7) & (g | (s == 3))], [0, 1, 2, 3, 4], 3)
 def edu4_census(edu, sch):
-    """KNHANES levels: 초졸 이하, 중졸, 고졸, 대졸 이상(전문대 포함)"""
+    """KNHANES levels: elementary school or below, middle school, high school, college or above (including junior college)"""
     e, s = np.asarray(edu), np.asarray(sch); g = s == 1
     return np.select([(e <= 2) | ((e == 3) & ~g), (e == 3) | ((e == 4) & ~g), (e == 4) | (np.isin(e, [5, 6]) & ~g)], [0, 1, 2], 3)
 def mar4(m): return np.select([np.asarray(m) == 1, np.asarray(m) == 2, np.asarray(m) == 3], [0, 1, 2], 3)

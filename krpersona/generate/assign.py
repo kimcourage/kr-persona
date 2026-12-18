@@ -9,30 +9,38 @@ CENSUS = ['age_bracket', 'gender_identity', 'region', 'urbanicity', 'highest_edu
 RULE = ['demo_generation', 'lifex_formative_decade', 'lifex_immigration_generation', 'demo_ethnicity_broad', 'cultural_background',
         'cult_south_korea', 'lang_korean', 'primary_language', 'demo_children_count', 'demo_parental_status', 'lifex_parenting_journey',
         'life_stage', 'dominant_trait', 'years_experience', 'seniority', 'health_mental_health', 'socioeconomic_band']
-RULE_NEEDS_SURVEY = {'health_mental_health': '증상 수준(건강 블록)', 'socioeconomic_band': '원화 가구소득(소득 블록)'}
+RULE_NEEDS_SURVEY = {'health_mental_health': 'symptom severity (health block)', 'socioeconomic_band': 'household income in KRW (income block)'}
 SCHWARTZ = ['schwartz_value_self_direction', 'schwartz_value_stimulation', 'schwartz_value_hedonism', 'schwartz_value_achievement',
             'schwartz_value_power', 'schwartz_value_security', 'schwartz_value_conformity', 'schwartz_value_tradition',
             'schwartz_value_benevolence', 'schwartz_value_universalism']
+
+SURVEY_SOURCES = {
+    'Labor block': 'Local Area Labour Force Survey (labour)',
+    'Income block': 'Survey of Household Finances and Living Conditions (income)',
+    'Health block': 'KNHANES (health)',
+    'Attitudes, values and social perceptions block': 'KGSS attitudes, values and social perceptions',
+}
+
 
 def build():
     g = json.load(open(paths.graph_path())); nodes = g['nodes']
     ids = [n['id'] for n in nodes]; emit = [n['id'] for n in nodes if n.get('emit', True) is not False]
     PERS = [i for i in ids if i.startswith('bfi2_') or i.startswith('big5_')] + ['mbti_type', 'lstyle_social_battery']
-    ws = openpyxl.load_workbook(paths.MAPPING)['범주 대응']; survey = {}; blk = None
+    ws = openpyxl.load_workbook(paths.MAPPING)['Category mapping']; survey = {}
     for r in ws.iter_rows(min_row=5, values_only=True):
-        if r[1] and r[0] in ('노동 블록', '소득 블록', '건강 블록', '태도/가치관/사회인식 블록'):
+        if r[1] and r[0] in SURVEY_SOURCES:
             a = str(r[1]).split(' ')[0]
-            if a in ids and a not in CENSUS and a not in RULE: survey[a] = (r[0], r[2])
-    survey.pop('health_sleep_quality', None)          # 대응표에서 "MatrAIx에 맡김"
+            if a in ids and a not in CENSUS and a not in RULE: survey[a] = r[0]
+    survey.pop('health_sleep_quality', None)          # The crosswalk delegates this field to MatrAIx.
     rows = {}
     for a in emit:
-        if a in CENSUS: rows[a] = ('(1) 센서스', '인구주택총조사(합성 기본 속성)', '0단계에도 같음')
+        if a in CENSUS: rows[a] = ('(1) Census', 'Population and Housing Census (synthetic base)', 'Same in stage 0')
         elif a in RULE:
-            rows[a] = ('(2) 규칙', '규칙 문서', f'0단계는 MatrAIx 확률(필요한 {RULE_NEEDS_SURVEY[a]}이 아직 없음)' if a in RULE_NEEDS_SURVEY else '0단계에도 같음')
-        elif a in PERS: rows[a] = ('(3) 잠재 점수: 성격', 'KGSS TIPI 10문항(4단계 추정; 대응표에는 BFI-10으로 적힘)', '0단계는 임시 모수(성, 연령 효과 0, 요인 간 상관 0, 부하량 0.8)')
-        elif a in SCHWARTZ: rows[a] = ('(3) 잠재 점수: 가치', 'KGSS 2021 Schwartz(4단계 추정)', '0단계는 (5) MatrAIx')
-        elif a in survey: rows[a] = ('(4) 조사 추정', f'{survey[a][1]}({survey[a][0]})', '0단계는 MatrAIx 확률(한국 속성 먼저, 아직 뽑지 않은 부모 연결은 인수 1)')
-        else: rows[a] = ('(5) MatrAIx', 'MatrAIx 그래프', '입력값은 한국 값. 스위치를 끄면 만들지 않음')
+            rows[a] = ('(2) Rules', 'Rule specification', f'Stage 0 uses MatrAIx probabilities because {RULE_NEEDS_SURVEY[a]} is still unavailable' if a in RULE_NEEDS_SURVEY else 'Same in stage 0')
+        elif a in PERS: rows[a] = ('(3) Latent personality scores', 'KGSS TIPI (10 items, stage 4 estimation, labeled BFI-10 in the workbook)', 'Stage 0 uses provisional parameters (zero sex and age effects, zero interfactor correlations and loadings of 0.8)')
+        elif a in SCHWARTZ: rows[a] = ('(3) Latent values', 'KGSS 2021 Schwartz values (estimated at stage 4)', 'Stage 0 uses (5) MatrAIx')
+        elif a in survey: rows[a] = ('(4) Survey estimates', SURVEY_SOURCES[survey[a]], 'Stage 0 uses MatrAIx probabilities, drawing Korean attributes first and assigning a factor of 1 to links from parents yet to be drawn')
+        else: rows[a] = ('(5) MatrAIx', 'MatrAIx graph', 'Uses Korean inputs. Skipped when the switch is off')
     K0 = [a for a, r in rows.items() if r[0][:3] in ('(1)', '(2)', '(3)') and 'Schwartz' not in r[1]]
     PH = [a for a, r in rows.items() if r[0].startswith('(4)')] + list(RULE_NEEDS_SURVEY)
     K0 = sorted(set(K0) | set(PH))

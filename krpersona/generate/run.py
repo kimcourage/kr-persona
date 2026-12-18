@@ -2,24 +2,24 @@
 usage: python -m krpersona.generate.run <N> <seed> <on|off> <sample name> [calibration batch size, default 50000]
 on = MatrAIx attributes are sampled (conditioned on the Korean values); off = only the Korean attributes.
 KR_HOLDOUT=1 uses the validation models (80% of every source) and the census base synthesized from 80% of households.
-Outputs in artifacts/samples/<sample name>/: personas.parquet (published attributes), internal.parquet (internal values such as exact age and 시도,
+Outputs in artifacts/samples/<sample name>/: personas.parquet (published attributes), internal.parquet (internal values such as exact age and province or metropolitan city,
 not for publication), personas_matraix.parquet (MatrAIx unified dataset format), persona_codes.schema.json, stats.json."""
 import argparse, json, time, numpy as np, pandas as pd, pyarrow as pa, pyarrow.parquet as pq
 from krpersona import paths
 from krpersona.generate.resources import check_inputs
 from krpersona.blocks import core
 
-parser = argparse.ArgumentParser(description='사전 추정 모형으로 한국 성인 페르소나를 생성합니다.')
-parser.add_argument('count', type=int, help='생성 인원(양의 정수)')
-parser.add_argument('seed', type=int, help='난수 시드(0 이상의 정수)')
-parser.add_argument('mode', choices=['on', 'off'], help='on: 전체 속성, off: 한국 속성만')
-parser.add_argument('name', help='artifacts/samples 아래 결과 폴더 이름')
-parser.add_argument('calibration', type=int, nargs='?', default=50000, help='사전 보정 표본 수(기본 50000)')
+parser = argparse.ArgumentParser(description='Generate synthetic Korean adults using pre-estimated models.')
+parser.add_argument('count', type=int, help='number of personas (positive integer)')
+parser.add_argument('seed', type=int, help='random seed (nonnegative integer)')
+parser.add_argument('mode', choices=['on', 'off'], help='on for all 1,315 attributes, off for the 246 Korean attributes')
+parser.add_argument('name', help='output folder name under artifacts/samples')
+parser.add_argument('calibration', type=int, nargs='?', default=50000, help='calibration sample size (default 50000)')
 args = parser.parse_args()
 if args.count <= 0 or args.seed < 0 or args.calibration <= 0:
-    parser.error('인원과 사전 보정 표본 수는 양수, 시드는 0 이상이어야 합니다.')
+    parser.error('Count and calibration size must be positive and seed must be nonnegative.')
 if args.name in {'.', '..'} or '/' in args.name or '\\' in args.name:
-    parser.error('결과 이름에는 경로 구분자를 사용할 수 없습니다.')
+    parser.error('Use a simple sample name without path separators.')
 check_inputs(core.HOLDOUT)
 from krpersona.generate.generator import Gen4 as Gen0, FACT
 from krpersona.matraix.own_masks import korean_masks, rules
@@ -29,7 +29,10 @@ T0 = time.time(); log = lambda *a: print(f'[{time.time()-T0:5.0f}s]', *a, flush=
 TAG = 'syn_s5_f0.8' if core.HOLDOUT else 'syn_s1'   # validation: census base synthesized from 80% of households
 log('loading generation inputs')
 G = Gen0(paths.inp('census', TAG + '_H.parquet'), paths.inp('census', TAG + '_P.parquet'), seed=SEED, switch_on=True)
-cls = pd.read_pickle(paths.inp('masks', 'mask_class.pkl')); keep_ids = set(cls.mask_id[cls['처리'] == '모순 검사로 유지'])
+cls = pd.read_pickle(paths.inp('masks', 'mask_class.pkl'))
+# The original bundle stores the decision under its Korean column name.
+keep = cls.action == 'Retain as a consistency check' if 'action' in cls else cls['처리'] == '모순 검사로 유지'
+keep_ids = set(cls.loc[keep, 'mask_id'])
 KEPT = [m for m in korean_masks(G.K) if m['mask_id'] in keep_ids]
 # ---- delta so that Balanced = 26% (MatrAIx prior), and acceptance by cell
 G.repair_on = False   # calibration (delta, trial acceptance) without the step-5 re-draw

@@ -1,4 +1,4 @@
-﻿속성,원 점수,방향,r(가정),정반대 극단 금지 기준(방향)
+﻿attribute,source_score,direction,assumed_r,opposite_extreme_threshold
 trait_curiosity,bfi2_facet_intellectual_curiosity,+,0.8,"bfi2_facet_intellectual_curiosity (+), big5_intellect (+)"
 cog_curiosity,bfi2_facet_intellectual_curiosity,+,0.8,"bfi2_facet_intellectual_curiosity (+), big5_intellect (+), trait_curiosity (+)"
 trait_creativity,bfi2_facet_creative_imagination,+,0.8,"bfi2_facet_creative_imagination (+), big5_imagination (+)"

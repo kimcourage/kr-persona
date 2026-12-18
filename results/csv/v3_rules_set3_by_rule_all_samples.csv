@@ -1,182 +1,182 @@
-﻿id,group,severity,규칙 종류,description,적용 대상: 검증 표본(80% 모형),위반율: 검증 표본(80% 모형),적용 대상: 최종 표본(100% 모형),위반율: 최종 표본(100% 모형),적용 대상: MatrAIx 한국 Native 성인,위반율: MatrAIx 한국 Native 성인
-R3-POP-H01,population,hard,한국 속성만,연령대가 19세 미만(모집단은 19세 이상 성인),20000,0.0,20000,0.0,37237,0.0
-R3-POP-H02,population,hard,한국 속성만,시민권 상태가 영주권·비자·미등록 등 비국민(모집단은 한국 국적자),20000,0.0,20000,0.0,37237,0.07841662862206945
-R3-POP-H03,population,hard,한국 속성만,이민 1세대(해외 출생)로 국내 출생 모집단과 불일치,20000,0.0,20000,0.0,37237,0.19972070789805837
-R3-POP-H04,population,hard,한국 속성만,거주 세계 지역이 동아시아가 아님(국내 거주 한국인 모집단과 불일치),20000,0.0,20000,0.0,37237,0.0
-R3-POP-H05,population,hard,한국 속성만,국내 출생·거주 한국인인데 한국 문화 친숙도가 방문/학습/생소,20000,0.0,20000,0.0,37237,0.0
-R3-POP-S01,population,soft,한국 속성만,국내 출생 국민인데 귀화 시민 또는 이민 2세(2020년 성인 중 1% 미만),20000,0.0,20000,0.0,37237,0.25377984262964254
-R3-POP-S02,population,soft,한국 속성만,국내 출생 한국인인데 민족·문화 배경이 비동아시아계(다문화 출신 성인은 1% 미만),20000,0.0,20000,0.0,37237,0.6428015146225529
-R3-AGE-H01,age,hard,한국 속성만,"세대 구분이 연령대(출생연도=2020-나이, 경계 ±2년 허용)와 맞지 않음",20000,0.0,20000,0.0,37237,0.02400837876305825
-R3-AGE-H02,age,hard,한국 속성만,성장기(형성기) 연대가 출생연도상 5~30세 구간과 겹치지 않음,20000,0.0,20000,0.0,37237,0.4390794102639847
-R3-AGE-H03,age,hard,한국 속성만,19-24세인데 성인 자녀·손주·빈 둥지(자녀 독립) 상태,1626,0.0,1630,0.0,5662,0.5095372659837514
-R3-AGE-H04,age,hard,섞임,"19-24세인데 경력 20년 이상, 관계 15년 이상, 또는 직업군인 경력 완료(기간 산술상 불가)",1626,0.0,1630,0.0,5662,0.09802190038855528
-R3-AGE-H05,age,hard,한국 속성만,"여성 연령상 임신·출산 불가: 55세 이상 임신 중, 65세 이상 신생아·영유아, 75세 이상 미성년·10대 자녀",4011,0.0,4049,0.0,5327,0.11845316313121833
-R3-AGE-S01,age,soft,섞임,"연령 대비 가족 이력 비현실(25-34세 성인 자녀/손주, 35-44세 손주, 19-24세 사별·이혼·재혼·2자녀+, 75세+ 남성 영유아·미성년 자녀; 각 1% 미만)",9820,0.0007128309572301426,9802,0.0007141399714344012,22274,0.3361318128759989
-R3-AGE-S02,age,soft,섞임,"연령 대비 학력·경력 시점 비현실(19-24세 박사·경력 11년+·임원·업계 베테랑, 25-34세 경력 20년+, 34세 이하 은퇴, 65세+ 학생; 각 1% 미만)",20000,0.04505,20000,0.0456,37237,0.08991057281735908
-R3-FAM-H01,family,hard,한국 속성만,결혼·약혼·연애·동거 중인데 관계 기간이 '관계 없음',13772,0.0,13706,0.0,20167,0.0
-R3-FAM-H02,family,hard,한국 속성만,"자녀 수와 부모 상태 불일치(자녀 없음인데 부모·조부모, 자녀 있음인데 비부모)",6922,0.0,6963,0.0,13350,0.0
-R3-FAM-H03,family,hard,한국 속성만,"양육 여정이 자녀 수·부모 상태와 모순(자녀 없음 여정인데 부모, 양육 여정인데 비부모·자녀 없음)",20000,0.0,20000,0.0,37237,0.40271772699197034
-R3-FAM-H04,family,hard,한국 속성만,생애 단계가 '어린 자녀 양육'·'빈 둥지'인데 자녀 없음(의붓·위탁 제외),3128,0.0,3137,0.0,5270,0.1538899430740038
-R3-FAM-H05,family,hard,한국 속성만,1인 가구인데 주거 형태가 '가족과 함께 거주',3193,0.0,3245,0.0,2268,0.22530864197530864
-R3-FAM-S01,family,soft,섞임,"혼인·가구 이력 부정합(미혼인데 결혼/재혼/사별 이력, 사별인데 상실 경험이 조부모·부모뿐, 1인 가구인데 공유 주거; 드묾)",6485,0.0,6559,0.0,15491,0.410109095603899
-R3-MIL-H01,military,hard,MatrAIx 속성만,복무 경험 '없음'인데 현역·제대군인이거나 군 복무가 주요 생애 사건,9642,0.0,9693,0.0,18084,0.11778367617783676
-R3-MIL-H02,military,hard,섞임,65세 이상 현역 군인(군인사법 연령정년 최고 63세),67,0.0,74,0.0,186,0.11827956989247312
-R3-MIL-H03,military,hard,섞임,현역 군인인데 고용 상태가 은퇴·전업주부이거나 직급이 은퇴,67,0.0,74,0.0,186,0.3172043010752688
-R3-MIL-S01,military,soft,섞임,"병역 이력 비현실(여성 군 복무·제대, 예비군인데 미복무, 직업·참전 군인인데 '민간인', 34세 이하 참전, 65세+ 예비군; 한국 여성 복무자 1% 미만, 예비군 의무 40세까지)",20000,0.01535,20000,0.0149,37237,0.0780943685044445
-R3-EDU-H01,education,hard,섞임,"교육 여정과 최종 학력 모순(대학원 학위 여정인데 석사 미만, 무학인데 정규 과정)",697,0.0,653,0.0,8981,0.7260884088631555
-R3-EDU-H02,education,hard,섞임,"교육기관 유형과 학력 모순(학위 보유자인데 기관 '해당 없음', 무학·초졸인데 대학 기관)",6158,0.0,6278,0.0,23717,0.12067293502550913
-R3-EDU-H03,education,hard,섞임,"연구 실적과 학력 모순(고졸 이하인데 학위논문만, 박사인데 학위논문조차 없음)",254,0.0,220,0.0,1173,0.0
-R3-EDU-H04,education,hard,섞임,의학·법학 학위 전공인데 해당 분야 세부 지식이 전부 '없음',884,0.0,939,0.0,693,0.015873015873015872
-R3-EDU-S01,education,soft,한국 속성만,44세 이하인데 무학·초졸(의무교육 세대의 1% 미만),8304,0.0012042389210019267,8315,0.0009621166566446182,20196,0.1960289166171519
-R3-EDU-S02,education,soft,섞임,"학력 조합 비현실(중퇴 여정인데 대학원 학위, 비학생 고졸인데 대학 기관, 독학인데 대학원, 고졸 이하인데 다작 연구자·최첨단 연구자·학술지 주 정보원)",20000,0.03885,20000,0.0407,37237,0.055885275398125524
-R3-CAR-H01,career,hard,섞임,"고용 상태와 근무 형태 모순(실업자인데 정규·교대·대기·프리랜서 근무, 취업자인데 근무 형태 '실업')",7555,0.0,7492,0.0,8067,0.5796454691954878
-R3-CAR-H02,career,hard,한국 속성만,취업 중인데 직무가 '해당 없음'이거나 피고용자인데 소속 조직 규모가 '해당 없음',12445,0.0,12508,0.0,21557,0.0
-R3-CAR-H03,career,hard,섞임,경력 시작 단계인데 해당 분야 경력 11년 이상(초기 경력인데 20년 이상),3573,0.0,3721,0.0,11921,0.2524955960070464
-R3-CAR-H04,career,hard,섞임,창업자 직급·창업형 경력·창업 생애사건인데 창업 이력이 '고려 안 함/고려만 함',5286,0.0,5364,0.0,12424,0.2937862202189311
-R3-CAR-H05,career,hard,섞임,직무가 임상(의료)인데 의료 업계 근무 경험이 '없음'(임상 업무 자체가 의료 경험),562,0.0,545,0.0,1075,0.0
-R3-CAR-H06,career,hard,MatrAIx 속성만,사람을 관리하는 관리자(People manager)인데 인력 관리 역량이 '없음',1,0.0,0,,200,0.37
-R3-CAR-S01,career,soft,섞임,"직업 상태 조합 비현실(은퇴자의 정규·교대·대기 근무, 창업주·사업주인데 창업 고려조차 안 함, 농어업 직무인데 농업 경험 없음, 교육 직무인데 교육 업계 경험 없음; 기업 강사 등 예외 드묾)",20000,0.00025,20000,0.00045,37237,0.09299889894459812
-R3-CAR-S02,career,soft,섞임,"직급과 경력·역량 불균형(경력 0-2년 임원, 경력 20년+ 인턴, 경력 시작 단계 임원·은퇴, 관리자 이상인데 인력 관리 역량 없음)",20000,0.01435,20000,0.01275,37237,0.058114241211698045
-R3-INC-H01,income,hard,한국 속성만,"가구소득과 소득 계층이 정반대 극단(<$25k인데 고소득층, $200k+인데 저소득층)",3631,0.0,3603,0.0,18871,0.044353770335435326
-R3-INC-H02,income,hard,MatrAIx 속성만,은행 계좌가 없는데(Unbanked) 주 결제 수단이 체크·신용카드,3217,0.0,3165,0.0,7737,0.0
-R3-INC-H03,income,hard,MatrAIx 속성만,"저축·소비 성향 두 문항이 정반대 극단(강한 저축가↔과소비, 자유 소비↔검소한 저축가)",10270,0.0,10232,0.0,17093,0.07061370151524016
-R3-INC-S01,income,soft,섞임,"소득·계층 지표 간 큰 괴리(소득과 계층 3단계 차이, 주관적 상류층인데 저소득, 주관적 하층인데 고소득, 상속 자산인데 저소득층)",20000,0.04165,20000,0.03785,0,
-R3-INC-S02,income,soft,MatrAIx 속성만,은행 계좌가 없는데 모바일 간편결제·후불결제·증권 투자 이용(국내 서비스는 계좌 연동 필요),3217,0.0,3165,0.0,7737,0.0
-R3-LAN-H01,language,hard,섞임,주 사용 언어(모국어·지배 언어)인데 해당 언어 능력이 회화·기초·없음 수준,20000,0.0,20000,0.0,37237,0.003303166205655665
-R3-LAN-H02,language,hard,한국 속성만,영어 능력 두 문항(english_proficiency·lang_english)이 2단계 이상 차이,20000,0.0,20000,0.0,37237,0.19459140102586137
-R3-LAN-H03,language,hard,섞임,"다언어 수준과 언어별 능력 모순(단일 언어인데 유창 2개 이상, 이중·삼중 언어인데 회화 이상 1개 이하)",20000,0.0,20000,0.0,37237,0.3659532185729248
-R3-LAN-H04,language,hard,섞임,평생 배운 언어 수가 현재 회화 이상 언어 수 또는 다언어 수준보다 적음,14603,0.0,14549,0.0,29239,0.22415267280002735
-R3-LAN-S01,language,soft,한국 속성만,국내 출생 한국인인데 주 언어가 한국어가 아니거나 한국어가 회화 이하(1% 미만),20000,0.0,20000,0.0,37237,1.0
-R3-LAN-S02,language,soft,섞임,국내 출생 한국인인데 외국어를 원어민 수준으로 구사하거나 외국 문화가 '본토'(이중문화 성장 1% 미만),20000,0.0,20000,0.0,37237,0.8254961463060934
-R3-MOB-H01,mobility,hard,섞임,출국 경험이 없는데 외국을 방문했거나 거주한 적 있음,5753,0.0,5837,0.0,6838,1.0
-R3-MOB-H02,mobility,hard,섞임,출국 경험이 없는데 해외 이주·귀국자·제3문화 아동·여러 문화권 거주 이력,5753,0.0,5837,0.0,6838,0.6000292483182217
-R3-MOB-H03,mobility,hard,섞임,고향을 떠난 적이 없는데 고향과의 관계가 '자주 방문/가끔 귀향/거의 안 감/연고 없음',6054,0.0,6134,0.0,6689,0.7933921363432501
-R3-MOB-H04,mobility,hard,섞임,고향을 떠난 적이 없는데 해외 거주·귀국자·제3문화 아동이거나 이주·대규모 이사가 주요 사건,6054,0.0,6134,0.0,6689,1.0
-R3-MOB-S01,mobility,soft,섞임,"이동 이력 조합 비현실(해외 거주했는데 단일문화 노출, 글로벌 노마드인데 집순이, 출국 경험 없는데 잦은 비행기 이용)",20000,0.1116,20000,0.1077,37237,0.21940543008298197
-R3-REL-H01,religion,hard,한국 속성만,신앙심이 독실·계율 준수인데 종교가 무신론/불가지론 또는 없음,4538,0.0,4687,0.0,8450,0.0
-R3-REL-H02,religion,hard,한국 속성만,종교 없음·무신론인데 신앙 여정이 '평생 신앙'·'신앙 복귀',9095,0.0,9072,0.0,18560,0.33566810344827586
-R3-REL-H03,religion,hard,한국 속성만,독실·계율 준수인데 신앙 여정이 '항상 세속적'·'신앙 이탈',4538,0.0,4687,0.0,8450,0.33822485207100594
-R3-REL-H04,religion,hard,섞임,독실한 신자이거나 신앙을 핵심 가치로 두면서 영성 가치 '무관'·영성 강점 '없음',3077,0.0,3079,0.0,5597,0.08147221725924603
-R3-REL-H05,religion,hard,섞임,종교적 식이 제한이 있는데 종교가 없음·무신론,1478,0.0,1471,0.0,4957,0.49425055477103086
-R3-REL-S01,religion,soft,섞임,"종교성 지표 간 부정합(항상 세속적인데 특정 종교 소속, 세속적인데 영적 각성 전환점·신앙이 핵심 가치, 독실한데 제도 종교 반대·종교 관심 혐오)",20000,0.1097,20000,0.11035,37237,0.15562478180304537
-R3-HLT-H01,health,hard,한국 속성만,시각 '실명'인데 장애 상태가 '장애 없음',35,0.0,42,0.0,87,0.0
-R3-HLT-H02,health,hard,한국 속성만,감각 장애인데 시력(정상·교정)과 청력(정상) 모두 정상,192,0.0,212,0.0,1326,0.7337858220211161
-R3-HLT-H03,health,hard,섞임,만성질환 '없음'인데 장애 유형이 만성질환이거나 건강 여정이 '만성질환 관리',12697,0.0,12811,0.0,20405,0.2326880666503308
-R3-HLT-H04,health,hard,섞임,접근성 요구(시각·청각·운동)나 접근성 도구 사용 맥락인데 대응하는 손상·보조기기가 전혀 없음,1948,0.0,1898,0.0,3490,0.4747851002865329
-R3-HLT-H05,health,hard,MatrAIx 속성만,"신경유형 두 문항 불일치(한쪽은 ADHD·자폐·난독, 다른 쪽은 신경전형)",2871,0.0,2884,0.0,5316,0.0
-R3-HLT-H06,health,hard,MatrAIx 속성만,"주의력 장애 진단인데 두 신경유형 문항 모두 신경전형, 또는 ADHD인데 주의력 문제 '없음'",1664,0.0,1693,0.0,10575,0.7301182033096927
-R3-HLT-H07,health,hard,섞임,"체력 수준과 운동 빈도 모순(운동선수급인데 월 1회 이하, 좌식 생활인데 매일 운동·철인3종·크로스핏)",3989,0.0,4028,0.0,10334,0.22895297077607896
-R3-HLT-H08,health,hard,섞임,운동을 전혀 안 하는데 신체 활동 스포츠를 직접 하거나 활동적 취미(등반·카약·다이빙·승마·댄스)에 적극 참여,729,0.0,720,0.0,2180,0.8738532110091743
-R3-HLT-H09,health,hard,한국 속성만,실명인데 매일·가끔 직접 운전(시각 기준 미달로 면허 불가),35,0.0,42,0.0,87,0.0
-R3-HLT-S01,health,soft,섞임,"손상·편의 요구와 장애 상태 불일치(농·난청·저시력인데 장애 없음, 65세 미만 보행보조기 사용인데 장애 없음, 인지 편의 요구·화면낭독기·확대기 사용인데 해당 조건 없음)",20000,0.0617,20000,0.05515,37237,0.04527754652630448
-R3-HLT-S02,health,soft,섞임,"손상과 그 기능이 필요한 활동의 조합 비현실(보행보조기 사용 운동선수·구기 종목 참여, 실명인데 시각예술·촬영 고급, 농·난청인데 통화만 선호, 저시력인데 매일 운전)",535,0.2953271028037383,584,0.3321917808219178,835,0.2694610778443114
-R3-HLT-S03,health,soft,섞임,운동을 전혀 안 한다면서 매일 아침 걷기·스트레칭을 하거나 피트니스에 열정적,729,0.11796982167352538,720,0.16944444444444445,2180,0.13211009174311927
-R3-HLT-S04,health,soft,섞임,"건강 지표 조합 비현실(만성질환 없는데 하루 여러 번 복약, 전반적 건강 '최상'인데 심한 만성통증, 건강 '나쁨'인데 운동선수급 체력)",20000,0.02855,20000,0.0284,37237,0.023122163439589654
-R3-LIF-H01,lifestyle,hard,MatrAIx 속성만,취미 몰입도 '없음'인데 특정 취미에 열성·적극 참여(노래방 제외),2640,0.0,2675,0.0,5177,0.9530616186980877
-R3-LIF-H02,lifestyle,hard,섞임,활동 빈도 '전혀 안 함'인데 그 활동에 의존하는 습관(취침 전 독서·밀프렙·e스포츠 플레이)이 주 1회 이상,12023,0.0,11517,0.0,17078,0.10457899051411172
-R3-LIF-H03,lifestyle,hard,섞임,"정기적으로 하는 활동의 역량이 '없음'(매일 요리, 제빵·텃밭·어반스케치 취미 적극, 매일·가끔 운전)",14970,0.0,15054,0.0,27510,0.17491821155943293
-R3-LIF-H04,lifestyle,hard,MatrAIx 속성만,암벽등반·볼더링 취미에 적극적인데 스포츠 클라이밍과의 관계가 '없음',1793,0.0,1889,0.0,3996,0.5838338338338338
-R3-LIF-H05,lifestyle,hard,MatrAIx 속성만,비건·채식 식단인데 비건주의에 반대하거나 비건·채식 요리를 기피,2285,0.0,2200,0.0,4026,0.1269249875807253
-R3-LIF-H06,lifestyle,hard,MatrAIx 속성만,"하위 요리를 매우 좋아하면서 상위 요리를 기피(스시↔일식, 쓰촨·광둥↔중식, 타파스↔스페인, 레바논↔중동)",10752,0.0,10672,0.0,19712,0.06493506493506493
-R3-LIF-H07,lifestyle,hard,MatrAIx 속성만,"주 정보원과 소비 행태 모순(뉴스가 주 정보원인데 뉴스 회피, SNS 위주인데 주 이용 SNS 없음)",10908,0.0,10751,0.0,20944,0.1156894576012223
-R3-LIF-H08,lifestyle,hard,섞임,주 1회 이상 봉사활동을 하는데 봉사·공동체 활동 이력이 '없음',294,0.0,293,0.0,2671,0.19655559715462373
-R3-LIF-S01,lifestyle,soft,섞임,"절제·식단과 기호 모순(비건·채식인데 해산물·바비큐를 매우 좋아함, 비건인데 식이 제한 없음, 금주인데 와인·맥주 열정, 카페인 0인데 커피 습관·열정)",20000,0.1195,20000,0.1244,37237,0.15060289497005666
-R3-LIF-S02,lifestyle,soft,MatrAIx 속성만,하루 화면 이용 2시간 미만인데 주당 스트리밍 16시간 이상(하루 평균 2.3시간 이상),4637,0.0,4803,0.0,9925,0.152544080604534
-R3-LIF-S03,lifestyle,soft,섞임,독서를 전혀 안 하는데 책 장르 2개 이상을 매우 좋아하거나 읽기를 강하게 선호,4564,0.3709465381244522,4457,0.3724478348665021,4422,0.3518769787426504
-R3-LIF-S04,lifestyle,soft,MatrAIx 속성만,국내 거주 한국인인데 한식을 기피(1% 미만),20000,0.0,20000,0.0,37237,0.2235142465827
-R3-DEV-H01,devices,hard,MatrAIx 속성만,주 메신저가 iMessage인데 기기 생태계가 안드로이드·윈도우·리눅스(애플 기기 전용),1098,0.0,1098,0.0,2154,0.7465181058495822
-R3-DEV-H02,devices,hard,MatrAIx 속성만,주 브라우저가 Safari인데 기기 생태계가 안드로이드·윈도우·리눅스(Safari는 애플 전용),769,0.0,724,0.0,4553,0.7375356907533495
-R3-DEV-H03,devices,hard,MatrAIx 속성만,최첨단 얼리어답터인데 기술 회피형이거나 신기술에 반대,3644,0.0,3713,0.0,7387,0.12982266143224583
-R3-DEV-H04,devices,hard,섞임,기술 회피형인데 직업 개발자,1942,0.0,1975,0.0,3773,0.0007951232441028359
-R3-DEV-S01,devices,soft,MatrAIx 속성만,기술 회피·거부형인데 리눅스 생태계 사용자이거나 개발 도구 파워유저,5352,0.026532137518684603,5469,0.028341561528615836,10134,0.03019538188277087
-R3-DEV-S02,devices,soft,섞임,55세 이상(1965년 이전 출생)인데 '디지털 네이티브'(디지털 환경에서 성장하지 않은 세대),2745,0.15373406193078323,2836,0.16255289139633286,5404,0.0812361213915618
-R3-TEC-H01,tech,hard,MatrAIx 속성만,"코딩 AI 사용 빈도와 과업별 AI 활용 모순(미사용·회피인데 현재 AI 활용 과업 있음, 매일·매주 사용인데 현재 AI 활용 과업 없음)",19943,0.0,19955,0.0,31026,0.000419003416489396
-R3-TEC-H02,tech,hard,MatrAIx 속성만,코딩 AI를 써본 적 없음·회피인데 GitHub Copilot 또는 코딩 에이전트를 사용,19898,0.0,19913,0.0,30834,0.04916650450801064
-R3-TEC-H03,tech,hard,MatrAIx 속성만,"코딩 에이전트 사용 여부와 에이전트 경험 답변 모순(매일·매주 사용인데 '에이전트 안 씀', 미사용인데 작업 방식 변화 보고)",19948,0.0,19937,0.0,36164,0.6051874792611437
-R3-TEC-H04,tech,hard,MatrAIx 속성만,"도움 요청·학습 경로가 써본 적 없는 자원(AI 먼저 묻기·AI 도구로 학습인데 AI 미사용, Q&A 먼저 검색인데 Stack Overflow류 미사용)",47,0.0,48,0.0,7102,0.5159110109828218
-R3-TEC-H05,tech,hard,MatrAIx 속성만,Stack Overflow류를 써본 적 없는데 읽기·투표·질문·답변 등 참여 방식이 있음,19827,0.0,19836,0.0,17204,0.0
-R3-TEC-H06,tech,hard,섞임,코딩 활동 '없음'인데 직업 개발자·매일 코딩 AI 사용·코드 푸시/PR 작성·릴리스 관리·잦은 코드리뷰,19798,0.0,19806,0.0,21726,0.023244039399797477
-R3-TEC-H07,tech,hard,MatrAIx 속성만,"오픈소스·GitHub 기여 주장과 비참여 모순(주 기여 맥락이 오픈소스인데 비공개·코딩 없음, GitHub 활동 유형이 있는데 GitHub·GitLab 미사용)",1,0.0,1,0.0,12181,0.8724242673015352
-R3-TEC-H08,tech,hard,MatrAIx 속성만,"코딩 역량과 언어·리뷰 숙련 모순(코딩 '없음'인데 언어 숙련·코드리뷰 고급, 코딩 고급인데 모든 언어 '없음', 잦은 리뷰어인데 리뷰 역량 없음)",19616,0.0,19630,0.0,16086,0.9398234489618301
-R3-TEC-H09,tech,hard,섞임,직업 개발자인데 코딩 역량 없음·모든 프로그래밍 언어 없음·은퇴 상태,182,0.0,176,0.0,84,0.0
-R3-TEC-H10,tech,hard,MatrAIx 속성만,"같은 언어의 숙련도와 도구 사용 경험 모순(Python·R·SQL·MATLAB: 숙련인데 사용 경험 없음, 정기 사용인데 숙련 '없음')",129,0.0,115,0.0,23698,0.34661152839902104
-R3-TEC-H11,tech,hard,MatrAIx 속성만,"선행 언어 없이 상위 언어·도구 숙련(TypeScript인데 JavaScript 없음, Objective-C인데 C 없음, Jupyter 정기 사용인데 Python·R·Julia 없음)",44,0.0,46,0.0,11419,0.558980646291269
-R3-TEC-H12,tech,hard,MatrAIx 속성만,"코딩 관행 답변끼리 모순(버그 수정 시 항상 회귀 테스트↔테스트 없음, TDD↔버그 테스트 없음, 주석 없음↔항상 TLDR, 리팩터링 안 함↔광범위 리팩터링)",132,0.0,103,0.0,29774,0.14418620272721167
-R3-TEC-H13,tech,hard,MatrAIx 속성만,"코딩 에이전트 자율성 선호와 통제 기대가 정반대(완전 자율 실행↔읽기 전용·매 편집 승인, 자율성 없음·제안만↔광범위 자율 실행)",166,0.0,138,0.0,27672,0.07964729690662041
-R3-TEC-H14,tech,hard,MatrAIx 속성만,에이전트 도입의 주 장벽이 보안·개인정보인데 도구 평가에서 보안·개인정보는 '전혀 걱정 안 함',57,0.0,40,0.0,4008,0.45858283433133734
-R3-TEC-S01,tech,soft,섞임,"AI 태도·감정과 AI 도구 사용·신뢰의 극단적 괴리(AI 반대인데 코딩 AI 매우 호의·챗봇 파워유저, AI 열광인데 코딩 AI 매우 비호의·회피, 매우 비호의인데 강한 신뢰·AI 기능 필수, 미사용인데 복잡 작업 위임 편안)",20000,0.02135,20000,0.02155,37237,0.03348819722319198
-R3-TEC-S02,tech,soft,MatrAIx 속성만,오픈소스 메인테이너인데 GitHub 거의 안 씀·릴리스 무관·오픈소스 반대,15,1.0,16,1.0,49,0.5918367346938775
-R3-TEC-S03,tech,soft,섞임,코딩 입문자(학습 중·초급)인데 특정 언어 전문가 수준,140,0.12857142857142856,117,0.1111111111111111,14921,0.7108772870451042
-R3-TEC-S04,tech,soft,MatrAIx 속성만,"도구 의존 관계 비현실(git 미사용인데 GitHub·GitLab 정기 사용, Kubernetes 파워유저인데 Docker 미사용, Bash 전문가인데 리눅스 CLI 미사용, 코딩 역량 없는 Copilot 파워유저, 매일 코딩 AI·에이전트인데 ChatGPT·Claude·Copilot 모두 미사용)",20000,0.0005,20000,0.00045,37237,0.04995031823186615
-R3-EXP-H01,expertise,hard,MatrAIx 속성만,"하위 분야 지식이 상위 분야보다 3단계 이상 높음(딥러닝>머신러닝, 천체물리>천문학, 감사>회계, 보험계리>통계)",1490,0.0,1482,0.0,3586,0.5429447852760736
-R3-EXP-H02,expertise,hard,MatrAIx 속성만,실무 역량이 같은 주제 지식보다 3단계 이상 높음(사진·프로젝트관리·통계모델링·오디오제작·재무모델링),2239,0.0,2262,0.0,8603,0.5592235266767407
-R3-EXP-H03,expertise,hard,섞임,세부 전공(subject_specialty) 분야에 대한 지식이 '없음'(분야 해당 없음 제외),12445,0.0,12508,0.0,37237,0.3668394338963934
-R3-EXP-H04,expertise,hard,MatrAIx 속성만,해당 업계 베테랑인데 그 업계 핵심 지식이 '없음'(회계·부동산·보험·물류·광업·섬유),695,0.0,669,0.0,2346,0.48934356351236147
-R3-EXP-H05,expertise,hard,MatrAIx 속성만,수리 감각 '없음'인데 수학·암산·통계모델링·재무모델링 고급 이상,860,0.0,912,0.0,1656,0.2210144927536232
-R3-EXP-H06,expertise,hard,MatrAIx 속성만,"분석·영상·3D 도구 파워유저인데 해당 역량이 '없음'(BI→시각화, Excel·Sheets→스프레드시트 모델링, Premiere→영상편집, Blender→3D 모델링)",1067,0.0,1155,0.0,2323,0.3624623331898407
-R3-EXP-H07,expertise,hard,MatrAIx 속성만,"전문 소프트웨어 파워유저인데 그 분야 지식이 '없음'(클라우드→클라우드 인프라, SPSS·Stata·SAS→통계, QuickBooks·Xero→회계)",611,0.0,601,0.0,2083,0.4786365818530965
-R3-EXP-S01,expertise,soft,섞임,"세부 전공과 주 분야가 양립하기 어려움(예: 심장학 전공인데 농업·제조 분야, 헌법학인데 숙박업)",1401,0.0,1516,0.0,11735,0.6751597784405624
-R3-EXP-S02,expertise,soft,MatrAIx 속성만,"밀접한 분야 간 지식 격차 3단계 이상(컴퓨터비전·NLP↔머신러닝, 데이터과학·역학↔통계, 린↔운영관리, UX리서치↔HCI) 또는 Unity·Unreal 파워유저인데 게임개발 지식 없음",3420,0.5239766081871345,3391,0.5187260395163669,5912,0.571211096075778
-R3-PER-H01,personality,hard,섞임,"BFI-2와 IPIP-NEO의 같은 부정적 정서성 하위요인(불안·우울·변덕/분노)이 정반대 극단, 또는 불안 성향 신경유형인데 불안 요인 매우 낮음",8702,0.0,8616,0.0,21721,0.05137884996086736
-R3-PER-H02,personality,hard,한국 속성만,BFI-2와 IPIP-NEO의 같은 외향성(사교성·주장성·활력) 하위요인이 정반대 극단(매우 높음↔매우 낮음),9068,0.0,8967,0.0,21056,0.03789893617021277
-R3-PER-H03,personality,hard,한국 속성만,BFI-2와 IPIP-NEO의 같은 친화성(연민·존중·신뢰) 하위요인이 정반대 극단(매우 높음↔매우 낮음),9649,0.0,9484,0.0,21374,0.040282586319827826
-R3-PER-H04,personality,hard,한국 속성만,BFI-2와 IPIP-NEO의 같은 성실성(조직성·생산성·책임감) 하위요인이 정반대 극단(매우 높음↔매우 낮음),9203,0.0003259806584809301,9209,0.0004343576935606472,21386,0.03918451323295614
-R3-PER-H05,personality,hard,한국 속성만,BFI-2와 IPIP-NEO의 같은 개방성(지적호기심·심미성·상상력) 하위요인이 정반대 극단(매우 높음↔매우 낮음),9057,0.0,9307,0.0,20810,0.038539163863527154
-R3-PER-H06,personality,hard,한국 속성만,"BFI-2 영역 점수가 세 하위요인 평균과 산술적으로 양립 불가(영역 매우 높음인데 하위요인 합 ≤5/12, 매우 낮음인데 ≥7/12)",9765,0.0,9854,0.0,17727,0.17622835223105995
-R3-PER-H07,personality,hard,한국 속성만,가장 두드러진 특성(dominant_trait)의 BFI-2 영역이 낮음·매우 낮음(외향 우세인데 내향 성향 포함),14834,0.0,14693,0.0,27398,0.33933133805387256
-R3-PER-H08,personality,hard,한국 속성만,"외향성 지표 간 정반대(MBTI E/I·사회적 배터리·BFI-2 외향성 중 하나는 극단 외향, 다른 하나는 극단 내향)",5521,0.0,5549,0.0,11077,0.520086666064819
-R3-PER-H09,personality,hard,한국 속성만,"MBTI 판단(J)인데 '매우 즉흥적', 인식(P)인데 '매우 계획적'(같은 구성개념의 반대 극단)",3078,0.0,3117,0.0,5993,0.492574670448857
-R3-PER-H10,personality,hard,한국 속성만,VIA 강점과 같은 구성개념의 개방성·성실성 요인이 정반대(호기심·창의성·심미안·신중함·절제·야망·끈기),13837,0.0,13899,7.194762213108857e-05,30706,0.05057643457304761
-R3-PER-H11,personality,hard,한국 속성만,"VIA 강점과 같은 구성개념의 친화성·외향성·신경성 요인이 정반대(겸손↔겸양, 친절↔이타, 정직↔도덕성, 열정↔활력, 자기조절↔무절제 역, 회복탄력성↔취약성 역)",13584,0.0,13677,0.0,28728,0.047270955165692005
-R3-PER-H12,personality,hard,한국 속성만,자기서술(호기심·열린 마음·낙관)과 같은 이름의 VIA 강점·BFI-2 지적호기심이 정반대 극단,9052,0.0,9146,0.0,20339,0.029696641919465066
-R3-PER-H13,personality,hard,한국 속성만,"대인 스타일 지표가 정반대(자기주장·대인 주도성↔BFI-2 주장성, 공손함↔존중, 대인 온정↔IPIP 친근함)",12942,0.0,12962,0.0,27805,0.06844092789066715
-R3-PER-H14,personality,hard,한국 속성만,"성실성 행동 지표가 정반대(미루기 매우 높음↔자기통제·생산성 매우 높음 등, 정돈 상태 극단↔조직성·질서 반대 극단)",3942,0.0,3729,0.0,7702,0.13775642690210335
-R3-PER-H15,personality,hard,한국 속성만,모호함 인내가 매우 높은데 종결 욕구도 매우 높음(또는 둘 다 최저) — 역방향 동일 구성개념,4848,0.0,4769,0.0,9389,0.04111193950367451
-R3-PER-H16,personality,hard,MatrAIx 속성만,"세부 지향성 매우 높음인데 '큰 그림만', 세부 지향성 없음인데 '세부 집착'",2124,0.0,2051,0.0,3915,0.19616858237547893
-R3-PER-H17,personality,hard,섞임,"의사결정 방식 지표가 정반대(신중성 매우 높음↔즉석 결정, 매우 낮음↔고민만 함, 분석형↔순수 직관, 직관형↔순수 논리)",10892,0.0,10862,0.0,20306,0.11405495912538166
-R3-PER-H18,personality,hard,한국 속성만,"군집성(gregariousness) 매우 높음인데 일대일만 선호, 매우 낮음인데 대규모 모임을 매우 좋아함",2568,0.0,2650,0.0,4546,0.08249010118785746
-R3-PER-H19,personality,hard,한국 속성만,"새로움·변화 선호 지표가 정반대(항상 새로움↔루틴 갈망, 항상 익숙함↔다양성 갈망, 모험성 매우 낮음/높음과 반대 극단 선호)",5618,0.0,5717,0.0,14370,0.0789839944328462
-R3-PER-H20,personality,hard,한국 속성만,"IPIP 자유주의(진보 투표 성향) 매우 높음인데 정치 성향 우파, 매우 낮음인데 좌파",2611,0.0,2559,0.0,4717,0.11511553953784184
-R3-PER-H21,personality,hard,한국 속성만,"리더십·경쟁심 강점과 역량·선호가 정반대(리더십 대표강점인데 역량 없음, 리더십 없음인데 마스터·항상 주도, 경쟁심 없음↔매우 경쟁적, 대표강점↔매우 협력적)",3980,0.0,4066,0.0,7257,0.18809425382389416
-R3-PER-H22,personality,hard,MatrAIx 속성만,"격식성 매우 높음인데 기본 말투가 구어체, 은어·속어 위주인데 기본 말투가 격식·표준어",8019,0.0,8082,0.0,14974,0.31768398557499666
-R3-PER-S01,personality,soft,한국 속성만,"MBTI 선호와 Big Five 극단의 괴리(N↔개방성 매우 낮음, S↔매우 높음, J↔성실성 매우 낮음, P↔매우 높음; 상관 .5~.7)",4890,0.08404907975460123,4893,0.07602697731453097,8465,0.5132900177200236
-R3-PER-S02,personality,soft,섞임,"자극 추구와 레저 위험 행동의 반대 극단(자극 추구 매우 낮음인데 스카이다이빙·패러글라이딩 적극·레저 위험 감수 매우 높음, 또는 그 반대)",2648,0.1197129909365559,2604,0.11367127496159754,4888,0.13809328968903437
-R3-PER-S03,personality,soft,섞임,"VIA 강점과 관련 자기서술의 반대 극단(공감 대표강점↔연민 매우 낮음·공감 표현/역량 없음, 팀워크↔강한 단독 선호, 학구열↔인지욕구 매우 낮음, 감사 없음↔매일 감사 실천)",20000,0.03005,20000,0.02825,37237,0.033595617262400304
-R3-PER-S04,personality,soft,한국 속성만,"사회적 배터리 극단과 모임 규모 선호의 반대 극단(강한 내향인데 대규모 모임 매우 좋아함, 강한 외향인데 일대일만)",4069,0.0034406488080609486,4009,0.004240458967323522,7394,0.08249932377603462
-R3-VAL-H01,values,hard,한국 속성만,"Schwartz 가치(자기주도·자극·쾌락·성취·권력)와 같은 가치 항목이 정반대(매우 높음↔무관, 매우 낮음↔핵심 가치)",12703,0.0,12756,0.0,26830,0.02001490868430861
-R3-VAL-H02,values,hard,한국 속성만,Schwartz 가치(안전·전통·박애·보편주의)와 같은 가치 항목(안정·전통·타인 돕기·평등)이 정반대,11116,0.0,11077,0.0,23659,0.02104907223466757
-R3-VAL-H03,values,hard,섞임,최우선 가치(values_priority)에 해당하는 가치 항목이 모두 '사소함·무관',20000,0.0,20000,0.0001,37237,0.19437656094744474
-R3-VAL-H04,values,hard,한국 속성만,최우선 가치에 해당하는 Schwartz 가치가 모두 낮음·매우 낮음,20000,0.00015,20000,5e-05,37237,0.22367537664151246
-R3-VAL-H05,values,hard,한국 속성만,"권위에 대한 태도와 도덕기반 권위 민감성이 정반대(열광↔매우 낮음, 반대↔매우 높음)",6937,0.0,6823,0.0,7298,0.022608933954508085
-R3-VAL-H06,values,hard,섞임,"데이터 프라이버시 태도와 프라이버시 가치가 정반대(반대↔핵심 가치, 열광↔무관)",4993,0.0,4876,0.0,7728,0.02562111801242236
-R3-VAL-S01,values,soft,섞임,"도덕기반·VIA 강점과 같은 가치 항목의 반대 극단(충성·공정·자유·배려, 정직·충성) 또는 유교적 삶인데 전통 가치 최저",20000,0.0627,20000,0.06365,0,
-R3-VAL-S02,values,soft,섞임,동성애자·양성애자 등인데 동성 관계를 '항상 잘못'으로 평가(내면화된 혐오는 드묾),11457,0.5370515841843414,11392,0.5287921348314607,0,
-R3-INT-H01,interests,hard,MatrAIx 속성만,스포츠에 대한 관심이 '혐오'인데 특정 스포츠를 팬으로 챙겨 봄,404,0.0,417,0.0,1411,0.96243798724309
-R3-INT-H02,interests,hard,MatrAIx 속성만,취미에 열성·적극 참여하는데 같은 주제 관심이 '혐오'(탐조·족보·뜨개·목공·서예·제빵·텃밭·별보기·수집·댄스·와인·홈브루),11248,0.0,11292,0.0,25492,0.07504315079240546
-R3-INT-H03,interests,hard,섞임,영화(또는 음악) 관심이 '혐오'인데 특정 영화(음악) 장르를 매우 좋아함,933,0.0,1055,0.0,2826,0.6953290870488322
-R3-INT-H04,interests,hard,MatrAIx 속성만,같은 주제의 책 장르를 매우 좋아하는데 주제 관심이 '혐오'(문학·시·역사·철학·실화범죄·과학·여행·만화·자기계발),8989,0.0,9187,0.0,17359,0.04499107091422317
-R3-INT-H05,interests,hard,섞임,같은 과목의 학문적 관심과 주제 관심이 정반대(열정↔혐오: 문학·철학·미술·음악·천문·역사·연극·환경),17284,0.0,17365,0.0,32244,0.05430467683910185
-R3-INT-H06,interests,hard,MatrAIx 속성만,매일 명상을 하는데 명상에 대한 관심이 '혐오',1081,0.0,1095,0.0,2149,0.08189855746859004
-R3-INT-S01,interests,soft,MatrAIx 속성만,달리기·사이클·요가를 직접 하면서 그 주제를 혐오(건강 목적이라도 드묾),4565,0.0,4623,0.0,9326,0.08052755736650226
-R3-INT-S02,interests,soft,섞임,"이용 빈도·취향과 관심의 극단적 괴리(게임 안 함↔게임 열정, 매일 게임↔혐오, 팟캐스트 안 들음↔열정, 음악 거의 안 들음↔음악·공연 열정, 영화·드라마 혐오인데 스트리밍 16시간+, 주 1회+ 봉사↔봉사 혐오, 아니메 열정↔애니메이션 영화 싫어함)",20000,0.05715,20000,0.05445,37237,0.052206139055240755
-R3-ATT-H01,attitudes,hard,섞임,"위험 감수에 대한 태도와 위험 성향이 정반대(반대↔위험 추구, 열광↔위험 회피)",1560,0.0,1583,0.0,3176,0.12562972292191435
-R3-ATT-H02,attitudes,hard,MatrAIx 속성만,재택·사무실 근무 태도와 근무지 선호가 정반대(재택 반대인데 강한 재택 선호 등),3161,0.0,3074,0.0,7044,0.086740488358887
-R3-ATT-H03,attitudes,hard,한국 속성만,"급격한 변화에 열광하면서 안정을 갈망, 또는 반대하면서 변화를 갈망",2232,0.0,2240,0.0,3109,0.08523641042135735
-R3-ATT-H04,attitudes,hard,MatrAIx 속성만,브랜드 충성에 반대하는데 쇼핑 스타일이 '브랜드 충성',3127,0.0,3063,0.0,5647,0.051708871967416324
-R3-ATT-H05,attitudes,hard,MatrAIx 속성만,오픈소스에 반대하는데 도구 선택에서 오픈소스 여부가 '결정적',820,0.0,782,0.0,1492,0.040214477211796246
-R3-ATT-H06,attitudes,hard,섞임,같은 대상에 대해 태도는 '열광'인데 관심은 '혐오'(암호화폐·우주탐사·소셜미디어·신기술·제도 종교),3466,0.0,3532,0.0,7897,0.07927060909206028
-R3-ATT-H07,attitudes,hard,섞임,정치 활동가인데 정치 또는 사회운동에 대한 관심이 '혐오',0,,0,,1186,0.16610455311973019
-R3-ATT-H08,attitudes,hard,MatrAIx 속성만,스카이다이빙·패러글라이딩에 적극적인데 DOSPERT 레저 위험 감수(바로 그런 활동 의향)가 매우 낮음,1885,0.0,1915,0.0,4281,0.03410418126605933
-R3-ATT-S01,attitudes,soft,섞임,"반대하는 대상에 생활이 의존(대중교통 반대인데 대중교통 통근, 구독 반대인데 10개+, 긱경제 반대인데 긱 노동, 주택소유·부채 반대인데 자가·대출, 암호화폐 반대인데 투자·결제, SNS 반대인데 SNS 위주, 미니멀리즘 반대 미니멀 쇼핑, 소비주의 반대 과소비)",20000,0.057,20000,0.06005,37237,0.05416655477079249
-R3-ATT-S02,attitudes,soft,섞임,기후 행동에 반대하면서 지속가능성을 핵심 가치로 두거나 지속가능성·환경에 열정적,660,0.17272727272727273,615,0.14634146341463414,1754,0.1168757126567845
-R3-ATT-S03,attitudes,soft,섞임,금융 위험 감수 매우 낮음인데 암호화폐 위주·적극 매매 투자,5767,0.07907057395526271,6069,0.084857472400725,2933,0.07500852369587453
-R3-ATT-S04,attitudes,soft,섞임,"정치 참여 조합 비현실(탈정치 성향인데 활동가·시위 참여, 활동가인데 봉사·사회운동 이력 없음)",1987,0.0,1983,0.0,1186,0.2942664418212479
-R3-ATT-S05,attitudes,soft,한국 속성만,가장 가깝게 느끼는 나라가 북한인데 북한을 '적'으로 인식,2149,0.04141461144718474,2244,0.03832442067736185,0,
-R3-WEL-H01,wellbeing,hard,한국 속성만,정신건강 '번영'인데 최근 2주 우울(PHQ-9) 중등도-중증 이상 또는 불안(GAD-7) 중증,5750,0.0,5556,0.0,0,
-R3-WEL-H02,wellbeing,hard,한국 속성만,최근 2주 중증 우울(거의 매일 우울·흥미 상실)인데 전반적 행복이 '매우 행복',76,0.0,69,0.0,0,
-R3-WEL-S01,wellbeing,soft,한국 속성만,"행복·삶의 만족·정신건강의 반대 극단(매우 행복↔매우 불만족, 매우 불행↔매우 만족, 중증 우울↔매우 만족, 정신적 위기↔스트레스 없음·매우 만족·매우 행복)",20000,0.0031,20000,0.0023,0,
-R3-WEL-S02,wellbeing,soft,한국 속성만,현재 중증 우울·불안인데 해당 성격 요인(우울·불안 성향)이 매우 낮거나 활력이 매우 높음,352,0.022727272727272728,364,0.013736263736263736,0,
-R3-EVT-H01,life_events,hard,섞임,사별(혼인 상태·관계 이력)이나 사별이 주요 사건인데 상실 경험이 '큰 상실 없음',3485,0.0,3482,0.0,7386,0.2956945572705118
-R3-EVT-H02,life_events,hard,MatrAIx 속성만,건강 문제가 주요 생애 사건인데 건강 여정이 '큰 사건 없음',3036,0.0,3007,0.0,4729,0.16641996193698455
-R3-EVT-H03,life_events,hard,MatrAIx 속성만,역경 경험이 '보호받음(역경 없음)'인데 성장 환경이 '고난',2777,0.0,2696,0.0,5953,0.17067025029396943
-R3-EVT-S01,life_events,soft,MatrAIx 속성만,역경 없이 보호받았다면서 좌절 후 재기·배우자/자녀 상실·다중 사별·불안정하거나 잦은 이주의 성장기,2777,0.7155203456967951,2696,0.7255192878338279,5953,0.6601713421804133
+﻿id,group,severity,rule_type,description,validation_applicable,validation_rate,final_applicable,final_rate,matraix_applicable,matraix_rate
+R3-POP-H01,population,hard,Korean only,Under-19 bracket in an adult population aged 19+,20000,0.0,20000,0.0,37237,0.0
+R3-POP-H02,population,hard,Korean only,"Noncitizen (permanent resident, visa holder or undocumented) in a Korean national population",20000,0.0,20000,0.0,37237,0.07841662862206945
+R3-POP-H03,population,hard,Korean only,First-generation immigrant (foreign-born) in a native-born population,20000,0.0,20000,0.0,37237,0.19972070789805837
+R3-POP-H04,population,hard,Korean only,World region outside East Asia for Koreans living in Korea,20000,0.0,20000,0.0,37237,0.0
+R3-POP-H05,population,hard,Korean only,"Born and living in Korea but Korean cultural familiarity only visited, studied or unfamiliar",20000,0.0,20000,0.0,37237,0.0
+R3-POP-S01,population,soft,Korean only,Native-born citizen naturalized or second-generation immigrant (under 1% of adults in 2020),20000,0.0,20000,0.0,37237,0.25377984262964254
+R3-POP-S02,population,soft,Korean only,Native-born Korean with non-East Asian ethnic or cultural background (adults from multicultural backgrounds under 1%),20000,0.0,20000,0.0,37237,0.6428015146225529
+R3-AGE-H01,age,hard,Korean only,"Generation inconsistent with age bracket (birth year = 2020 minus age, ±2 years at boundaries)",20000,0.0,20000,0.0,37237,0.02400837876305825
+R3-AGE-H02,age,hard,Korean only,Formative decade does not overlap ages 5–30 given birth year,20000,0.0,20000,0.0,37237,0.4390794102639847
+R3-AGE-H03,age,hard,Korean only,"Age 19–24 with adult children, grandchildren or an empty nest (independent children)",1626,0.0,1630,0.0,5662,0.5095372659837514
+R3-AGE-H04,age,hard,Mixed,"Age 19–24 with 20+ years of experience, relationship of 15+ years or completed military career (duration arithmetic)",1626,0.0,1630,0.0,5662,0.09802190038855528
+R3-AGE-H05,age,hard,Korean only,"Female age incompatible with pregnancy or childbirth under this rule, expecting at 55+, newborn or young child at 65+, minor or teenage child at 75+",4011,0.0,4049,0.0,5327,0.11845316313121833
+R3-AGE-S01,age,soft,Mixed,"Implausible family history for age (adult children or grandchildren at 25–34, grandchildren at 35–44, widowhood, divorce, remarriage or 2+ children at 19–24, or young or minor children for men 75+, each under 1%)",9820,0.0007128309572301426,9802,0.0007141399714344012,22274,0.3361318128759989
+R3-AGE-S02,age,soft,Mixed,"Implausible education or career timing (doctorate, 11+ years of experience, executive or industry veteran at 19–24, 20+ years at 25–34, retired by 34, student at 65+, each under 1%)",20000,0.04505,20000,0.0456,37237,0.08991057281735908
+R3-FAM-H01,family,hard,Korean only,"Married, engaged, dating or cohabiting but relationship duration says no relationship",13772,0.0,13706,0.0,20167,0.0
+R3-FAM-H02,family,hard,Korean only,"Child count conflicts with parental status (childless parent or grandparent, or nonparent with children)",6922,0.0,6963,0.0,13350,0.0
+R3-FAM-H03,family,hard,Korean only,"Parenting journey conflicts with child count or parenthood (parent with No children journey, or parenting despite nonparent status or no children)",20000,0.0,20000,0.0,37237,0.40271772699197034
+R3-FAM-H04,family,hard,Korean only,Raising young children or empty nest life stage without children (excluding step/foster parents),3128,0.0,3137,0.0,5270,0.1538899430740038
+R3-FAM-H05,family,hard,Korean only,One-person household but living with family,3193,0.0,3245,0.0,2268,0.22530864197530864
+R3-FAM-S01,family,soft,Mixed,"Rare marital or household inconsistency (single with marriage, remarriage or widowhood history, widowed with only grandparent or parent loss, shared housing in a one-person household)",6485,0.0,6559,0.0,15491,0.410109095603899
+R3-MIL-H01,military,hard,MatrAIx only,"No service experience but active duty, veteran or military service as major life event",9642,0.0,9693,0.0,18084,0.11778367617783676
+R3-MIL-H02,military,hard,Mixed,Active military aged 65+ (maximum statutory retirement age 63),67,0.0,74,0.0,186,0.11827956989247312
+R3-MIL-H03,military,hard,Mixed,Active military but retired or homemaker employment status or retired rank,67,0.0,74,0.0,186,0.3172043010752688
+R3-MIL-S01,military,soft,Mixed,"Implausible military history (woman with service or veteran status, unserved reservist, career or combat veteran labeled civilian, combat by 34, reservist at 65+, under 1% of Korean women served and reserve duty ends at 40)",20000,0.01535,20000,0.0149,37237,0.0780943685044445
+R3-EDU-H01,education,hard,Mixed,"Education path conflicts with attainment (graduate degree path below master's, formal path with no schooling)",697,0.0,653,0.0,8981,0.7260884088631555
+R3-EDU-H02,education,hard,Mixed,"Institution conflicts with education (degree holder with Not applicable, college institution with no schooling or elementary education)",6158,0.0,6278,0.0,23717,0.12067293502550913
+R3-EDU-H03,education,hard,Mixed,"Research output conflicts with education (thesis only at secondary or lower, doctorate without even a thesis)",254,0.0,220,0.0,1173,0.0
+R3-EDU-H04,education,hard,Mixed,Medical or law degree specialty with no detailed knowledge in the field,884,0.0,939,0.0,693,0.015873015873015872
+R3-EDU-S01,education,soft,Korean only,No schooling or elementary only by age 44 (under 1% of compulsory schooling cohorts),8304,0.0012042389210019267,8315,0.0009621166566446182,20196,0.1960289166171519
+R3-EDU-S02,education,soft,Mixed,"Implausible education mix (dropout path with graduate degree, secondary nonstudent with college institution, self-taught with graduate schooling, secondary or less with prolific or frontier research or journals as main information source)",20000,0.03885,20000,0.0407,37237,0.055885275398125524
+R3-CAR-H01,career,hard,Mixed,"Unemployed with regular, shift, on-call or freelance work, or employed with Unemployed schedule",7555,0.0,7492,0.0,8067,0.5796454691954878
+R3-CAR-H02,career,hard,Korean only,Employed with job function Not applicable or employee with organization size Not applicable,12445,0.0,12508,0.0,21557,0.0
+R3-CAR-H03,career,hard,Mixed,Just starting with 11+ years in the field or Early career with 20+,3573,0.0,3721,0.0,11921,0.2524955960070464
+R3-CAR-H04,career,hard,Mixed,"Founder rank, entrepreneurial career or startup life event but entrepreneurship never considered or only considered",5286,0.0,5364,0.0,12424,0.2937862202189311
+R3-CAR-H05,career,hard,Mixed,Clinical work but no healthcare industry experience despite clinical work itself counting,562,0.0,545,0.0,1075,0.0
+R3-CAR-H06,career,hard,MatrAIx only,People manager with no staff management ability,1,0.0,0,,200,0.37
+R3-CAR-S01,career,soft,Mixed,"Implausible work combination (retired with regular, shift or on-call work, founder or owner never considered a startup, agriculture/fishery without agriculture experience, teaching without education experience, rare exceptions such as corporate instructors)",20000,0.00025,20000,0.00045,37237,0.09299889894459812
+R3-CAR-S02,career,soft,Mixed,"Rank inconsistent with experience or skill (executive with 0–2 years, intern with 20+, just starting yet executive or retired, manager or higher without people management skill)",20000,0.01435,20000,0.01275,37237,0.058114241211698045
+R3-INC-H01,income,hard,Korean only,Household income and class at opposite extremes (under $25k yet high income or $200k+ yet low income),3631,0.0,3603,0.0,18871,0.044353770335435326
+R3-INC-H02,income,hard,MatrAIx only,Unbanked but primarily pays by debit or credit card,3217,0.0,3165,0.0,7737,0.0
+R3-INC-H03,income,hard,MatrAIx only,"Saving and spending items at opposite extremes (hard saver vs splurger, free spender vs frugal saver)",10270,0.0,10232,0.0,17093,0.07061370151524016
+R3-INC-S01,income,soft,Mixed,"Large income/class gap (three levels apart, self-rated upper class with low income, lower class with high income, inherited wealth with low income)",20000,0.04165,20000,0.03785,0,
+R3-INC-S02,income,soft,MatrAIx only,"No bank account but mobile payments, deferred payments or securities investment (Korean services require account linkage)",3217,0.0,3165,0.0,7737,0.0
+R3-LAN-H01,language,hard,Mixed,"Primary (native or dominant) language rated conversational, basic or none",20000,0.0,20000,0.0,37237,0.003303166205655665
+R3-LAN-H02,language,hard,Korean only,English items (english_proficiency and lang_english) differ by at least two levels,20000,0.0,20000,0.0,37237,0.19459140102586137
+R3-LAN-H03,language,hard,Mixed,"Multilingualism conflicts with language skills (monolingual with 2+ fluent languages, bilingual or trilingual with at most one conversational language)",20000,0.0,20000,0.0,37237,0.3659532185729248
+R3-LAN-H04,language,hard,Mixed,Lifetime languages learned below current conversational count or multilingualism level,14603,0.0,14549,0.0,29239,0.22415267280002735
+R3-LAN-S01,language,soft,Korean only,Native-born Korean with non-Korean primary language or at most conversational Korean (under 1%),20000,0.0,20000,0.0,37237,1.0
+R3-LAN-S02,language,soft,Mixed,Native-born Korean with native proficiency in a foreign language or Native foreign culture (bicultural upbringing under 1%),20000,0.0,20000,0.0,37237,0.8254961463060934
+R3-MOB-H01,mobility,hard,Mixed,Never abroad but visited or lived in a foreign country,5753,0.0,5837,0.0,6838,1.0
+R3-MOB-H02,mobility,hard,Mixed,"Never abroad but migrated abroad, returned from abroad, grew up as a third-culture child or lived in multiple cultures",5753,0.0,5837,0.0,6838,0.6000292483182217
+R3-MOB-H03,mobility,hard,Mixed,"Never left hometown but visits often, returns occasionally, rarely visits or has no ties",6054,0.0,6134,0.0,6689,0.7933921363432501
+R3-MOB-H04,mobility,hard,Mixed,"Never left hometown but lived abroad, returned from abroad, was a third-culture child or lists migration or major relocation as key event",6054,0.0,6134,0.0,6689,1.0
+R3-MOB-S01,mobility,soft,Mixed,"Implausible mobility mix (lived abroad yet monocultural, global nomad yet homebody, never abroad yet flies frequently)",20000,0.1116,20000,0.1077,37237,0.21940543008298197
+R3-REL-H01,religion,hard,Korean only,"Devout or observant but atheist, agnostic or unaffiliated",4538,0.0,4687,0.0,8450,0.0
+R3-REL-H02,religion,hard,Korean only,Unaffiliated or atheist but lifelong believer or returned to faith,9095,0.0,9072,0.0,18560,0.33566810344827586
+R3-REL-H03,religion,hard,Korean only,Devout or observant but always secular or left faith,4538,0.0,4687,0.0,8450,0.33822485207100594
+R3-REL-H04,religion,hard,Mixed,Devout or faith as core value yet spirituality value Irrelevant or spirituality strength Absent,3077,0.0,3079,0.0,5597,0.08147221725924603
+R3-REL-H05,religion,hard,Mixed,Religious dietary restrictions but unaffiliated or atheist,1478,0.0,1471,0.0,4957,0.49425055477103086
+R3-REL-S01,religion,soft,Mixed,"Inconsistent religiosity (always secular but affiliated, secular with spiritual awakening or core faith value, devout but opposes organized religion or averse to religion)",20000,0.1097,20000,0.11035,37237,0.15562478180304537
+R3-HLT-H01,health,hard,Korean only,Blind but no disability,35,0.0,42,0.0,87,0.0
+R3-HLT-H02,health,hard,Korean only,Sensory disability but normal or corrected vision and normal hearing,192,0.0,212,0.0,1326,0.7337858220211161
+R3-HLT-H03,health,hard,Mixed,No chronic conditions but chronic disease disability or chronic illness management,12697,0.0,12811,0.0,20405,0.2326880666503308
+R3-HLT-H04,health,hard,Mixed,"Visual, hearing or motor accessibility needs or use of accessibility tools without corresponding impairment or aids",1948,0.0,1898,0.0,3490,0.4747851002865329
+R3-HLT-H05,health,hard,MatrAIx only,"Neurotype disagreement (ADHD, autism or dyslexia versus neurotypical)",2871,0.0,2884,0.0,5316,0.0
+R3-HLT-H06,health,hard,MatrAIx only,"Diagnosed attention disorder but both neurotype items typical, or ADHD without attention problems",1664,0.0,1693,0.0,10575,0.7301182033096927
+R3-HLT-H07,health,hard,Mixed,"Fitness conflicts with exercise (athletic but monthly or less, sedentary but daily exercise, triathlon or CrossFit)",3989,0.0,4028,0.0,10334,0.22895297077607896
+R3-HLT-H08,health,hard,Mixed,"Never exercises but plays physical sports or actively pursues climbing, kayaking, diving, riding or dance",729,0.0,720,0.0,2180,0.8738532110091743
+R3-HLT-H09,health,hard,Korean only,Blind but drives daily or occasionally (below licensing vision standard),35,0.0,42,0.0,87,0.0
+R3-HLT-S01,health,soft,Mixed,"Impairment or accommodation conflicts with disability (deafness, hearing loss or low vision without disability, walking aid under 65 without disability, cognitive accommodations, screen reader or magnifier without corresponding condition)",20000,0.0617,20000,0.05515,37237,0.04527754652630448
+R3-HLT-S02,health,soft,Mixed,"Implausible function/activity pairing (walking aid with athletic fitness or ball sports, blind with advanced visual arts or photography, deaf or hard of hearing with calls-only preference, low vision with daily driving)",535,0.2953271028037383,584,0.3321917808219178,835,0.2694610778443114
+R3-HLT-S03,health,soft,Mixed,Never exercises but walks or stretches every morning or passionate about fitness,729,0.11796982167352538,720,0.16944444444444445,2180,0.13211009174311927
+R3-HLT-S04,health,soft,Mixed,"Implausible health combination (multiple daily doses without chronic illness, excellent health with severe chronic pain, poor health with athletic fitness)",20000,0.02855,20000,0.0284,37237,0.023122163439589654
+R3-LIF-H01,lifestyle,hard,MatrAIx only,No hobby engagement but avid or active participation in a specific hobby (except karaoke),2640,0.0,2675,0.0,5177,0.9530616186980877
+R3-LIF-H02,lifestyle,hard,Mixed,"Never does an activity but related habit at least weekly (bedtime reading, meal prep, playing esports)",12023,0.0,11517,0.0,17078,0.10457899051411172
+R3-LIF-H03,lifestyle,hard,Mixed,"No skill in a regular activity (daily cooking, active baking, gardening or urban sketching, daily or occasional driving)",14970,0.0,15054,0.0,27510,0.17491821155943293
+R3-LIF-H04,lifestyle,hard,MatrAIx only,Active rock climbing or bouldering hobby but no involvement with sport climbing,1793,0.0,1889,0.0,3996,0.5838338338338338
+R3-LIF-H05,lifestyle,hard,MatrAIx only,Vegan or vegetarian diet but opposes veganism or avoids vegan or vegetarian cuisine,2285,0.0,2200,0.0,4026,0.1269249875807253
+R3-LIF-H06,lifestyle,hard,MatrAIx only,"Loves a subcuisine but avoids the broader cuisine (sushi/Japanese, Sichuan or Cantonese/Chinese, tapas/Spanish, Lebanese/Middle Eastern)",10752,0.0,10672,0.0,19712,0.06493506493506493
+R3-LIF-H07,lifestyle,hard,MatrAIx only,"Primary source conflicts with consumption (news primary but avoids news, relies on social media without a primary platform)",10908,0.0,10751,0.0,20944,0.1156894576012223
+R3-LIF-H08,lifestyle,hard,Mixed,Volunteers at least weekly but no volunteering or community activity history,294,0.0,293,0.0,2671,0.19655559715462373
+R3-LIF-S01,lifestyle,soft,Mixed,"Diet or abstinence conflicts with preferences (vegan or vegetarian loves seafood or barbecue, vegan without dietary restrictions, abstainer passionate about wine or beer, zero caffeine with coffee habit or passion)",20000,0.1195,20000,0.1244,37237,0.15060289497005666
+R3-LIF-S02,lifestyle,soft,MatrAIx only,Daily screen time under two hours but weekly streaming at least 16 hours (average 2.3+ per day),4637,0.0,4803,0.0,9925,0.152544080604534
+R3-LIF-S03,lifestyle,soft,Mixed,Never reads but loves at least two book genres or strongly prefers reading,4564,0.3709465381244522,4457,0.3724478348665021,4422,0.3518769787426504
+R3-LIF-S04,lifestyle,soft,MatrAIx only,Korean resident in Korea avoiding Korean cuisine (under 1%),20000,0.0,20000,0.0,37237,0.2235142465827
+R3-DEV-H01,devices,hard,MatrAIx only,"iMessage primary on Android, Windows or Linux (Apple devices only)",1098,0.0,1098,0.0,2154,0.7465181058495822
+R3-DEV-H02,devices,hard,MatrAIx only,"Safari primary on Android, Windows or Linux (Apple only)",769,0.0,724,0.0,4553,0.7375356907533495
+R3-DEV-H03,devices,hard,MatrAIx only,Bleeding-edge early adopter but avoids or opposes new technology,3644,0.0,3713,0.0,7387,0.12982266143224583
+R3-DEV-H04,devices,hard,Mixed,Technology avoider but professional developer,1942,0.0,1975,0.0,3773,0.0007951232441028359
+R3-DEV-S01,devices,soft,MatrAIx only,Avoids or rejects technology but uses Linux ecosystem or development tools as a power user,5352,0.026532137518684603,5469,0.028341561528615836,10134,0.03019538188277087
+R3-DEV-S02,devices,soft,Mixed,"Digital native aged 55+ (born in 1965 or earlier, a generation raised before digital environments)",2745,0.15373406193078323,2836,0.16255289139633286,5404,0.0812361213915618
+R3-TEC-H01,tech,hard,MatrAIx only,"Coding AI frequency conflicts with task use (never or avoids but uses AI for tasks, daily or weekly yet no AI tasks)",19943,0.0,19955,0.0,31026,0.000419003416489396
+R3-TEC-H02,tech,hard,MatrAIx only,Never used or avoids coding AI but uses GitHub Copilot or coding agents,19898,0.0,19913,0.0,30834,0.04916650450801064
+R3-TEC-H03,tech,hard,MatrAIx only,"Coding agent use conflicts with reported experience (daily or weekly yet no agent use, nonuser reporting workflow changes)",19948,0.0,19937,0.0,36164,0.6051874792611437
+R3-TEC-H04,tech,hard,MatrAIx only,"Help or learning relies on unused resource (asks AI first or learns with AI without using it, searches Q&A first without Stack Overflow-like sites)",47,0.0,48,0.0,7102,0.5159110109828218
+R3-TEC-H05,tech,hard,MatrAIx only,"Never used Stack Overflow-like sites but participates by reading, voting, asking or answering",19827,0.0,19836,0.0,17204,0.0
+R3-TEC-H06,tech,hard,Mixed,"No coding activity but professional developer, daily coding AI use, code pushes, PRs, release management or frequent code reviews",19798,0.0,19806,0.0,21726,0.023244039399797477
+R3-TEC-H07,tech,hard,MatrAIx only,"Open-source or GitHub contribution conflicts with nonparticipation (primarily open source yet private or no coding, GitHub activity but never used GitHub or GitLab)",1,0.0,1,0.0,12181,0.8724242673015352
+R3-TEC-H08,tech,hard,MatrAIx only,"Coding skill conflicts with language or review skill (none but proficient in a language or advanced reviewer, advanced but no languages, frequent reviewer without review skill)",19616,0.0,19630,0.0,16086,0.9398234489618301
+R3-TEC-H09,tech,hard,Mixed,"Professional developer with no coding skill, no programming languages or retired status",182,0.0,176,0.0,84,0.0
+R3-TEC-H10,tech,hard,MatrAIx only,"Proficiency conflicts with tool experience for Python, R, SQL or MATLAB (proficient but never used, regular use but None)",129,0.0,115,0.0,23698,0.34661152839902104
+R3-TEC-H11,tech,hard,MatrAIx only,"Advanced language or tool without prerequisite (TypeScript without JavaScript, Objective-C without C, regular Jupyter without Python, R or Julia)",44,0.0,46,0.0,11419,0.558980646291269
+R3-TEC-H12,tech,hard,MatrAIx only,"Coding practices conflict (always regression tests bug fixes vs no tests, TDD vs no bug tests, no comments vs always TLDR, no vs extensive refactoring)",132,0.0,103,0.0,29774,0.14418620272721167
+R3-TEC-H13,tech,hard,MatrAIx only,"Coding agent autonomy preference opposite to control expectations (full autonomy vs read-only or approval per edit, none or suggestions only vs broad autonomy)",166,0.0,138,0.0,27672,0.07964729690662041
+R3-TEC-H14,tech,hard,MatrAIx only,Security or privacy as primary adoption barrier but no security or privacy concern in tool evaluation,57,0.0,40,0.0,4008,0.45858283433133734
+R3-TEC-S01,tech,soft,Mixed,"Extreme AI attitude/use or trust gap (opposed but strongly favors coding AI or chatbot power user, enthusiastic but very unfavorable or avoids coding AI, very unfavorable but high trust or requires AI features, nonuser comfortable delegating complex tasks)",20000,0.02135,20000,0.02155,37237,0.03348819722319198
+R3-TEC-S02,tech,soft,MatrAIx only,"Open-source maintainer rarely using GitHub, uninvolved in releases or opposed to open source",15,1.0,16,1.0,49,0.5918367346938775
+R3-TEC-S03,tech,soft,Mixed,New coder (learning or beginner) at expert level in a language,140,0.12857142857142856,117,0.1111111111111111,14921,0.7108772870451042
+R3-TEC-S04,tech,soft,MatrAIx only,"Implausible tool dependencies (regular GitHub/GitLab without Git, Kubernetes power user without Docker, Bash expert without Linux CLI, Copilot power user without coding skill, daily coding AI or agents without ChatGPT, Claude or Copilot)",20000,0.0005,20000,0.00045,37237,0.04995031823186615
+R3-EXP-H01,expertise,hard,MatrAIx only,"Subfield knowledge at least three levels above parent field (deep learning > machine learning, astrophysics > astronomy, auditing > accounting, actuarial science > statistics)",1490,0.0,1482,0.0,3586,0.5429447852760736
+R3-EXP-H02,expertise,hard,MatrAIx only,"Practical skill at least three levels above subject knowledge (photography, project management, statistical modeling, audio production, financial modeling)",2239,0.0,2262,0.0,8603,0.5592235266767407
+R3-EXP-H03,expertise,hard,Mixed,No knowledge of subject_specialty (excluding inapplicable fields),12445,0.0,12508,0.0,37237,0.3668394338963934
+R3-EXP-H04,expertise,hard,MatrAIx only,"Industry veteran without core knowledge (accounting, real estate, insurance, logistics, mining, textiles)",695,0.0,669,0.0,2346,0.48934356351236147
+R3-EXP-H05,expertise,hard,MatrAIx only,"No number sense but advanced or higher mathematics, mental arithmetic, statistical or financial modeling",860,0.0,912,0.0,1656,0.2210144927536232
+R3-EXP-H06,expertise,hard,MatrAIx only,"Analytics, video or 3D power user without matching skill (BI → visualization, Excel or Sheets → spreadsheet modeling, Premiere → editing, Blender → 3D modeling)",1067,0.0,1155,0.0,2323,0.3624623331898407
+R3-EXP-H07,expertise,hard,MatrAIx only,"Specialist software power user without subject knowledge (cloud → infrastructure, SPSS/Stata/SAS → statistics, QuickBooks/Xero → accounting)",611,0.0,601,0.0,2083,0.4786365818530965
+R3-EXP-S01,expertise,soft,Mixed,"Specialty unlikely in primary field (e.g., cardiology in agriculture or manufacturing, constitutional law in hospitality)",1401,0.0,1516,0.0,11735,0.6751597784405624
+R3-EXP-S02,expertise,soft,MatrAIx only,"Related knowledge at least three levels apart (computer vision or NLP vs machine learning, data science or epidemiology vs statistics, lean vs operations management, UX research vs HCI) or Unity/Unreal power user without game development knowledge",3420,0.5239766081871345,3391,0.5187260395163669,5912,0.571211096075778
+R3-PER-H01,personality,hard,Mixed,"BFI-2 and IPIP-NEO negative emotionality facets at opposite extremes (anxiety, depression, volatility/anger), or anxiety-prone neurotype with very low anxiety",8702,0.0,8616,0.0,21721,0.05137884996086736
+R3-PER-H02,personality,hard,Korean only,"Matching BFI-2 and IPIP-NEO facets of extraversion (sociability, assertiveness, energy) at opposite extremes (Very high vs Very low)",9068,0.0,8967,0.0,21056,0.03789893617021277
+R3-PER-H03,personality,hard,Korean only,"Matching BFI-2 and IPIP-NEO facets of agreeableness (compassion, respect, trust) at opposite extremes (Very high vs Very low)",9649,0.0,9484,0.0,21374,0.040282586319827826
+R3-PER-H04,personality,hard,Korean only,"Matching BFI-2 and IPIP-NEO facets of conscientiousness (organization, productivity, responsibility) at opposite extremes (Very high vs Very low)",9203,0.0003259806584809301,9209,0.0004343576935606472,21386,0.03918451323295614
+R3-PER-H05,personality,hard,Korean only,"Matching BFI-2 and IPIP-NEO facets of openness (intellectual curiosity, aesthetics, imagination) at opposite extremes (Very high vs Very low)",9057,0.0,9307,0.0,20810,0.038539163863527154
+R3-PER-H06,personality,hard,Korean only,"BFI-2 domain arithmetically incompatible with three-facet mean (very high with sum ≤5/12, very low with sum ≥7/12)",9765,0.0,9854,0.0,17727,0.17622835223105995
+R3-PER-H07,personality,hard,Korean only,Dominant trait (dominant_trait) Low or Very low in BFI-2 (including extraversion dominance with introversion),14834,0.0,14693,0.0,27398,0.33933133805387256
+R3-PER-H08,personality,hard,Korean only,"Opposing extraversion extremes across MBTI E/I, social battery and BFI-2 extraversion",5521,0.0,5549,0.0,11077,0.520086666064819
+R3-PER-H09,personality,hard,Korean only,"MBTI Judging (J) but highly spontaneous, or Perceiving (P) but highly planned (opposite extremes of one construct)",3078,0.0,3117,0.0,5993,0.492574670448857
+R3-PER-H10,personality,hard,Korean only,"VIA strength opposite to matching openness or conscientiousness facet (curiosity, creativity, aesthetic appreciation, prudence, temperance, ambition, perseverance)",13837,0.0,13899,7.194762213108857e-05,30706,0.05057643457304761
+R3-PER-H11,personality,hard,Korean only,"VIA strength opposite to agreeableness, extraversion or neuroticism counterpart (humility/modesty, kindness/altruism, honesty/morality, zest/energy, self-regulation/reversed immoderation, resilience/reversed vulnerability)",13584,0.0,13677,0.0,28728,0.047270955165692005
+R3-PER-H12,personality,hard,Korean only,"Self-description (curiosity, open-mindedness, optimism) opposite to matching VIA strength or BFI-2 intellectual curiosity",9052,0.0,9146,0.0,20339,0.029696641919465066
+R3-PER-H13,personality,hard,Korean only,"Interpersonal opposites (assertiveness or dominance vs BFI-2 assertiveness, politeness vs respect, warmth vs IPIP friendliness)",12942,0.0,12962,0.0,27805,0.06844092789066715
+R3-PER-H14,personality,hard,Korean only,"Opposing conscientiousness behaviors (e.g., very high procrastination alongside very high self-discipline or productivity, tidiness opposite to organization or order)",3942,0.0,3729,0.0,7702,0.13775642690210335
+R3-PER-H15,personality,hard,Korean only,Ambiguity tolerance and need for closure both very high or both minimal despite measuring one construct in reverse,4848,0.0,4769,0.0,9389,0.04111193950367451
+R3-PER-H16,personality,hard,MatrAIx only,"Very high detail orientation but big picture only, or no detail orientation but obsessed with details",2124,0.0,2051,0.0,3915,0.19616858237547893
+R3-PER-H17,personality,hard,Mixed,"Opposing decision indicators (very prudent yet instant decisions, low prudence yet endless deliberation, analytical yet purely intuitive, intuitive yet purely logical)",10892,0.0,10862,0.0,20306,0.11405495912538166
+R3-PER-H18,personality,hard,Korean only,"Very high gregariousness but prefers only one-on-one, or very low yet loves large gatherings",2568,0.0,2650,0.0,4546,0.08249010118785746
+R3-PER-H19,personality,hard,Korean only,"Opposite novelty preferences (always new yet craves routine, always familiar yet craves variety, extreme preferences opposite to very low or high adventurousness)",5618,0.0,5717,0.0,14370,0.0789839944328462
+R3-PER-H20,personality,hard,Korean only,"Very high IPIP liberalism (progressive voting tendency) but right-wing, or very low but left-wing",2611,0.0,2559,0.0,4717,0.11511553953784184
+R3-PER-H21,personality,hard,Korean only,"Leadership or competitiveness strengths opposite to skills or preferences (signature leadership without skill, absent yet master or always leads, absent competitiveness yet highly competitive, signature yet highly cooperative)",3980,0.0,4066,0.0,7257,0.18809425382389416
+R3-PER-H22,personality,hard,MatrAIx only,"Very formal but defaults to colloquial speech, or slang-heavy but defaults to formal standard language",8019,0.0,8082,0.0,14974,0.31768398557499666
+R3-PER-S01,personality,soft,Korean only,"MBTI preferences diverge from Big Five extremes (N with very low openness, S very high, J with very low conscientiousness, P very high, correlations .5–.7)",4890,0.08404907975460123,4893,0.07602697731453097,8465,0.5132900177200236
+R3-PER-S02,personality,soft,Mixed,"Stimulation seeking opposite to recreational risk (very low yet actively skydives or paraglides or accepts very high recreational risk, or the reverse)",2648,0.1197129909365559,2604,0.11367127496159754,4888,0.13809328968903437
+R3-PER-S03,personality,soft,Mixed,"VIA strengths opposite to self-reports (signature empathy with very low compassion or no empathy expression or skill, teamwork with strong solo preference, love of learning with very low need for cognition, absent gratitude with daily practice)",20000,0.03005,20000,0.02825,37237,0.033595617262400304
+R3-PER-S04,personality,soft,Korean only,"Social battery opposite to gathering size preference (strong introvert loves large groups, strong extrovert wants one-on-one only)",4069,0.0034406488080609486,4009,0.004240458967323522,7394,0.08249932377603462
+R3-VAL-H01,values,hard,Korean only,"Schwartz values (self-direction, stimulation, hedonism, achievement, power) opposite to matching items (very high vs irrelevant, very low vs core)",12703,0.0,12756,0.0,26830,0.02001490868430861
+R3-VAL-H02,values,hard,Korean only,"Schwartz values (security, tradition, benevolence, universalism) opposite to matching items (stability, tradition, helping others, equality)",11116,0.0,11077,0.0,23659,0.02104907223466757
+R3-VAL-H03,values,hard,Mixed,All items corresponding to top priority (values_priority) rated minor or irrelevant,20000,0.0,20000,0.0001,37237,0.19437656094744474
+R3-VAL-H04,values,hard,Korean only,All Schwartz values corresponding to top priority rated low or very low,20000,0.00015,20000,5e-05,37237,0.22367537664151246
+R3-VAL-H05,values,hard,Korean only,"Authority attitude opposite to moral foundation sensitivity (enthusiastic vs very low, opposed vs very high)",6937,0.0,6823,0.0,7298,0.022608933954508085
+R3-VAL-H06,values,hard,Mixed,"Data privacy attitude opposite to privacy value (opposed vs core, enthusiastic vs irrelevant)",4993,0.0,4876,0.0,7728,0.02562111801242236
+R3-VAL-S01,values,soft,Mixed,"Moral foundations or VIA strengths opposite to matching values (loyalty, fairness, liberty, care, honesty and loyalty), or Confucian lifestyle with minimum tradition value",20000,0.0627,20000,0.06365,0,
+R3-VAL-S02,values,soft,Mixed,"Gay, bisexual or similar identity but rates same-sex relationships always wrong (internalized prejudice considered rare)",11457,0.5370515841843414,11392,0.5287921348314607,0,
+R3-INT-H01,interests,hard,MatrAIx only,Averse to sports but follows a specific sport as a fan,404,0.0,417,0.0,1411,0.96243798724309
+R3-INT-H02,interests,hard,MatrAIx only,"Avid or active hobbyist averse to the topic (birding, genealogy, knitting, woodworking, calligraphy, baking, gardening, stargazing, collecting, dancing, wine, homebrewing)",11248,0.0,11292,0.0,25492,0.07504315079240546
+R3-INT-H03,interests,hard,Mixed,Averse to film or music but loves a particular film or music genre,933,0.0,1055,0.0,2826,0.6953290870488322
+R3-INT-H04,interests,hard,MatrAIx only,"Loves a book genre yet averse to its topic (literature, poetry, history, philosophy, true crime, science, travel, comics, self-help)",8989,0.0,9187,0.0,17359,0.04499107091422317
+R3-INT-H05,interests,hard,Mixed,"Academic and topical interest at opposite extremes (passionate vs averse for literature, philosophy, art, music, astronomy, history, theater, environment)",17284,0.0,17365,0.0,32244,0.05430467683910185
+R3-INT-H06,interests,hard,MatrAIx only,Meditates daily but averse to meditation,1081,0.0,1095,0.0,2149,0.08189855746859004
+R3-INT-S01,interests,soft,MatrAIx only,"Runs, cycles or practices yoga yet averse to the topic (rare even for health reasons)",4565,0.0,4623,0.0,9326,0.08052755736650226
+R3-INT-S02,interests,soft,Mixed,"Extreme frequency or taste versus interest gap (nongamer loves gaming, daily gamer averse, nonlistener loves podcasts, rarely listens yet loves music or concerts, averse to films and series yet streams 16+ hours, weekly volunteer averse to volunteering, anime enthusiast dislikes animated films)",20000,0.05715,20000,0.05445,37237,0.052206139055240755
+R3-ATT-H01,attitudes,hard,Mixed,"Risk-taking attitude opposite to risk tendency (opposed yet risk-seeking, enthusiastic yet risk-averse)",1560,0.0,1583,0.0,3176,0.12562972292191435
+R3-ATT-H02,attitudes,hard,MatrAIx only,"Remote/office attitudes opposite to workplace preferences (e.g., opposes remote work yet strongly prefers it)",3161,0.0,3074,0.0,7044,0.086740488358887
+R3-ATT-H03,attitudes,hard,Korean only,"Enthusiastic about rapid change but craves stability, or opposed but craves change",2232,0.0,2240,0.0,3109,0.08523641042135735
+R3-ATT-H04,attitudes,hard,MatrAIx only,Opposes brand loyalty yet brand-loyal shopper,3127,0.0,3063,0.0,5647,0.051708871967416324
+R3-ATT-H05,attitudes,hard,MatrAIx only,Opposes open source but open-source status decisive in tool choice,820,0.0,782,0.0,1492,0.040214477211796246
+R3-ATT-H06,attitudes,hard,Mixed,"Enthusiastic attitude but aversion to the same topic (cryptocurrency, space exploration, social media, new technology, organized religion)",3466,0.0,3532,0.0,7897,0.07927060909206028
+R3-ATT-H07,attitudes,hard,Mixed,Political activist averse to politics or social movements,0,,0,,1186,0.16610455311973019
+R3-ATT-H08,attitudes,hard,MatrAIx only,Active skydiver or paraglider with very low DOSPERT recreational risk tolerance (willingness to do those activities),1885,0.0,1915,0.0,4281,0.03410418126605933
+R3-ATT-S01,attitudes,soft,Mixed,"Depends on what they oppose (transit commute, 10+ subscriptions, gig work, homeownership or mortgage despite opposing ownership or debt, crypto investment or payments, reliance on social media, minimalist shopping, overspending despite opposing consumerism)",20000,0.057,20000,0.06005,37237,0.05416655477079249
+R3-ATT-S02,attitudes,soft,Mixed,Opposes climate action but values sustainability as core or passionate about sustainability or the environment,660,0.17272727272727273,615,0.14634146341463414,1754,0.1168757126567845
+R3-ATT-S03,attitudes,soft,Mixed,Very low financial risk tolerance but crypto-focused investment or active trading,5767,0.07907057395526271,6069,0.084857472400725,2933,0.07500852369587453
+R3-ATT-S04,attitudes,soft,Mixed,"Implausible political involvement (apolitical activist or protester, activist without volunteer or social movement history)",1987,0.0,1983,0.0,1186,0.2942664418212479
+R3-ATT-S05,attitudes,soft,Korean only,Feels closest to North Korea but views it as an enemy,2149,0.04141461144718474,2244,0.03832442067736185,0,
+R3-WEL-H01,wellbeing,hard,Korean only,Thriving with moderately severe or worse PHQ-9 depression or severe GAD-7 anxiety in the past two weeks,5750,0.0,5556,0.0,0,
+R3-WEL-H02,wellbeing,hard,Korean only,Severe depression over two weeks (depressed mood or loss of interest almost daily) but very happy overall,76,0.0,69,0.0,0,
+R3-WEL-S01,wellbeing,soft,Korean only,"Happiness, satisfaction and mental health extremes (very happy yet very dissatisfied, very unhappy yet very satisfied, severe depression yet very satisfied, crisis without stress or with very high satisfaction or happiness)",20000,0.0031,20000,0.0023,0,
+R3-WEL-S02,wellbeing,soft,Korean only,Current severe depression or anxiety with very low corresponding personality facet or very high energy,352,0.022727272727272728,364,0.013736263736263736,0,
+R3-EVT-H01,life_events,hard,Mixed,Widowhood in marital status or relationship history or bereavement as key event but no major loss,3485,0.0,3482,0.0,7386,0.2956945572705118
+R3-EVT-H02,life_events,hard,MatrAIx only,Health issue as key life event but no major event in health journey,3036,0.0,3007,0.0,4729,0.16641996193698455
+R3-EVT-H03,life_events,hard,MatrAIx only,Sheltered (no adversity) but hardship growing up,2777,0.0,2696,0.0,5953,0.17067025029396943
+R3-EVT-S01,life_events,soft,MatrAIx only,"Sheltered without adversity but recovered from setbacks, lost spouse or child, experienced multiple bereavements or had unstable childhood or frequent moves",2777,0.7155203456967951,2696,0.7255192878338279,5953,0.6601713421804133

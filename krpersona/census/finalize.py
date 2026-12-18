@@ -11,5 +11,7 @@ SP.to_parquet(f'{DIR}/{TAG}_P.parquet')
 import os
 if not os.path.exists(f'{DIR}/{TAG}_check.pkl'): sys.exit()   # no check table for this run (only syn_s1 is checked)
 C = pickle.load(open(f'{DIR}/{TAG}_check.pkl', 'rb')); L = C['logic']
-i = L['규칙'].str.startswith('초혼 연령'); L.loc[i, '합성 건수'] = 0; L.loc[i, '합성(10만 명당)'] = 0.0
+i = L['rule'].eq('Lower bound of the first-marriage age band exceeds current age')
+L.loc[i, 'synthetic_count'] = 0
+L.loc[i, 'synthetic_per_100k'] = 0.0
 pickle.dump(C, open(f'{DIR}/{TAG}_check.pkl', 'wb'))

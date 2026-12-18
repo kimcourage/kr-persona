@@ -50,35 +50,35 @@ def check(root=ROOT):
             check_bundle(bundle)
             bundle_valid = True
         except (OSError, ValueError, KeyError, TypeError) as exc:
-            problems.append(f'bundle: 파일 구성 또는 무결성 오류 ({exc})')
+            problems.append(f'bundle: file list or integrity error ({exc})')
     for path in publication_files(root):
         rel = path.relative_to(root)
         bundle_name = rel.as_posix().removeprefix('bundle/')
         is_bundle = rel.parts[0] == 'bundle' and bundle_name in BUNDLE_FILES
         if rel.parts[0] == 'bundle' and bundle_name not in BUNDLE_FILES | {'MANIFEST.json'}:
-            problems.append(f'{rel}: 생성 묶음의 지정 목록에 없는 파일')
+            problems.append(f'{rel}: file outside the bundle allowlist')
         if path.is_symlink():
-            problems.append(f'{rel}: 외부 파일을 가리킬 수 있는 심볼릭 링크')
+            problems.append(f'{rel}: symlink may point outside the repository')
             continue
         if not path.exists():  # A tracked file deleted from the working tree.
             continue
         if ((path.suffix.lower() in PRIVATE_SUFFIXES and not (is_bundle and bundle_valid)) or rel.parts[0] in {'data', 'artifacts'}
                 or rel.as_posix() == 'config/paths.toml'
                 or (path.name.startswith('.env') and path.name != '.env.example')):
-            problems.append(f'{rel}: 원자료·실행 산출물 또는 개인 설정')
+            problems.append(f'{rel}: raw data, pipeline output or local settings')
         if path.name == '.DS_Store':
-            problems.append(f'{rel}: 운영체제 메타데이터')
+            problems.append(f'{rel}: operating system metadata')
         if path.stat().st_size > 2_000_000 and not (is_bundle and bundle_valid):
-            problems.append(f'{rel}: 2 MB 초과 파일 — 공개 대상인지 확인 필요')
+            problems.append(f'{rel}: over 2 MB, check before publishing')
         try:
             content = text_content(path)
         except (OSError, zipfile.BadZipFile) as exc:
-            problems.append(f'{rel}: 파일을 읽을 수 없음 ({exc})')
+            problems.append(f'{rel}: unable to read file ({exc})')
             continue
         if LOCAL_PATH.search(content):
-            problems.append(f'{rel}: 개인 작업 환경의 절대 경로')
+            problems.append(f'{rel}: absolute path to a local workspace')
         if path.suffix == '.md' and '〔갱신' in content:
-            problems.append(f'{rel}: 미완성 문서 표시')
+            problems.append(f'{rel}: unfinished documentation marker')
     return problems
 
 
@@ -87,4 +87,4 @@ if __name__ == '__main__':
     if issues:
         print('\n'.join(issues))
         sys.exit(1)
-    print('공개 파일 구성 및 무결성 점검 통과 (자료 공개 허용 여부는 별도 검토)')
+    print('Release checks passed. Review data permissions separately.')

@@ -52,5 +52,5 @@ else:
     for command in rules:
         inputs = [a for a in command if '=' in a]
         assert len(inputs) == 2
-        assert inputs[0].startswith('검증 표본(80% 모형)=')
-        assert inputs[1].startswith('최종 표본(100% 모형)=')
+        assert inputs[0].startswith('Validation (80% models)=')
+        assert inputs[1].startswith('Final (100% models)=')

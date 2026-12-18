@@ -7,14 +7,14 @@ KSIC = [(1, 3, 'A'), (5, 8, 'B'), (10, 34, 'C'), (35, 35, 'D'), (36, 39, 'E'), (
         (64, 66, 'K'), (68, 68, 'L'), (70, 73, 'M'), (74, 76, 'N'), (84, 84, 'O'), (85, 85, 'P'), (86, 87, 'Q'), (90, 91, 'R'), (94, 96, 'S'), (97, 98, 'T'), (99, 99, 'U')]
 LETTERS = 'ABCDEFGHIJKLMNOPQRSTU'
 IND12 = {'A': 0, 'B': 1, 'C': 1, 'D': 2, 'E': 2, 'F': 3, 'G': 4, 'H': 5, 'I': 6, 'J': 7, 'K': 8, 'L': 9, 'M': 9, 'N': 9, 'O': 10, 'P': 10, 'Q': 10, 'R': 11, 'S': 11, 'T': 11, 'U': 10}
-IND12_LAB = ['농림어업', '광업·제조업', '전기·가스·수도', '건설', '도소매', '운수·창고', '숙박·음식', '정보통신', '금융·보험', '부동산·전문·사업지원', '공공·교육·보건', '예술·개인서비스·기타']
-SIZE_LAB = ['1–4명', '5–9명', '10–29명', '30–99명', '100–299명', '300명 이상']
+IND12_LAB = ['Agriculture, forestry and fisheries', 'Mining and manufacturing', 'Electricity, gas and water', 'Construction', 'Wholesale and retail', 'Transport and storage', 'Accommodation and food services', 'Information and communications', 'Finance and insurance', 'Real estate, professional services and business support', 'Public administration, education and health', 'Arts, personal services and other']
+SIZE_LAB = ['1–4 people', '5–9 people', '10–29 people', '30–99 people', '100–299 people', '300+ people']
 SIZE_OUT = ['1-4 employees', '5-9 employees', '10-29 employees', '30-99 employees', '100-299 employees', '300+ employees']
 SIZE_SETS = [['Startup (<50)'], ['Startup (<50)'], ['Startup (<50)'], ['Startup (<50)', 'SMB (50-500)'], ['SMB (50-500)'], ['SMB (50-500)', 'Mid (500-5k)', 'Enterprise (5k+)']]
-WAGE_CUTS = [100, 150, 200, 250, 300, 400, 500, 700]                   # 만원/월
-INC_CUTS = list(range(1000, 20001, 1000))                              # 만원/년, 21 bins
-USD = [3250, 6500, 13000, 26000]                                       # 1,300원/$ band edges in 만원
-EMP4 = ['임금근로', '고용원 있는 자영', '무급가족']                         # employed wage/employer/unpaid (own-account handled by rule)
+WAGE_CUTS = [100, 150, 200, 250, 300, 400, 500, 700]                   # KRW 10,000 per month
+INC_CUTS = list(range(1000, 20001, 1000))                              # KRW 10,000 per year, 21 bins
+USD = [3250, 6500, 13000, 26000]                                       # band edges in units of KRW 10,000 at KRW 1,300 per USD
+EMP4 = ['Wage worker', 'Self-employed with employees', 'Unpaid family worker']                         # employed wage/employer/unpaid (own-account handled by rule)
 BGEMP = {'emp_l': (EMP4, 'demo_employment_status', [['Full-time', 'Part-time'], ['Self-employed'], ['Self-employed']])}
 
 def ind12_from_ksic(code3):
@@ -22,16 +22,16 @@ def ind12_from_ksic(code3):
     for lo, hi, L in KSIC: out[(d >= lo) & (d <= hi)] = IND12[L]
     return out
 
-SIDO17 = [11, 21, 22, 23, 24, 25, 26, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39]      # census/EAPS 시도 codes (2020 coding)
+SIDO17 = [11, 21, 22, 23, 24, 25, 26, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39]      # census/EAPS province codes (2020 coding)
 def eaps():
-    """A형(시군구·대분류) 2025 상반기: same respondents and weights as B형, with residence 시군구 and section-level industry / 1-digit occupation"""
+    """Type A (municipality, major groups), 2025 H1: same respondents and weights as type B, with residence municipality and section-level industry / 1-digit occupation"""
     e = pd.read_csv(paths.raw('eaps2025h1', 'type_a'), encoding='cp949', dtype=str)
     e['ho'] = core.holdout_mask('eaps', len(e))
     f = lambda c: pd.to_numeric(e[c], errors='coerce'); age = f('만연령')
     e = e[(age >= 19) & (f('경제활동인구상태코드') == 1)].copy(); f = lambda c: pd.to_numeric(e[c], errors='coerce')
     d = pd.DataFrame(index=e.index)
     d['sex'] = (f('성별코드') == 2).astype(int); d['ag7'] = core.ag7(f('만연령'))
-    edu = f('교육정도_학력구분코드') + 1; sch = f('교육정도_수학구분코드').map({1: 1, 2: 2, 3: 5, 4: 4, 5: 3})   # census coding: 1 졸업 2 재학 3 수료 4 휴학 5 중퇴
+    edu = f('교육정도_학력구분코드') + 1; sch = f('교육정도_수학구분코드').map({1: 1, 2: 2, 3: 5, 4: 4, 5: 3})   # census coding: 1 graduated, 2 enrolled, 3 coursework completed, 4 on leave, 5 dropped out
     d['edu5'] = core.edu5_census(edu.fillna(1), sch.fillna(1)); d['mar4'] = core.mar4(f('혼인상태코드'))
     st = f('종사상지위코드'); d['status'] = st
     d['emp_l'] = np.select([st.isin([1, 2, 3]), st == 4, st == 6], [0, 1, 2], -1)
@@ -62,7 +62,7 @@ def hfcs():
     h = pd.read_csv(paths.raw('hfcs2025', 'household'), encoding='cp949', dtype=str)
     m = pd.read_csv(paths.raw('hfcs2025', 'member'), encoding='cp949', dtype=str)
     f = lambda c: pd.to_numeric(h[c], errors='coerce')
-    mm = m[pd.to_numeric(m['가구원정보_동거코드'], errors='coerce').isin([1, 2])]     # 1 1인 가구, 2 같이 살고 있음 (3·4 따로 삶)
+    mm = m[pd.to_numeric(m['가구원정보_동거코드'], errors='coerce').isin([1, 2])]     # 1 single-person household, 2 living together (3 and 4 living separately)
     nemp = (pd.to_numeric(mm['가구원정보_종사상지위코드'], errors='coerce').between(1, 6)).groupby(mm['MD제공용_가구고유번호']).sum()
     d = pd.DataFrame(index=h.index)
     d['sex'] = (f('가구주_성별코드') == 2).astype(int); d['ag7'] = core.ag7(f('가구주_만연령'))
@@ -105,7 +105,7 @@ def fit_income(mx, quick=False):
     print('household_income n', m_inc['n'], m_inc['info'], round(m_inc['ll'], 4), round(m_inc['ll_marginal'], 4), flush=True)
     o = d[d.own]; o = o.assign(ib7=np.digitize(o.inc, [2000, 3500, 5000, 7000, 10000, 15000]))
     par2 = ['ag7', 'emp5', 'hh5', 'metro', 'ib7']; P2 = [(k, core.BG[k][1], core.BG[k][2]) for k in par2[:4]] + [('ib7', None, None)]; L2 = [7, 5, 5, 2, 7]
-    m_mort = core.fit_attr(mx, 'mortgage', 'demo_housing_status', [['Own outright'], ['Mortgage']], ['대출 없음', '거주주택 구입 대출 있음'], P2, L2,
+    m_mort = core.fit_attr(mx, 'mortgage', 'demo_housing_status', [['Own outright'], ['Mortgage']], ['No loan', 'Loan for the purchase of the current home'], P2, L2,
                            o[par2].to_numpy(int), o.mort.to_numpy(int), o.w.to_numpy(float), [(0, 4)], quick=quick)
     print('mortgage n', m_mort['n'], m_mort['info'], round(m_mort['ll'], 4), round(m_mort['ll_marginal'], 4), flush=True)
     # equivalized income cut points (person-weighted): SES quintiles, KNHANES-style quartiles
@@ -123,5 +123,5 @@ if __name__ == '__main__':
         print('SES cuts (adults)', np.round(K['income']['ses_cuts']), 'all persons', np.round(K['income']['ses_cuts_all_persons']), 'inc4', np.round(K['income']['inc4_cuts']))
         pickle.dump(K, open(paths.art('models', f'labor_income_models{core.SUF}.pkl', mkdir=True), 'wb')); sys.exit()
     lab = fit_labor(mx, q); inc = fit_income(mx, q)
-    print('SES cuts (만원, equivalized)', np.round(inc['ses_cuts']), 'inc4', np.round(inc['inc4_cuts']))
+    print('SES cuts (KRW 10,000, equivalized)', np.round(inc['ses_cuts']), 'inc4', np.round(inc['inc4_cuts']))
     pickle.dump(dict(labor=lab, income=inc), open(paths.art('models', f'labor_income_models{core.SUF}.pkl', mkdir=True), 'wb'))

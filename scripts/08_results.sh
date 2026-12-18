@@ -1,5 +1,5 @@
 #!/bin/bash
-# 08. Plain result tables (results/검증_결과.xlsx, results/csv/*.csv) and documentation tables (docs/tables/*.csv).
+# 08. Plain result tables (results/validation_results.xlsx, results/csv/*.csv) and documentation tables (docs/tables/*.csv).
 source "$(dirname "$0")/_env.sh"
 run results $PY -m krpersona.report.results
 run doc_tables $PY -m krpersona.report.doc_tables

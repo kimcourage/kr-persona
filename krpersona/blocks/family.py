@@ -8,7 +8,7 @@ from krpersona import paths
 from krpersona.blocks import core
 F = lambda: str(paths.raw('klosa', 'wave10'))
 AB = [61, 65, 70, 75, 80]            # 2020 age bands: 61-64, 65-69, 70-74, 75-79, 80+
-NT = ['0명', '1명', '2명', '3명', '4명', '5명 이상']
+NT = ['0 people', '1 person', '2 people', '3 people', '4 people', '5 or more people']
 def ab(age): return np.digitize(np.asarray(age), AB[1:])
 
 def load():
@@ -18,7 +18,7 @@ def load():
     d = d[d.w10wgt_c.notna() & (d.w10Ba003 >= 0)].reset_index(drop=True)
     d['age20'] = d.w10A002_age - 4; d = d[d.age20 >= 61].reset_index(drop=True)
     d['male'] = (d.w10gender1 == 1).astype(int)
-    d['mar'] = d.w10marital.map({1: 1, 2: 3, 3: 3, 4: 2, 5: 0}).astype(int)      # mar4: 미혼, 배우자 있음, 사별, 이혼·별거
+    d['mar'] = d.w10marital.map({1: 1, 2: 3, 3: 3, 4: 2, 5: 0}).astype(int)      # mar4: never married, married, widowed, divorced or separated
     d['edu4'] = (d.w10edu - 1).astype(int); d['urban2'] = (d.w10region2 == 2).astype(int)
     d['ntot'] = np.minimum(d.w10Ba003, 5).astype(int)
     gaps, cos = [], []
@@ -85,7 +85,7 @@ def fit():
     # checks
     from collections import Counter
     for sx in (1, 0): print('living children model', 'men' if sx else 'women', 'n', MS[sx]['n'], 'll', round(MS[sx]['ll'], 3), 'marg', round(MS[sx]['ll_marginal'], 3), 's', MS[sx]['info']['s_main'], MS[sx]['info']['s_int'])
-    for mar, lab in [(1, '배우자 있음'), (2, '사별'), (3, '이혼·별거'), (0, '미혼')]:
+    for mar, lab in [(1, 'Married with spouse'), (2, 'Widowed'), (3, 'Divorced or separated'), (0, 'Never married')]:
         k = m.mar == mar
         if k.sum(): print(' men', lab, 'n', int(k.sum()), 'mean living children', round(float(np.average(m.ntot[k], weights=m.w10wgt_c[k])), 2))
     gm = np.concatenate([gp for v in don.values() for gp, _ in v]) if don else np.array([])

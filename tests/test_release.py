@@ -60,7 +60,7 @@ def test_bundle_exemption_requires_exact_manifest_and_checksums(tmp_path):
     (bundle / 'MANIFEST.json').write_text(json.dumps(dict(files=files)))
     assert release.check(tmp_path) == []
     (bundle / 'models/dev_models.pkl').write_bytes(b'changed')
-    assert any('무결성 오류' in issue for issue in release.check(tmp_path))
+    assert any('integrity error' in issue for issue in release.check(tmp_path))
 
 
 def test_bundle_does_not_exempt_arbitrary_private_files(tmp_path):
@@ -68,5 +68,5 @@ def test_bundle_does_not_exempt_arbitrary_private_files(tmp_path):
     bundle.mkdir()
     (bundle / 'private.pkl').write_bytes(b'private')
     issues = release.check(tmp_path)
-    assert any('지정 목록에 없는 파일' in issue for issue in issues)
-    assert any('원자료' in issue for issue in issues)
+    assert any('file outside the bundle allowlist' in issue for issue in issues)
+    assert any('raw data' in issue for issue in issues)

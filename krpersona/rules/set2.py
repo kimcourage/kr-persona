@@ -20,7 +20,7 @@ Every value string a rule compares against is registered in _REF via _V/_VC,
 so check_values can verify exact spelling against the catalog.
 
 These rules also informed generator changes; evaluation independence is limited.
-See docs/08_모순_규칙.md.
+See docs/08_rules.md.
 """
 
 import json
@@ -1128,129 +1128,129 @@ def _pairs_scope(df, pairs):
 # RULES
 # =====================================================================================
 G = "population"
-_rule("R2-PO-H01", G, "hard", "모집단은 19세 이상 성인인데 연령대가 19세 미만",
+_rule("R2-PO-H01", G, "hard", 'Population aged 19+ but age bracket below 19',
       lambda d: _in(d, AGE, AGE_ALL), lambda d: _in(d, AGE, AGE_U19))
-_rule("R2-PO-H02", G, "hard", "모집단은 한국 국적자인데 시민권 상태가 영주권자·비자 소지자·미등록",
+_rule("R2-PO-H02", G, "hard", 'Korean national population but permanent resident, visa holder or undocumented',
       lambda d: _in(d, CIT, CIT_ALL), lambda d: _in(d, CIT, CIT_NONCITIZEN))
-_rule("R2-PO-H03", G, "hard", "모집단은 국내 출생자인데 이민 1세대(해외 출생 이주자)로 표기",
+_rule("R2-PO-H03", G, "hard", 'Domestic-born population but first-generation immigrant (foreign-born migrant)',
       lambda d: _in(d, IMM, IMM_ALL), lambda d: _eq(d, IMM, IMM_FIRST))
-_rule("R2-PO-H04", G, "hard", "한국 거주자인데 거주 권역(region)이 동아시아가 아님",
+_rule("R2-PO-H04", G, "hard", 'Korean resident with region outside East Asia',
       lambda d: _in(d, REGION, REGION_ALL), lambda d: _in(d, REGION, REGION_NOT_EA))
-_rule("R2-PO-H05", G, "hard", "한국에서 태어나 사는 사람이 한국 문화에 '모름' 또는 '방문만 함'",
+_rule("R2-PO-H05", G, "hard", 'Born and living in Korea but unfamiliar with Korean culture or only visited',
       lambda d: _in(d, CULT_KR, CULT_ALL), lambda d: _in(d, CULT_KR, CULT_KR_IMPOSSIBLE))
-_rule("R2-PO-S01", G, "soft", "국내 출생 국민이 귀화자이거나 이민 2·3세대: 성인 인구의 1% 미만",
+_rule("R2-PO-S01", G, "soft", 'Native-born citizen naturalized or second-/third-generation immigrant, under 1% of adults',
       lambda d: _in(d, CIT, CIT_ALL) & _in(d, IMM, IMM_ALL),
       lambda d: _eq(d, CIT, CIT_NATURALIZED) | _in(d, IMM, IMM_2_3))
-_rule("R2-PO-S02", G, "soft", "국내 출생 한국 국민인데 동아시아계가 아님: 다문화 가정 출신 성인은 1% 미만",
+_rule("R2-PO-S02", G, "soft", 'Native-born Korean citizen without East Asian ancestry, adults from multicultural families under 1%',
       lambda d: _in(d, ETH, ETH_ALL), lambda d: _in(d, ETH, ETH_NOT_EA))
 _rule("R2-PO-S03", G, "soft",
-      "국내 출생 한국인의 주 언어가 한국어가 아니거나 한국어 말하기가 회화 이하(청각장애 제외) 또는 영어 원어민: 1% 미만",
+      'Native-born Korean with non-Korean primary language, at most conversational Korean (excluding hearing impairment), or native English, under 1%',
       lambda d: _in(d, PRIMARY, list(PRIMARY_COL)) & _in(d, LANG_KO, LANG_LEVEL) & _in(d, HEAR, HEAR_HEARING + [HEAR_DEAF]),
       lambda d: _in(d, PRIMARY, PRIMARY_NON_KO)
       | (_in(d, LANG_KO, LANG_KO_WEAK) & _in(d, HEAR, HEAR_HEARING))
       | _eq(d, ENGP, "Native") | _eq(d, LANG_EN, "Native"))
-_rule("R2-PO-S04", G, "soft", "국내 출생자의 한국 문화 친숙도가 Native가 아니거나(학습·거주만) 외국 문화가 Native: 1% 미만",
+_rule("R2-PO-S04", G, "soft", 'Domestic-born with Korean culture below Native (only studied or lived there) or Native foreign culture, under 1%',
       lambda d: _in(d, CULT_KR, CULT_ALL),
       lambda d: _in(d, CULT_KR, CULT_KR_ODD) | _any_in(d, FOREIGN_CULT_COLS, [CULT_NATIVE]))
 
 G = "age"
-_rule("R2-AG-H01", G, "hard", "출생연도(2020−나이) 기준 불가능한 세대 구분 (인접 세대 경계는 허용)",
+_rule("R2-AG-H01", G, "hard", 'Impossible generation for birth year (2020 minus age), allowing adjacent generation boundaries',
       lambda d: _bracket_table_scope(d, GEN, GEN_ALL),
       lambda d: _bracket_table_hit(d, GEN, GEN_OK, GEN_ALL))
-_rule("R2-AG-H02", G, "hard", "출생연도(2020−나이) 기준 8~30세 시기와 겹치지 않는 형성기 연대",
+_rule("R2-AG-H02", G, "hard", 'Formative decade does not overlap ages 8–30 given birth year (2020 minus age)',
       lambda d: _bracket_table_scope(d, DECADE, DECADE_ALL),
       lambda d: _bracket_table_hit(d, DECADE, DECADE_OK, DECADE_ALL))
-_rule("R2-AG-H03", G, "hard", "19~24세인데 해당 분야 경력 20년 이상(4세 이전 시작)",
+_rule("R2-AG-H03", G, "hard", 'Age 19–24 with 20+ years in the field (started before age four)',
       lambda d: _eq(d, AGE, A1824), lambda d: _eq(d, YEXP, YEXP_20P))
-_rule("R2-AG-H04", G, "hard", "19~24세인데 현재 관계 기간 15년 이상(9세 이전 시작)",
+_rule("R2-AG-H04", G, "hard", 'Age 19–24 with current relationship of 15+ years (started before age nine)',
       lambda d: _eq(d, AGE, A1824), lambda d: _eq(d, RLEN, RLEN_15P))
-_rule("R2-AG-S01", G, "soft", "경력 시작이 15세 이전이어야 하는 경력연수(19~24세 11년+, 25~34세 20년+; 15세 미만 고용 금지)",
+_rule("R2-AG-S01", G, "soft", 'Experience requiring work before age 15 (11+ years at 19–24, 20+ at 25–34, employment under 15 prohibited)',
       lambda d: _in(d, AGE, AGE_LE34),
       lambda d: (_eq(d, AGE, A1824) & _eq(d, YEXP, YEXP_11_20)) | (_eq(d, AGE, A2534) & _eq(d, YEXP, YEXP_20P)))
-_rule("R2-AG-S02", G, "soft", "34세 이하인데 은퇴(고용상태·생애단계·직급 중 하나): 1% 미만",
+_rule("R2-AG-S02", G, "soft", 'Retired by employment, life stage or rank by age 34, under 1%',
       lambda d: _in(d, AGE, AGE_LE34),
       lambda d: _eq(d, EMP, EMP_RETIRED) | _eq(d, LIFE, LIFE_RETIRE) | _eq(d, SEN, SEN_RETIRED))
-_rule("R2-AG-S03", G, "soft", "65세 이상인데 주된 상태가 학생(고용상태 또는 생애단계): 1% 미만",
+_rule("R2-AG-S03", G, "soft", 'Age 65+ primarily a student by employment or life stage, under 1%',
       lambda d: _in(d, AGE, AGE_65P),
       lambda d: _eq(d, EMP, EMP_STUDENT) | _eq(d, LIFE, LIFE_STUDENT))
-_rule("R2-AG-S04", G, "soft", "19~24세인데 임원급 직급·연쇄창업/엑시트·업계 베테랑: 경력 기간상 거의 불가능",
+_rule("R2-AG-S04", G, "soft", 'Age 19–24 with executive rank, serial startups or exits, or industry veteran status, nearly impossible given career length',
       lambda d: _eq(d, AGE, A1824),
       lambda d: _in(d, SEN, SEN_EXEC) | _in(d, ENTRE, ENTRE_SERIAL) | _any_in(d, IND_COLS, [IND_VETERAN]))
 
 G = "family"
-_rule("R2-FM-H01", G, "hard", "연애·약혼·결혼·동거 중인데 관계 기간이 '관계 없음'",
+_rule("R2-FM-H01", G, "hard", 'Dating, engaged, married or cohabiting but no current relationship duration',
       lambda d: _in(d, MAR, MAR_PARTNERED), lambda d: _eq(d, RLEN, RLEN_NONE))
-_rule("R2-FM-H02", G, "hard", "혼인상태가 미혼(Single)인데 결혼·재혼·사별 이력 (이혼·사별·별거는 별도 값이 있음)",
+_rule("R2-FM-H02", G, "hard", 'Single with marriage, remarriage or widowhood history despite separate divorce, widowhood and separation values',
       lambda d: _eq(d, MAR, MAR_SINGLE), lambda d: _in(d, RHIST, RHIST_EVER_MARRIED))
-_rule("R2-FM-H03", G, "hard", "자녀 수와 부모 상태 불일치 (자녀 없음인데 부모/조부모, 부모 아님인데 자녀 있음)",
+_rule("R2-FM-H03", G, "hard", 'Child count conflicts with parenthood (childless parent or grandparent, or nonparent with children)',
       lambda d: _in(d, KIDS, KIDS_ALL) & _in(d, PAR, PAR_ALL),
       lambda d: (_eq(d, KIDS, KIDS_NONE) & _in(d, PAR, PAR_YES)) | (_eq(d, PAR, PAR_NOT) & _in(d, KIDS, KIDS_HAS)))
-_rule("R2-FM-H04", G, "hard", "자녀 수와 양육 단계 불일치 (자녀 없음인데 자녀 양육 단계, '자녀 없음' 단계인데 자녀 있음)",
+_rule("R2-FM-H04", G, "hard", 'Child count conflicts with parenting stage (childless but raising children or No children stage with children)',
       lambda d: _in(d, KIDS, KIDS_ALL) & _in(d, JOUR, JOUR_ALL),
       lambda d: (_eq(d, KIDS, KIDS_NONE) & _in(d, JOUR, JOUR_KIDS)) | (_eq(d, JOUR, JOUR_NONE) & _in(d, KIDS, KIDS_HAS)))
-_rule("R2-FM-H05", G, "hard", "부모 상태와 양육 단계 불일치 (부모 아님인데 자녀·손주 양육, '자녀 없음'인데 부모/조부모)",
+_rule("R2-FM-H05", G, "hard", 'Parental status conflicts with parenting stage (nonparent raising children or grandchildren, or No children for parent or grandparent)',
       lambda d: _in(d, PAR, PAR_ALL) & _in(d, JOUR, JOUR_ALL),
       lambda d: (_eq(d, PAR, PAR_NOT) & _in(d, JOUR, JOUR_KIDS)) | (_eq(d, JOUR, JOUR_NONE) & _in(d, PAR, PAR_YES)))
-_rule("R2-FM-H06", G, "hard", "생애단계(영유아 부모/빈 둥지)와 자녀 상태 불일치",
+_rule("R2-FM-H06", G, "hard", 'Young parent or empty nester life stage conflicts with child status',
       lambda d: _eq(d, LIFE, LIFE_YOUNGKIDS) | _eq(d, LIFE, LIFE_EMPTY),
       lambda d: (_eq(d, LIFE, LIFE_YOUNGKIDS)
                  & (_eq(d, KIDS, KIDS_NONE) | _eq(d, PAR, PAR_NOT) | _eq(d, JOUR, JOUR_NONE) | _eq(d, JOUR, JOUR_EMPTY)))
       | (_eq(d, LIFE, LIFE_EMPTY)
          & (_eq(d, KIDS, KIDS_NONE) | _eq(d, PAR, PAR_NOT) | _eq(d, JOUR, JOUR_NONE) | _in(d, JOUR, JOUR_AT_HOME))))
-_rule("R2-FM-H07", G, "hard", "19~24세인데 10대·성인 자녀나 손주가 있음(11세 이전 출산 필요)",
+_rule("R2-FM-H07", G, "hard", 'Age 19–24 with teenage or adult children or grandchildren (requires birth before 11)',
       lambda d: _eq(d, AGE, A1824),
       lambda d: _in(d, PAR, PAR_ADULT_GRAND) | _eq(d, KIDS, KIDS_ADULT) | _in(d, JOUR, JOUR_TEEN_PLUS)
       | _eq(d, LIFE, LIFE_EMPTY))
-_rule("R2-FM-H08", G, "hard", "55세 이상 여성이 임신 중(Expecting): 생물학적으로 사실상 불가능",
+_rule("R2-FM-H08", G, "hard", 'Woman aged 55+ and Expecting, treated as biologically near-impossible',
       lambda d: _eq(d, GENDER, WOMAN) & _in(d, AGE, AGE_55P), lambda d: _eq(d, KIDS, KIDS_EXPECT))
-_rule("R2-FM-H09", G, "hard", "1인가구인데 주거 상태가 '가족과 거주'이거나 손주를 양육",
+_rule("R2-FM-H09", G, "hard", 'One-person household but living with family or raising grandchildren',
       lambda d: _eq(d, HH, HH_ALONE),
       lambda d: _eq(d, HOUSING, HOUSING_FAMILY) | _eq(d, JOUR, JOUR_RAISE_GRAND))
-_rule("R2-FM-H10", G, "hard", "배우자와 사별했는데 상실 경험이 '큰 상실 없음'",
+_rule("R2-FM-H10", G, "hard", 'Widowed without a major loss',
       lambda d: _eq(d, MAR, MAR_WIDOWED) | _eq(d, RHIST, RHIST_WIDOWED), lambda d: _eq(d, LOSS, LOSS_NONE))
-_rule("R2-FM-S01", G, "soft", "25~34세에 성인 자녀(15세 이하 출산 필요) 또는 35~44세에 손주: 1% 미만",
+_rule("R2-FM-S01", G, "soft", 'Adult children at 25–34 (requires childbirth at 15 or younger) or grandchildren at 35–44, under 1%',
       lambda d: _eq(d, AGE, A2534) | _eq(d, AGE, A3544),
       lambda d: (_eq(d, AGE, A2534) & (_in(d, PAR, PAR_ADULT_GRAND) | _eq(d, KIDS, KIDS_ADULT)
                                       | _in(d, JOUR, JOUR_GROWN_PLUS) | _eq(d, LIFE, LIFE_EMPTY)))
       | (_eq(d, AGE, A3544) & (_eq(d, PAR, PAR_GRAND) | _eq(d, JOUR, JOUR_RAISE_GRAND))))
-_rule("R2-FM-S02", G, "soft", "75세 이상인데 임신·신생아 부모·영유아 양육: 1% 미만",
+_rule("R2-FM-S02", G, "soft", 'Expecting, new parent or raising young children at 75+, under 1%',
       lambda d: _in(d, AGE, AGE_75P),
       lambda d: _eq(d, KIDS, KIDS_EXPECT) | _eq(d, PAR, PAR_NEW) | _eq(d, JOUR, JOUR_YOUNG) | _eq(d, LIFE, LIFE_YOUNGKIDS))
-_rule("R2-FM-S03", G, "soft", "19~24세인데 사별·이혼 또는 재혼·사별 이력: 1% 미만",
+_rule("R2-FM-S03", G, "soft", 'Widowed or divorced at 19–24 or history of remarriage or widowhood, under 1%',
       lambda d: _eq(d, AGE, A1824),
       lambda d: _in(d, MAR, MAR_WID_DIV) | _in(d, RHIST, RHIST_REM_WID))
-_rule("R2-FM-S04", G, "soft", "배우자 사별자의 상실 경험이 조부모/부모 상실로만 표기(배우자 상실 누락)",
+_rule("R2-FM-S04", G, "soft", 'Widowed with loss limited to grandparents or parents, omitting spouse',
       lambda d: _eq(d, MAR, MAR_WIDOWED) | _eq(d, RHIST, RHIST_WIDOWED), lambda d: _in(d, LOSS, LOSS_ELDER_ONLY))
 
 G = "military"
-_rule("R2-MI-H01", G, "hard", "현역 또는 전역 군인인데 군 복무 경험 '없음'",
+_rule("R2-MI-H01", G, "hard", 'Current or former service member without military service history',
       lambda d: _in(d, VET, VET_SERVING_OR_VET), lambda d: _eq(d, MILH, MILH_NEVER))
-_rule("R2-MI-H02", G, "hard", "65세 이상 현역 군인: 군인사법 연령정년(최고 대장 63세) 초과",
+_rule("R2-MI-H02", G, "hard", 'Active military aged 65+, above the Military Personnel Management Act age limit (maximum 63 for generals)',
       lambda d: _eq(d, VET, VET_ACTIVE), lambda d: _in(d, AGE, AGE_65P))
-_rule("R2-MI-H03", G, "hard", "인생을 형성한 경험이 군 복무인데 복무 경험 '없음'",
+_rule("R2-MI-H03", G, "hard", 'Military service as a formative experience but no service history',
       lambda d: _eq(d, MLE, MLE_MILITARY), lambda d: _eq(d, MILH, MILH_NEVER))
-_rule("R2-MI-S01", G, "soft", "여성인데 군 복무·전역·예비군 이력: 여성은 징집 대상이 아니며 여군 경험자는 여성의 1% 미만",
+_rule("R2-MI-S01", G, "soft", 'Woman with service, veteran or reserve history, women exempt from conscription and under 1% have served',
       lambda d: _eq(d, GENDER, WOMAN),
       lambda d: _in(d, MILH, MILH_SERVED) | _in(d, VET, VET_MIL_ANY))
-_rule("R2-MI-S02", G, "soft", "65세 미만 참전용사: 한국군 참전(6·25·베트남전)은 2020년 기준 65세 이상, 이후 교전 경험자는 극소수",
+_rule("R2-MI-S02", G, "soft", 'Combat veteran under 65, though Korean and Vietnam War veterans were 65+ in 2020 and later combat experience is rare',
       lambda d: _eq(d, MILH, MILH_COMBAT), lambda d: _in(d, AGE, AGE_LT65))
-_rule("R2-MI-S03", G, "soft", "직업군인·참전 이력인데 군 관련 상태가 '민간인'(전역군인 값 별도)",
+_rule("R2-MI-S03", G, "soft", 'Career military or combat history but civilian status despite a separate veteran category',
       lambda d: _eq(d, VET, VET_CIVILIAN), lambda d: _in(d, MILH, MILH_CAREER_COMBAT))
 
 G = "education"
-_rule("R2-ED-H01", G, "hard", "교육 여정이 '대학원 학위'인데 최종학력이 학사 미만",
+_rule("R2-ED-H01", G, "hard", "Advanced degrees education path but education below bachelor's",
       lambda d: _eq(d, EJOUR, EJOUR_ADV), lambda d: _in(d, EDU, EDU_BELOW_BACHELOR))
-_rule("R2-ED-H02", G, "hard", "학사 이상 학위가 있는데 교육기관 유형이 '해당없음/독학'",
+_rule("R2-ED-H02", G, "hard", "Bachelor's or higher with institution type Not applicable or self-taught",
       lambda d: _in(d, EDU, EDU_BACHELOR_PLUS), lambda d: _in(d, INST, INST_NONE))
-_rule("R2-ED-H03", G, "hard", "최종학력 무학/초졸인데 대학(전문대 포함) 교육기관 표기",
+_rule("R2-ED-H03", G, "hard", 'No schooling or elementary graduate with a college or junior college institution',
       lambda d: _in(d, EDU, EDU_LE_PRIMARY), lambda d: _in(d, INST, INST_COLLEGE))
-_rule("R2-ED-H04", G, "hard", "학위논문 실적인데 최종학력 고졸·직업자격 이하, 또는 다작 연구자인데 연구 역량 없음",
+_rule("R2-ED-H04", G, "hard", 'Thesis output with secondary or vocational certificate or lower, or prolific researcher without research skill',
       lambda d: _eq(d, RESOUT, RES_THESIS) | _eq(d, RESOUT, RES_PROLIFIC),
       lambda d: (_eq(d, RESOUT, RES_THESIS) & _in(d, EDU, EDU_LE_VOC))
       | (_eq(d, RESOUT, RES_PROLIFIC) & _eq(d, SKILL_RESEARCH, SKILL_NONE)))
-_rule("R2-ED-S01", G, "soft", "19~24세 박사/박사후: 통상 27세 이후 취득, 극소수",
+_rule("R2-ED-S01", G, "soft", 'Doctorate or postdoctoral training at 19–24, extremely rare as normally attained after 27',
       lambda d: _eq(d, AGE, A1824), lambda d: _in(d, EDU, EDU_DOCTOR))
-_rule("R2-ED-S02", G, "soft", "고졸 이하인데 학위 기반 분야(의학·물리·법학 등) 전문가·다작 연구자·최첨단 연구자: 1% 미만",
+_rule("R2-ED-S02", G, "soft", 'Secondary or lower but expert in a degree-based field (medicine, physics, law, etc.), prolific researcher or frontier researcher, under 1%',
       lambda d: _in(d, EDU, EDU_LE_SECONDARY),
       lambda d: _any_in(d, FAM_CREDENTIAL_COLS, [FAM_EXPERT]) | _eq(d, RESOUT, RES_PROLIFIC)
       | _eq(d, DOMCHAR, DOMCHAR_CUTTING))
@@ -1267,57 +1267,57 @@ def _spec_domain_hit(d):
     return bad
 
 
-_rule("R2-EX-H01", G, "hard", "세부 전공(subject_specialty)이 주 분야(domain)에 속하지 않음 (교육 분야와 Operations는 모두 허용)",
+_rule("R2-EX-H01", G, "hard", 'Specialty (subject_specialty) outside primary domain (all allowed for education and Operations)',
       lambda d: _in(d, SPEC, list(SPEC_DOMAIN_OK)) & _in(d, DOMAIN, DOMAINS), _spec_domain_hit)
 
 G = "employment"
-_rule("R2-EM-H01", G, "hard", "근무 일정과 고용 상태 불일치 (취업자인데 '실업' 일정, 실업자인데 정규·교대·대기 근무)",
+_rule("R2-EM-H01", G, "hard", 'Schedule conflicts with employment (employed with Unemployed schedule or unemployed with regular, shift or on-call work)',
       lambda d: _eq(d, SCHED, SCHED_UNEMP) | _eq(d, EMP, EMP_UNEMP),
       lambda d: (_eq(d, SCHED, SCHED_UNEMP) & _in(d, EMP, EMP_WORKING))
       | (_eq(d, EMP, EMP_UNEMP) & _in(d, SCHED, SCHED_FIXED)))
-_rule("R2-EM-H02", G, "hard", "취업자인데 직무가 '해당없음', 또는 피고용자인데 회사 규모 '해당없음'",
+_rule("R2-EM-H02", G, "hard", 'Employed with job function Not applicable or employee with company size Not applicable',
       lambda d: _in(d, EMP, EMP_WORKING),
       lambda d: _eq(d, ROLE, ROLE_NA) | (_in(d, EMP, EMP_EMPLOYEE) & _eq(d, CSIZE, CSIZE_NA)))
-_rule("R2-EM-H03", G, "hard", "직급이 '은퇴'인데 전일제 취업 중",
+_rule("R2-EM-H03", G, "hard", 'Retired rank but employed full-time',
       lambda d: _eq(d, SEN, SEN_RETIRED), lambda d: _eq(d, EMP, EMP_FT))
-_rule("R2-EM-H04", G, "hard", "은퇴자인데 경력 경로가 '막 시작' 또는 생애단계 '초기 경력'",
+_rule("R2-EM-H04", G, "hard", 'Retired but Just starting career path or Early career life stage',
       lambda d: _eq(d, EMP, EMP_RETIRED), lambda d: _eq(d, CAREER, CAREER_START) | _eq(d, LIFE, LIFE_EARLY))
-_rule("R2-EM-H05", G, "hard", "경력이 막 시작됐는데 해당 분야 경력 11년 이상",
+_rule("R2-EM-H05", G, "hard", 'Just starting with 11+ years in the field',
       lambda d: _eq(d, CAREER, CAREER_START), lambda d: _in(d, YEXP, YEXP_11P))
-_rule("R2-EM-H06", G, "hard", "직급이 창업자(Founder)인데 창업 이력이 '고려 안 함/고려만 함'",
+_rule("R2-EM-H06", G, "hard", 'Founder rank but entrepreneurship never considered or only considered',
       lambda d: _eq(d, SEN, SEN_FOUNDER), lambda d: _in(d, ENTRE, ENTRE_NONE))
-_rule("R2-EM-S01", G, "soft", "직급과 경력연수 불일치 (임원급인데 0~2년, 인턴인데 20년 이상)",
+_rule("R2-EM-S01", G, "soft", 'Rank conflicts with experience (executive with 0–2 years or intern with 20+)',
       lambda d: _in(d, SEN, SEN_EXEC) | _eq(d, SEN, SEN_INTERN),
       lambda d: (_in(d, SEN, SEN_EXEC) & _eq(d, YEXP, YEXP_0_2)) | (_eq(d, SEN, SEN_INTERN) & _eq(d, YEXP, YEXP_20P)))
-_rule("R2-EM-S02", G, "soft", "은퇴 상태인데 전일제 취업(생애단계 은퇴) 또는 정규·교대 근무 일정(고용상태 은퇴)",
+_rule("R2-EM-S02", G, "soft", 'Retirement life stage with full-time work or retired employment status with regular or shift work',
       lambda d: _eq(d, EMP, EMP_RETIRED) | _eq(d, LIFE, LIFE_RETIRE),
       lambda d: (_eq(d, LIFE, LIFE_RETIRE) & _eq(d, EMP, EMP_FT))
       | (_eq(d, EMP, EMP_RETIRED) & _in(d, SCHED, SCHED_REGULAR)))
 
 G = "economy_housing"
-_rule("R2-EC-H01", G, "hard", "가구소득 $100k(약 1.3억원) 이상인데 소득·자산 계층이 '저소득'",
+_rule("R2-EC-H01", G, "hard", 'Household income at least $100k (about KRW 130 million) but low income/wealth tier',
       lambda d: _in(d, INC, INC_ALL) & _in(d, SES, SES_ALL),
       lambda d: _in(d, INC, INC_100P) & _eq(d, SES, SES_LOW))
-_rule("R2-EC-H02", G, "hard", "은행 계좌가 없는데(Unbanked) 주 결제수단이 신용/체크카드",
+_rule("R2-EC-H02", G, "hard", 'Unbanked but primarily pays by credit or debit card',
       lambda d: _eq(d, BANK, BANK_UNBANKED), lambda d: _in(d, PAY, PAY_CARD))
-_rule("R2-EC-H03", G, "hard", "암호화폐로 주로 결제하거나 암호화폐 중심 투자를 하면서 암호화폐에 반대",
+_rule("R2-EC-H03", G, "hard", 'Opposes cryptocurrency but primarily uses it for payments or investments',
       lambda d: _eq(d, PAY, PAY_CRYPTO) | _eq(d, INVEST, INVEST_CRYPTO), lambda d: _eq(d, ATT_CRYPTO, OPPOSED))
-_rule("R2-EC-H04", G, "hard", "저축·소비 성향을 재는 두 속성이 정반대 (극단 저축가↔과소비, 자유 소비↔검소한 저축)",
+_rule("R2-EC-H04", G, "hard", 'Saving and spending attributes at opposite extremes (hard saver vs splurger, free spender vs frugal saver)',
       lambda d: _in(d, SAVE, [SAVE_HARD, SAVE_FREE]),
       lambda d: (_eq(d, SAVE, SAVE_HARD) & _eq(d, FRUG, FRUG_SPLURGE)) | (_eq(d, SAVE, SAVE_FREE) & _eq(d, FRUG, FRUG_SAVER)))
-_rule("R2-EC-S01", G, "soft", "가구소득과 소득계층이 크게 어긋남 ($50k 미만인데 고소득층, $200k+인데 중하층)",
+_rule("R2-EC-S01", G, "soft", 'Large income/class discrepancy (under $50k but high income, or $200k+ but lower middle)',
       lambda d: _in(d, INC, INC_ALL) & _in(d, SES, SES_ALL),
       lambda d: (_in(d, INC, INC_LT50) & _eq(d, SES, SES_HIGH)) | (_eq(d, INC, INC_200P) & _eq(d, SES, SES_LOWMID)))
-_rule("R2-EC-S02", G, "soft", "현금 위주인데 주 결제가 카드·간편결제, 또는 무계좌인데 간편결제·주택담보대출",
+_rule("R2-EC-S02", G, "soft", 'Cash-oriented but primarily uses cards or mobile payments, or unbanked with mobile payments or a mortgage',
       lambda d: _in(d, BANK, BANK_LOW),
       lambda d: (_eq(d, BANK, BANK_CASH) & _in(d, PAY, PAY_NONCASH))
       | (_eq(d, BANK, BANK_UNBANKED) & (_in(d, PAY, PAY_APP) | _eq(d, HOUSING, HOUSING_MORTGAGE))))
 
 G = "language"
-_rule("R2-LA-H01", G, "hard", "주 언어(primary_language)의 말하기 수준이 기초 이하",
+_rule("R2-LA-H01", G, "hard", 'Speaking proficiency in primary_language at Basic or below',
       lambda d: ~np.isnan(_primary_level(d, use_hi=True)),
       lambda d: _primary_level(d, use_hi=True) <= 1)
-_rule("R2-LA-H02", G, "hard", "영어 능력을 재는 두 속성(english_proficiency, lang_english)이 2단계 이상 차이",
+_rule("R2-LA-H02", G, "hard", 'English measures (english_proficiency and lang_english) at least two levels apart',
       lambda d: ~np.isnan(_lvl(d, ENGP, ENG_LEVEL)) & ~np.isnan(_lvl(d, LANG_EN, LANG_LEVEL)),
       lambda d: np.abs(_lvl(d, ENGP, ENG_LEVEL) - _lvl(d, LANG_EN, LANG_LEVEL)) >= 2)
 
@@ -1333,7 +1333,7 @@ def _multi_hit(d):
             | (_eq(d, MULTI, MULTI_TRI) & (p["n_conv_hi"] < 3)))
 
 
-_rule("R2-LA-H03", G, "hard", "다중언어 수준(단일/이중/삼중+)과 언어별 숙련도 개수가 불일치",
+_rule("R2-LA-H03", G, "hard", 'Multilingualism (mono-, bi-, trilingual+) conflicts with individual language proficiency counts',
       _multi_scope, _multi_hit)
 
 
@@ -1349,156 +1349,156 @@ def _lifelang_hit(d):
             | (_eq(d, MULTI, MULTI_TRI) & _in(d, LIFELANG, LIFELANG_LE2)))
 
 
-_rule("R2-LA-H04", G, "hard", "평생 배운 언어 수가 현재 회화 이상 언어 수 또는 작업 언어 수보다 적음",
+_rule("R2-LA-H04", G, "hard", 'Fewer languages learned in life than currently conversational or working languages',
       _lifelang_scope, _lifelang_hit)
-_rule("R2-LA-H05", G, "hard", "기본 말투가 '전문용어'인데 전문용어 사용은 '회피'",
+_rule("R2-LA-H05", G, "hard", 'Jargon as default speech style but avoids jargon',
       lambda d: _eq(d, REGISTER, REGISTER_JARGON), lambda d: _eq(d, JARGON, JARGON_AVOID))
-_rule("R2-LA-S01", G, "soft", "주 언어의 말하기 수준이 '회화' 수준에 그침(모국어·지배 언어는 유창 이상이 정상)",
+_rule("R2-LA-S01", G, "soft", 'Only conversational in primary language (native or dominant language normally fluent or higher)',
       lambda d: ~np.isnan(_primary_level(d, use_hi=True)),
       lambda d: _primary_level(d, use_hi=True) == 2)
-_rule("R2-LA-S02", G, "soft", "영어 두 속성 중 하나만 '원어민'(1단계 차이지만 모국어 여부가 엇갈림)",
+_rule("R2-LA-S02", G, "soft", 'Only one English measure says Native (one level apart but disagrees on native status)',
       lambda d: ~np.isnan(_lvl(d, ENGP, ENG_LEVEL)) & ~np.isnan(_lvl(d, LANG_EN, LANG_LEVEL)),
       lambda d: (np.abs(_lvl(d, ENGP, ENG_LEVEL) - _lvl(d, LANG_EN, LANG_LEVEL)) == 1)
       & ((_lvl(d, ENGP, ENG_LEVEL) == 4) | (_lvl(d, LANG_EN, LANG_LEVEL) == 4)))
-_rule("R2-LA-S03", G, "soft", "가정에서 두 언어 이상(이중언어·계승어·혼합)을 쓰는데 본인은 단일언어",
+_rule("R2-LA-S03", G, "soft", 'Uses two or more languages at home (bilingual, heritage or mixed) but monolingual',
       lambda d: _in(d, HOMELANG, HOMELANG_MULTI), lambda d: _eq(d, MULTI, MULTI_MONO))
 
 G = "mobility_culture"
-_rule("R2-MO-H01", G, "hard", "출국 경험이 없는데 외국 문화에 '거주/방문' 경험",
+_rule("R2-MO-H01", G, "hard", 'Never abroad but visited or lived in a foreign culture',
       lambda d: _eq(d, TRAVEL, TRAVEL_NEVER), lambda d: _any_in(d, FOREIGN_CULT_COLS, CULT_BEEN))
-_rule("R2-MO-H02", G, "hard", "출국 경험이 없는데 국제 이주·타문화권 거주·제3문화 아동·귀국자",
+_rule("R2-MO-H02", G, "hard", 'Never abroad but migrated internationally, lived across cultures, was a third-culture child or returned from abroad',
       lambda d: _eq(d, TRAVEL, TRAVEL_NEVER),
       lambda d: _eq(d, GEOMOB, GEOMOB_INTL) | _in(d, CEXP, CEXP_ABROAD) | _eq(d, IMM, IMM_RETURNEE))
-_rule("R2-MO-H03", G, "hard", "고향을 떠난 적 없는데 고향과의 관계가 '자주 방문/가끔 귀향/거의 안 감/단절'",
+_rule("R2-MO-H03", G, "hard", 'Never left hometown but visits often, returns occasionally, rarely goes or cut ties',
       lambda d: _eq(d, GEOMOB, GEOMOB_HOMETOWN), lambda d: _in(d, HOMETIE, HOMETIE_AWAY))
-_rule("R2-MO-H04", G, "hard", "고향을 떠난 적 없는데 해외 거주·타문화권 거주·외국 거주·귀국자 이력",
+_rule("R2-MO-H04", G, "hard", 'Never left hometown but lived overseas, across cultures or abroad, or returned from abroad',
       lambda d: _eq(d, GEOMOB, GEOMOB_HOMETOWN),
       lambda d: _in(d, TRAVEL, TRAVEL_ABROAD) | _in(d, CEXP, CEXP_ABROAD) | _eq(d, IMM, IMM_RETURNEE)
       | _any_in(d, FOREIGN_CULT_COLS, [CULT_LIVED]))
-_rule("R2-MO-H05", G, "hard", "글로벌 노마드인데 여행 빈도가 '집에만 있음(Homebody)'",
+_rule("R2-MO-H05", G, "hard", 'Global nomad with Homebody travel frequency',
       lambda d: _eq(d, TRAVEL, TRAVEL_NOMAD), lambda d: _eq(d, TFREQ, TFREQ_HOMEBODY))
-_rule("R2-MO-S01", G, "soft", "출국 경험이 없는데 비행기를 자주 탐(국내선만으로 잦은 비행은 드묾)",
+_rule("R2-MO-S01", G, "soft", 'Never abroad but flies frequently (rare on domestic flights alone)',
       lambda d: _eq(d, TRAVEL, TRAVEL_NEVER), lambda d: _eq(d, TFREQ, TFREQ_FLYER))
-_rule("R2-MO-S02", G, "soft", "해외 거주 경험이 있는데 문화 노출이 '단일문화'",
+_rule("R2-MO-S02", G, "soft", 'Lived abroad but monocultural exposure',
       lambda d: _eq(d, CEXP, CEXP_MONO),
       lambda d: _in(d, TRAVEL, TRAVEL_ABROAD) | _any_in(d, FOREIGN_CULT_COLS, [CULT_LIVED]))
 
 G = "religion"
-_rule("R2-RE-H01", G, "hard", "종교 없음/무신론인데 종교성이 '독실/실천'",
+_rule("R2-RE-H01", G, "hard", 'Unaffiliated or atheist but devout or observant',
       lambda d: _in(d, RELIG, REL_NONE), lambda d: _in(d, RLTY, RLTY_STRONG))
-_rule("R2-RE-H02", G, "hard", "종교 없음/무신론인데 신앙 여정이 '평생 신앙/신앙 복귀'",
+_rule("R2-RE-H02", G, "hard", 'Unaffiliated or atheist but lifelong believer or returned to faith',
       lambda d: _in(d, RELIG, REL_NONE), lambda d: _in(d, FAITH, FAITH_BELIEVING))
-_rule("R2-RE-H03", G, "hard", "신앙 여정과 현재 종교성이 정반대 (항상 세속·신앙 떠남인데 독실, 평생 신앙·복귀인데 세속)",
+_rule("R2-RE-H03", G, "hard", 'Faith journey opposite to current religiosity (always secular or left faith yet devout, lifelong or returned believer yet secular)',
       lambda d: _in(d, FAITH, FAITH_NONBELIEF + FAITH_BELIEVING),
       lambda d: (_in(d, FAITH, FAITH_NONBELIEF) & _in(d, RLTY, RLTY_STRONG))
       | (_in(d, FAITH, FAITH_BELIEVING) & _eq(d, RLTY, RLTY_SECULAR)))
-_rule("R2-RE-S01", G, "soft", "항상 세속적이었는데 특정 종교 소속, 또는 개종했는데 무종교",
+_rule("R2-RE-S01", G, "soft", 'Always secular with religious affiliation, or converted but unaffiliated',
       lambda d: _eq(d, FAITH, FAITH_SECULAR) | _eq(d, FAITH, FAITH_CONVERTED),
       lambda d: (_eq(d, FAITH, FAITH_SECULAR) & _in(d, RELIG, REL_FAITHS))
       | (_eq(d, FAITH, FAITH_CONVERTED) & _in(d, RELIG, REL_NONE)))
-_rule("R2-RE-S02", G, "soft", "독실한 신자인데 영성·신앙 가치가 '무관'하거나 영성 특성이 '없음'",
+_rule("R2-RE-S02", G, "soft", 'Devout but spirituality or faith Irrelevant or spirituality trait Absent',
       lambda d: _eq(d, RLTY, RLTY_DEVOUT),
       lambda d: _eq(d, VAL_SPIRIT, VAL_SPIRIT_IRREL) | _eq(d, TRAIT_SPIRIT, TRAIT_SPIRIT_ABSENT))
-_rule("R2-RE-S03", G, "soft", "종교적 식이제한이 있는데 종교 없음/무신론",
+_rule("R2-RE-S03", G, "soft", 'Religious dietary restrictions but unaffiliated or atheist',
       lambda d: _eq(d, DIETR, DIETR_RELIGIOUS), lambda d: _in(d, RELIG, REL_NONE))
 
 G = "health"
-_rule("R2-HE-H01", G, "hard", "실명(Blind)인데 장애 상태가 '장애 없음'",
+_rule("R2-HE-H01", G, "hard", 'Blind with no disability',
       lambda d: _eq(d, DIS, DIS_NONE), lambda d: _eq(d, VIS, VIS_BLIND))
-_rule("R2-HE-H02", G, "hard", "감각 장애인데 시각·청각이 모두 정상",
+_rule("R2-HE-H02", G, "hard", 'Sensory disability but normal sight and hearing',
       lambda d: _eq(d, DIS, DIS_SENSORY), lambda d: _in(d, VIS, VIS_OK) & _eq(d, HEAR, HEAR_NORMAL))
-_rule("R2-HE-H03", G, "hard", "만성질환 '없음'인데 만성질환 장애 또는 만성질환 관리 중",
+_rule("R2-HE-H03", G, "hard", 'No chronic conditions but chronic illness disability or managing a chronic illness',
       lambda d: _eq(d, CHRONIC, CHRONIC_NONE),
       lambda d: _eq(d, DIS, DIS_CHRONIC) | _eq(d, HJOUR, HJOUR_CHRONIC))
-_rule("R2-HE-H04", G, "hard", "실명인데 운전함(매일/가끔)",
+_rule("R2-HE-H04", G, "hard", 'Blind but drives daily or occasionally',
       lambda d: _eq(d, VIS, VIS_BLIND), lambda d: _in(d, DRIVER, DRIVER_DRIVES))
-_rule("R2-HE-H05", G, "hard", "필요 편의(accessibility_needs) 유형과 해당 신체 기능이 불일치 (실명인데 없음, 청각/시각/운동 편의인데 해당 기능 정상)",
+_rule("R2-HE-H05", G, "hard", 'Accessibility needs conflict with function (blind with none, or hearing, vision or motor accommodations with normal corresponding function)',
       lambda d: _in(d, ACC, [ACC_NONE, ACC_VISUAL, ACC_HEARING, ACC_MOTOR]),
       lambda d: (_eq(d, ACC, ACC_NONE) & _eq(d, VIS, VIS_BLIND))
       | (_eq(d, ACC, ACC_HEARING) & _eq(d, HEAR, HEAR_NORMAL))
       | (_eq(d, ACC, ACC_VISUAL) & _in(d, VIS, VIS_OK) & _eq(d, COLORV, COLORV_TYPICAL)
          & _eq(d, TEXTSZ, NEED_NO) & _eq(d, CONTRAST, NEED_NO))
       | (_eq(d, ACC, ACC_MOTOR) & _eq(d, MOBIL, MOBIL_FULL) & _eq(d, DEXT, DEXT_FULL)))
-_rule("R2-HE-H06", G, "hard", "접근성 도구로 이용 중인데 보조기술·접근성 요구가 모두 '없음'",
+_rule("R2-HE-H06", G, "hard", 'Uses accessibility tools but neither assistive technology nor accessibility needs',
       lambda d: _eq(d, DEVCTX, DEVCTX_ACC), lambda d: _eq(d, AT, AT_NONE) & _eq(d, ACC, ACC_NONE))
-_rule("R2-HE-H07", G, "hard", "신경발달 표기 불일치 (neurotype↔neurodivergence 비정형/정형, ADHD↔주의력 상태)",
+_rule("R2-HE-H07", G, "hard", 'Conflicting neurodevelopment labels (neurotype vs neurodivergence on typicality, ADHD vs attention status)',
       lambda d: _in(d, NEURO, ND_SPECIFIC + [ND_TYPICAL]) | _in(d, NEURODIV, ND_SPECIFIC + [ND_TYPICAL]),
       lambda d: (_in(d, NEURO, ND_SPECIFIC) & _eq(d, NEURODIV, ND_TYPICAL))
       | (_in(d, NEURODIV, ND_SPECIFIC) & _eq(d, NEURO, ND_TYPICAL))
       | (_eq(d, ATTN, ATTN_NONE) & (_eq(d, NEURO, ND_ADHD) | _eq(d, NEURODIV, ND_ADHD)))
       | (_eq(d, ATTN, ATTN_DIAG) & _eq(d, NEURO, ND_TYPICAL) & _eq(d, NEURODIV, ND_TYPICAL)))
-_rule("R2-HE-H08", G, "hard", "운동 빈도와 체력·종목 참여 모순 (운동선수급인데 월 1회 이하, 운동 안 함인데 신체 스포츠·클라이밍을 직접 함)",
+_rule("R2-HE-H08", G, "hard", 'Exercise conflicts with fitness or participation (athletic but monthly or less, no exercise but plays sports or climbs)',
       lambda d: _in(d, EXER, EXER_ALL),
       lambda d: (_eq(d, FIT, FIT_ATHLETE) & _in(d, EXER, EXER_LOW))
       | (_eq(d, EXER, EXER_NEVER) & (_any_in(d, PHYS_SPORT_COLS, [SPORT_PLAY]) | _any_in(d, CLIMB_HOB_COLS, HOB_ACTIVE))))
-_rule("R2-HE-H09", G, "hard", "정신건강 '번영(Thriving)'인데 PHQ-9 중등도-중증 이상 우울 또는 GAD-7 중증 불안",
+_rule("R2-HE-H09", G, "hard", 'Thriving with moderately severe or worse PHQ-9 depression or severe GAD-7 anxiety',
       lambda d: _eq(d, MENTAL, MENTAL_THRIVING), lambda d: _in(d, DEP, DEP_HIGH) | _eq(d, ANX, ANX_SEVERE))
-_rule("R2-HE-S01", G, "soft", "장애 없음인데 농/난청·보행보조기·손기능 보조·스크린리더/스위치 사용: 드묾",
+_rule("R2-HE-S01", G, "soft", 'No disability despite deafness, hearing loss, walking aid, hand assistance, screen reader or switch use, a rare combination',
       lambda d: _eq(d, DIS, DIS_NONE),
       lambda d: _eq(d, HEAR, HEAR_DEAF) | _eq(d, MOBIL, MOBIL_AID) | _eq(d, DEXT, DEXT_ASSIST) | _in(d, AT, AT_HEAVY))
-_rule("R2-HE-S02", G, "soft", "시력 정상인데 스크린리더·돋보기·고대비/큰 글자 필수, 또는 실명인데 보조기술 없음",
+_rule("R2-HE-S02", G, "soft", 'Normal vision but requires screen reader, magnifier, high contrast or large text, or blind without assistive technology',
       lambda d: _in(d, VIS, [VIS_NORMAL, VIS_BLIND]),
       lambda d: (_eq(d, VIS, VIS_NORMAL) & (_in(d, AT, AT_VISUAL) | _eq(d, CONTRAST, NEED_REQ) | _eq(d, TEXTSZ, NEED_REQ)))
       | (_eq(d, VIS, VIS_BLIND) & _eq(d, AT, AT_NONE)))
-_rule("R2-HE-S03", G, "soft", "체력 수준이 '좌식 생활'인데 매일 운동",
+_rule("R2-HE-S03", G, "soft", 'Sedentary fitness with daily exercise',
       lambda d: _eq(d, FIT, FIT_SEDENTARY), lambda d: _eq(d, EXER, EXER_DAILY))
-_rule("R2-HE-S04", G, "soft", "정신건강 '번영'인데 매우 불행하거나 삶에 매우 불만족",
+_rule("R2-HE-S04", G, "soft", 'Thriving mental health but very unhappy or very dissatisfied with life',
       lambda d: _eq(d, MENTAL, MENTAL_THRIVING), lambda d: _eq(d, HAPPY, HAPPY_VU) | _eq(d, SATIS, SATIS_VD))
-_rule("R2-HE-S05", G, "soft", "행복감과 삶의 만족도가 정반대 극단 (매우 행복↔매우 불만족, 매우 불행↔매우 만족)",
+_rule("R2-HE-S05", G, "soft", 'Happiness and satisfaction at opposite extremes (very happy yet very dissatisfied or very unhappy yet very satisfied)',
       lambda d: _in(d, HAPPY, [HAPPY_VH, HAPPY_VU]),
       lambda d: (_eq(d, HAPPY, HAPPY_VH) & _eq(d, SATIS, SATIS_VD)) | (_eq(d, HAPPY, HAPPY_VU) & _eq(d, SATIS, SATIS_VS)))
-_rule("R2-HE-S06", G, "soft", "중증 만성통증인데 만성질환 '없음'(만성통증 자체가 만성질환으로 분류됨)",
+_rule("R2-HE-S06", G, "soft", 'Severe chronic pain without chronic illness, though chronic pain itself counts as chronic illness',
       lambda d: _eq(d, PAIN, PAIN_SEVERE), lambda d: _eq(d, CHRONIC, CHRONIC_NONE))
-_rule("R2-HE-S07", G, "soft", "복약과 만성질환 불일치 (질환 없이 하루 여러 번 복약, 다중 만성질환인데 복약 없음)",
+_rule("R2-HE-S07", G, "soft", 'Medication conflicts with chronic illness (multiple doses daily without illness or multiple conditions without medication)',
       lambda d: _in(d, MEDS, MEDS_ALL) & _in(d, CHRONIC, CHRONIC_ALL),
       lambda d: (_eq(d, MEDS, MEDS_MULTI) & _eq(d, CHRONIC, CHRONIC_NONE)) | (_eq(d, CHRONIC, CHRONIC_MULTI) & _eq(d, MEDS, MEDS_NONE)))
-_rule("R2-HE-S08", G, "soft", "건강보험 미가입: 국민건강보험·의료급여가 국내 거주 국민 전체에 의무 적용",
+_rule("R2-HE-S08", G, "soft", 'No health insurance despite mandatory National Health Insurance or Medical Aid coverage of resident citizens',
       lambda d: _in(d, INSUR, INSUR_ALL), lambda d: _eq(d, INSUR, INSUR_NONE))
 
 G = "life_events"
-_rule("R2-EV-H01", G, "hard", "인생을 형성한 경험이 창업인데 창업 이력이 '고려 안 함/고려만 함'",
+_rule("R2-EV-H01", G, "hard", 'Business launch as formative experience but entrepreneurship never considered or only considered',
       lambda d: _eq(d, MLE, MLE_BUSINESS), lambda d: _in(d, ENTRE, ENTRE_NONE))
-_rule("R2-EV-H02", G, "hard", "인생을 형성한 경험이 사별인데 상실 경험이 '큰 상실 없음'",
+_rule("R2-EV-H02", G, "hard", 'Bereavement as formative experience but no major loss',
       lambda d: _eq(d, MLE, MLE_BEREAVE), lambda d: _eq(d, LOSS, LOSS_NONE))
-_rule("R2-EV-H03", G, "hard", "인생을 형성한 경험이 건강 문제인데 건강 여정이 '큰 사건 없음'",
+_rule("R2-EV-H03", G, "hard", 'Health issue as formative experience but no major health event',
       lambda d: _eq(d, MLE, MLE_HEALTH), lambda d: _eq(d, HJOUR, HJOUR_NONE))
-_rule("R2-EV-H04", G, "hard", "인생을 형성한 경험이 큰 이주·이사인데 고향을 떠난 적 없음",
+_rule("R2-EV-H04", G, "hard", 'Major migration or relocation as formative experience but never left hometown',
       lambda d: _in(d, MLE, MLE_MOVE), lambda d: _eq(d, GEOMOB, GEOMOB_HOMETOWN))
-_rule("R2-EV-H05", G, "hard", "어린 시절이 '궁핍(Hardship)'인데 겪은 역경이 '보호받음(Sheltered)'",
+_rule("R2-EV-H05", G, "hard", 'Childhood Hardship but Sheltered adversity rating',
       lambda d: _eq(d, CHILDHOOD, CHILD_HARDSHIP), lambda d: _eq(d, ADV, ADV_SHELTERED))
-_rule("R2-EV-H06", G, "hard", "매일/매주 자원봉사하는데 봉사 이력이 '없음'",
+_rule("R2-EV-H06", G, "hard", 'Volunteers daily or weekly but no volunteer history',
       lambda d: _in(d, VOLUNT, VOLUNT_REG), lambda d: _eq(d, SERVICE, SERVICE_NONE))
-_rule("R2-EV-S01", G, "soft", "어린 시절이 불안정·잦은 이사인데 역경 수준이 '보호받음'",
+_rule("R2-EV-S01", G, "soft", 'Unstable childhood or frequent moves but Sheltered adversity rating',
       lambda d: _in(d, CHILDHOOD, CHILD_ROUGH), lambda d: _eq(d, ADV, ADV_SHELTERED))
-_rule("R2-EV-S02", G, "soft", "75세 이상(부모가 95세 이상)인데 상실 경험이 '큰 상실 없음'",
+_rule("R2-EV-S02", G, "soft", 'Age 75+ (parents would be 95+) but no major loss',
       lambda d: _in(d, AGE, AGE_75P), lambda d: _eq(d, LOSS, LOSS_NONE))
 G = "lifestyle"
-_rule("R2-LS-H01", G, "hard", "Android/Google 생태계인데 애플 기기 전용 iMessage·Safari를 주로 사용",
+_rule("R2-LS-H01", G, "hard", 'Android/Google ecosystem with Apple-only iMessage or Safari as primary app',
       lambda d: _eq(d, ECO, ECO_ANDROID), lambda d: _eq(d, MSGR, MSGR_IMESSAGE) | _eq(d, BROWSER, BROWSER_SAFARI))
-_rule("R2-LS-H02", G, "hard", "주 SNS 표기와 SNS 활동 불일치 (주 SNS가 LinkedIn인데 LinkedIn 비활동, SNS 없음인데 LinkedIn 활발·SNS 중심 정보 소비)",
+_rule("R2-LS-H02", G, "hard", 'Social platform conflicts with activity (LinkedIn primary but inactive, or no social media but active LinkedIn or primarily social information sources)',
       lambda d: _in(d, SOCIAL, SOCIAL_ALL),
       lambda d: (_eq(d, SOCIAL, SOCIAL_LINKEDIN) & _eq(d, LINKEDIN, LINKEDIN_INACTIVE))
       | (_eq(d, SOCIAL, SOCIAL_NONE) & (_in(d, LINKEDIN, LINKEDIN_ACTIVE) | _eq(d, MEDIA, MEDIA_SOCIAL))))
-_rule("R2-LS-H03", G, "hard", "뉴스 소비 빈도와 주 정보원이 정반대 (뉴스 회피인데 뉴스가 주 정보원, 뉴스 상시 소비인데 미디어 최소)",
+_rule("R2-LS-H03", G, "hard", 'News frequency opposite to primary source (avoids news but relies on it, or constant news with minimal media)',
       lambda d: _in(d, NEWS, [NEWS_AVOID, NEWS_CONSTANT]),
       lambda d: (_eq(d, NEWS, NEWS_AVOID) & _eq(d, MEDIA, MEDIA_NEWS)) | (_eq(d, NEWS, NEWS_CONSTANT) & _eq(d, MEDIA, MEDIA_MINIMAL)))
-_rule("R2-LS-H04", G, "hard", "하루 화면 시간 2시간 미만인데 주 16시간 이상 스트리밍(하루 평균 2.3시간 이상)",
+_rule("R2-LS-H04", G, "hard", 'Under two hours of screen time per day but 16+ streaming hours per week (average 2.3+ per day)',
       lambda d: _eq(d, SCREEN, SCREEN_LT2), lambda d: _eq(d, STREAM, STREAM_16P))
-_rule("R2-LS-H05", G, "hard", "독서를 전혀 안 하는데 자기 전 독서가 매일/매주 습관",
+_rule("R2-LS-H05", G, "hard", 'Never reads but reads before bed daily or weekly',
       lambda d: _eq(d, READ, READ_NEVER), lambda d: _in(d, BEDREAD, BEDREAD_REG))
-_rule("R2-LS-H06", G, "hard", "취미 강도가 '없음'인데 열성(Avid) 취미가 있음",
+_rule("R2-LS-H06", G, "hard", 'No hobby intensity with an Avid hobby',
       lambda d: _eq(d, HOBINT, HOBINT_NONE), lambda d: _any_in(d, HOB_COLS, [HOB_AVID]))
-_rule("R2-LS-H07", G, "hard", "비건 식단을 하면서 비거니즘에 반대",
+_rule("R2-LS-H07", G, "hard", 'Vegan diet but opposes veganism',
       lambda d: _eq(d, DIET, DIET_VEGAN), lambda d: _eq(d, ATT_VEGAN, OPPOSED))
-_rule("R2-LS-H08", G, "hard", "운전을 하는데(매일/가끔) 운전 실력이 'None'",
+_rule("R2-LS-H08", G, "hard", 'Drives daily or occasionally but driving skill None',
       lambda d: _in(d, DRIVER, DRIVER_DRIVES), lambda d: _eq(d, SKILL_DRIVING, SKILL_DRIVING_NONE))
-_rule("R2-LS-H09", G, "hard", "게임을 전혀 안 하는데 e스포츠를 직접 함",
+_rule("R2-LS-H09", G, "hard", 'Never games but plays esports',
       lambda d: _eq(d, GAMING, GAMING_NEVER), lambda d: _eq(d, ESPORTS, ESPORTS_PLAY))
-_rule("R2-LS-S01", G, "soft", "애플 기기 없이(Windows/Linux/Android) iMessage·Safari·Keynote를 주력 사용",
+_rule("R2-LS-S01", G, "soft", 'Primarily uses iMessage, Safari or Keynote without Apple devices (Windows/Linux/Android)',
       lambda d: _in(d, ECO, ECO_NONAPPLE),
       lambda d: (_in(d, ECO, ECO_WINLINUX) & (_eq(d, MSGR, MSGR_IMESSAGE) | _eq(d, BROWSER, BROWSER_SAFARI)))
       | _in(d, KEYNOTE, TOOL_HEAVY))
-_rule("R2-LS-S03", G, "soft", "술을 전혀 안 마시는데 와인·크래프트 맥주 열정, 와인·맥주 자가 양조 열성, 소믈리에 전문가",
+_rule("R2-LS-S03", G, "soft", 'Never drinks but passionate about wine or craft beer, avid home winemaker or brewer, or sommelier expert',
       lambda d: _eq(d, ALC, ALC_NEVER),
       lambda d: _eq(d, "topic_wine", PASSIONATE) | _eq(d, "topic_craft_beer", PASSIONATE)
       | _eq(d, "hob_winemaking", "Avid") | _eq(d, "hob_home_brewing", "Avid")
@@ -1521,9 +1521,9 @@ def _prog_tool_scope(d):
     return out
 
 
-_rule("R2-TE-H01", G, "hard", "같은 언어를 재는 prog_*와 tool_*(Python·SQL·R·MATLAB)가 모순 (숙련인데 사용 경험 없음, None인데 상시 사용)",
+_rule("R2-TE-H01", G, "hard", 'Conflicting prog_* and tool_* for Python, SQL, R or MATLAB (proficient but never used, or None but regular use)',
       _prog_tool_scope, _prog_tool_hit)
-_rule("R2-TE-H02", G, "hard", "코딩 스킬 'None'인데 어떤 프로그래밍 언어에 숙련/전문가",
+_rule("R2-TE-H02", G, "hard", 'Coding skill None but proficient or expert in a programming language',
       lambda d: _eq(d, SKILL_CODING, SKILL_CODING_NONE), lambda d: _any_in(d, PROG_COLS, PROG_GOOD))
 
 
@@ -1534,7 +1534,7 @@ def _superset_hit(d):
     return out
 
 
-_rule("R2-TE-H03", G, "hard", "상위집합 언어(TypeScript⊃JavaScript, Objective-C⊃C)에 숙련인데 기반 언어는 None",
+_rule("R2-TE-H03", G, "hard", 'Proficient in a superset language but None in its base (TypeScript ⊃ JavaScript, Objective-C ⊃ C)',
       lambda d: _any_in(d, [s for s, _ in SUPERSET_PAIRS], PROG_GOOD), _superset_hit)
 
 
@@ -1552,58 +1552,58 @@ def _tool_domain_hit(d):
     return out
 
 
-_rule("R2-TE-H04", G, "hard", "도구 파워유저인데 그 도구의 핵심 지식이 None (SQL→DB, 클라우드→클라우드 인프라, BI→시각화, 통계패키지→통계, Blender→3D)",
+_rule("R2-TE-H04", G, "hard", 'Power user without core knowledge (SQL → databases, cloud → infrastructure, BI → visualization, statistics packages → statistics, Blender → 3D)',
       _tool_domain_scope, _tool_domain_hit)
-_rule("R2-TE-H05", G, "hard", "코딩 전용 도구(JetBrains IDE·Copilot·Jupyter)를 상시 쓰는데 코딩 스킬/언어 숙련도가 전혀 없음",
+_rule("R2-TE-H05", G, "hard", 'Regularly uses coding tools (JetBrains IDE, Copilot, Jupyter) without coding skill or language proficiency',
       lambda d: _any_in(d, CODE_TOOLS, TOOL_HEAVY) | _in(d, JUPYTER, TOOL_HEAVY),
       lambda d: (_any_in(d, CODE_TOOLS, TOOL_HEAVY) & _eq(d, SKILL_CODING, SKILL_CODING_NONE))
       | (_in(d, JUPYTER, TOOL_HEAVY) & _all_in(d, JUPYTER_LANGS, [PROG_NONE])))
-_rule("R2-TE-H06", G, "hard", "기술 회피형(Avoidant)인데 최신 기술 선도 수용자(Bleeding edge)이거나 전문 개발자",
+_rule("R2-TE-H06", G, "hard", 'Avoidant of technology but Bleeding edge adopter or professional developer',
       lambda d: _eq(d, TECH, TECH_AVOIDANT),
       lambda d: _eq(d, ADOPT, ADOPT_BLEEDING) | _eq(d, DEVSTAT, DEVSTAT_PRO))
-_rule("R2-TE-S01", G, "soft", "코딩 스킬 'Master'인데 33개 언어 숙련도가 모두 None(C++/C#만 쓰는 경우 등 드묾)",
+_rule("R2-TE-S01", G, "soft", 'Master coding skill but None in all 33 languages (rare exceptions such as C++/C# only)',
       lambda d: _eq(d, SKILL_CODING, SKILL_CODING_MASTER), lambda d: _all_in(d, PROG_COLS, [PROG_NONE]))
-_rule("R2-TE-S02", G, "soft", "도구 의존관계 불일치 (Kubernetes 파워유저인데 Docker 미사용, GitHub 파워유저인데 Git 미사용)",
+_rule("R2-TE-S02", G, "soft", 'Tool dependency conflict (Kubernetes power user without Docker, GitHub power user without Git)',
       lambda d: _eq(d, K8S, TOOL_POWER) | _eq(d, GITHUB, TOOL_POWER),
       lambda d: (_eq(d, K8S, TOOL_POWER) & _eq(d, DOCKER, TOOL_NEVER)) | (_eq(d, GITHUB, TOOL_POWER) & _eq(d, GIT, TOOL_NEVER)))
 G = "developer_ai"
-_rule("R2-DV-H01", G, "hard", "개발에 AI를 쓰지 않는다(미사용·회피·중단)면서 코드 작성·리뷰·디버깅 등 개발 작업을 현재 AI로 하거나 GitHub Copilot 사용",
+_rule("R2-DV-H01", G, "hard", 'Reports no development AI use (never, avoids or stopped) but currently uses AI for writing, reviewing or debugging code or uses GitHub Copilot',
       lambda d: _in(d, AIUSE, AIUSE_LOW),
       lambda d: _any_in(d, AI_TASK_CODING_COLS, AI_TASK_CURRENT)
       | (_eq(d, AIUSE, AIUSE_NEVER) & _in(d, COPILOT, COPILOT_ANY))
       | (_in(d, AIUSE, [AIUSE_AVOID, AIUSE_TRIED]) & _in(d, COPILOT, TOOL_HEAVY)))
-_rule("R2-DV-H02", G, "hard", "코딩 에이전트를 정기 사용하는데 개발용 AI 도구는 미사용/중단(에이전트는 AI 도구의 일부)",
+_rule("R2-DV-H02", G, "hard", 'Regular coding agent use but never used or stopped developer AI tools, which include agents',
       lambda d: _in(d, AGENT, AGENT_REGULAR),
       lambda d: (_in(d, AGENT, AGENT_REGULAR) & _in(d, AIUSE, AIUSE_NONE))
       | (_in(d, AGENT, AGENT_FREQ) & _eq(d, AIUSE, AIUSE_TRIED)))
-_rule("R2-DV-H03", G, "hard", "에이전트를 쓰지 않는다면서 정기 사용 빈도 또는 업무 영향(생산성 변화)을 보고",
+_rule("R2-DV-H03", G, "hard", 'Reports no agent use but reports regular frequency or work impact (productivity change)',
       lambda d: _in(d, AGENT, AGENT_NONUSER) | _eq(d, AGFAIL, AGFAIL_NOUSE),
       lambda d: (_eq(d, AGFAIL, AGFAIL_NOUSE) & _in(d, AGENT, AGENT_REGULAR))
       | ((_in(d, AGENT, AGENT_NONUSER) | _eq(d, AGFAIL, AGFAIL_NOUSE)) & _in(d, AGIMPACT, AGIMPACT_CHANGED)))
-_rule("R2-DV-H04", G, "hard", "에이전트 자율성 선호와 통제 기대가 정반대 (자율성 없음·제안만인데 파일 수정·광범위 자율 실행 허용, 완전 자율인데 읽기 전용)",
+_rule("R2-DV-H04", G, "hard", 'Agent autonomy preference opposite to control expectations (none or suggestions only yet allows file edits or broad autonomy, or full autonomy but read-only)',
       lambda d: _in(d, AUTON, AUTON_LOW + [AUTON_FULL]),
       lambda d: (_in(d, AUTON, AUTON_LOW) & _in(d, CONTROL, CONTROL_EDITS))
       | (_eq(d, AUTON, AUTON_FULL) & _eq(d, CONTROL, CONTROL_READONLY)))
-_rule("R2-DV-H05", G, "hard", "전문·취미 개발자 또는 오픈소스 정기 기여자인데 코딩 스킬 'None'",
+_rule("R2-DV-H05", G, "hard", 'Professional or hobbyist developer or regular open-source contributor with coding skill None',
       lambda d: _in(d, DEVSTAT, DEVSTAT_CODERS) | _in(d, OSS, OSS_CONTRIB),
       lambda d: _eq(d, SKILL_CODING, SKILL_CODING_NONE))
-_rule("R2-DV-H06", G, "hard", "코딩 활동 '없음'인데 전문·취미 개발자이거나 커밋·PR·저장소 관리·릴리스 담당",
+_rule("R2-DV-H06", G, "hard", 'No coding activity but professional or hobbyist developer or responsible for commits, PRs, repository maintenance or releases',
       lambda d: _eq(d, OSS, OSS_NOCODE),
       lambda d: _in(d, DEVSTAT, DEVSTAT_CODERS) | _in(d, GHMODE, GHMODE_CODE) | _eq(d, RELEASE, RELEASE_ACTIVE))
-_rule("R2-DV-H07", G, "hard", "커밋·PR·저장소 관리 중심인데 Git·GitHub·GitLab 모두 사용 경험 없음",
+_rule("R2-DV-H07", G, "hard", 'Focuses on commits, PRs or repository management but never used Git, GitHub or GitLab',
       lambda d: _in(d, GHMODE, GHMODE_CODE), lambda d: _all_in(d, [GIT, GITHUB, GITLAB], [TOOL_NEVER]))
-_rule("R2-DV-S01", G, "soft", "코딩 에이전트 사용 빈도가 개발 AI 도구 전체 사용 빈도보다 높음",
+_rule("R2-DV-S01", G, "soft", 'Coding agents used more frequently than development AI tools overall',
       lambda d: _in(d, AIUSE, AIUSE_MIDDLE) & _in(d, AGENT, AGENT_RANK),
       lambda d: _lvl(d, AGENT, AGENT_RANK) > _lvl(d, AIUSE, AIUSE_RANK))
-_rule("R2-DV-S02", G, "soft", "전문 개발자인데 코딩 스킬 초급이거나 33개 언어 숙련도가 모두 None",
+_rule("R2-DV-S02", G, "soft", 'Professional developer with beginner coding skill or None in all 33 languages',
       lambda d: _eq(d, DEVSTAT, DEVSTAT_PRO),
       lambda d: _eq(d, SKILL_CODING, SKILL_CODING_BEGINNER) | _all_in(d, PROG_COLS, [PROG_NONE]))
-_rule("R2-DV-S03", G, "soft", "AI 코딩 태도·신뢰·사용이 정반대 (강한 신뢰↔매우 비호의, 불신↔매우 호의, 적극 회피↔매우 호의)",
+_rule("R2-DV-S03", G, "soft", 'Opposing coding AI attitudes, trust and use (strong trust yet very unfavorable, distrust yet very favorable, active avoidance yet very favorable)',
       lambda d: _in(d, AISENT, [AISENT_VF, AISENT_VU]),
       lambda d: (_eq(d, AITRUST, AITRUST_STRONG) & _eq(d, AISENT, AISENT_VU))
       | (_eq(d, AITRUST, AITRUST_NONE) & _eq(d, AISENT, AISENT_VF))
       | (_eq(d, AIUSE, AIUSE_AVOID) & _eq(d, AISENT, AISENT_VF)))
-_rule("R2-DV-S04", G, "soft", "AI 전반 태도와 AI 사용·코딩 AI 태도가 정반대 (AI 반대인데 ChatGPT/Claude 파워유저·코딩 AI 매우 호의, AI 열광인데 코딩 AI 매우 비호의)",
+_rule("R2-DV-S04", G, "soft", 'General AI attitude opposite to use or coding AI attitude (opposed but ChatGPT/Claude power user or very favorable to coding AI, enthusiastic but very unfavorable to coding AI)',
       lambda d: _in(d, ATT_AI, [OPPOSED, ENTHUSIAST]),
       lambda d: (_eq(d, ATT_AI, OPPOSED) & (_any_in(d, CHATBOT_TOOLS, [TOOL_POWER]) | _eq(d, AISENT, AISENT_VF)))
       | (_eq(d, ATT_AI, ENTHUSIAST) & _eq(d, AISENT, AISENT_VU)))
@@ -1630,7 +1630,7 @@ def _bfi_domain_scope(d):
     return out
 
 
-_rule("R2-PS-H01", G, "hard", "BFI-2 영역 점수가 하위 3개 facet과 반대쪽 (영역 높음인데 facet 모두 낮음, 또는 그 반대: 영역=facet 평균)",
+_rule("R2-PS-H01", G, "hard", 'BFI-2 domain opposite to all three facets (high with all low or the reverse, though domain is their mean)',
       _bfi_domain_scope, _bfi_domain_hit)
 
 
@@ -1642,19 +1642,19 @@ def _domtrait_lvl(d):
     return out
 
 
-_rule("R2-PS-H02", G, "hard", "가장 두드러진 Big Five 특성(dominant_trait)이 해당 BFI-2 영역에서 낮음/매우 낮음",
+_rule("R2-PS-H02", G, "hard", 'Most prominent Big Five trait (dominant_trait) Low or Very low in the corresponding BFI-2 domain',
       lambda d: ~np.isnan(_domtrait_lvl(d)), lambda d: _domtrait_lvl(d) <= 1)
-_rule("R2-PS-H03", G, "hard", "같은 성격 facet을 두 척도(BFI-2와 big5_*)로 쟀는데 매우 높음↔매우 낮음",
+_rule("R2-PS-H03", G, "hard", 'Same personality facet Very high and Very low across BFI-2 and big5_*',
       lambda d: _pairs_scope(d, FACET_DUP_PAIRS), lambda d: _pairs_extreme(d, FACET_DUP_PAIRS))
-_rule("R2-PS-H04", G, "hard", "성격강점·인지 스타일과 같은 구성개념의 다른 속성이 정반대 극단 (호기심·개방성·낙관·절제·겸손·창의성·심미성·주장성)",
+_rule("R2-PS-H04", G, "hard", 'Character strength or cognitive style opposite to another measure of the same construct (curiosity, openness, optimism, self-regulation, humility, creativity, aesthetics, assertiveness)',
       lambda d: _pairs_scope(d, TRAIT_DUP_PAIRS), lambda d: _pairs_extreme(d, TRAIT_DUP_PAIRS))
-_rule("R2-PS-H05", G, "hard", "생활 자기기술과 성격 척도가 정반대 (엉망인 정리정돈↔질서성 매우 높음, 강한 내향↔외향성 매우 높음 등)",
+_rule("R2-PS-H05", G, "hard", 'Lifestyle self-description opposite to personality scales (e.g., disorganized yet very orderly, strongly introverted yet very high extraversion)',
       lambda d: _in(d, TIDY, [TIDY_CHAOTIC, TIDY_SPOTLESS]) | _in(d, BATTERY, [BATTERY_SI, BATTERY_SE]),
       lambda d: (_eq(d, TIDY, TIDY_CHAOTIC) & _any_in(d, ORDER_COLS, ["Very high"]))
       | (_eq(d, TIDY, TIDY_SPOTLESS) & _any_in(d, ORDER_COLS, ["Very low"]))
       | (_eq(d, BATTERY, BATTERY_SI) & _eq(d, EXTRAV, "Very high"))
       | (_eq(d, BATTERY, BATTERY_SE) & _eq(d, EXTRAV, "Very low")))
-_rule("R2-PS-H06", G, "hard", "같은 내용의 가치를 두 척도(val_*와 Schwartz)로 쟀는데 핵심 가치↔매우 낮음 또는 무관↔매우 높음",
+_rule("R2-PS-H06", G, "hard", 'Same value in val_* and Schwartz rated core yet very low, or irrelevant yet very high',
       lambda d: _pairs_scope(d, VALUE_DUP_PAIRS), lambda d: _pairs_extreme(d, VALUE_DUP_PAIRS))
 
 
@@ -1666,20 +1666,20 @@ def _vprio_lvl(d):
     return out
 
 
-_rule("R2-PS-H07", G, "hard", "최우선 가치(values_priority)가 해당 가치 척도에서 '낮음/사소/무관'",
+_rule("R2-PS-H07", G, "hard", 'Top priority (values_priority) rated low, minor or irrelevant on the corresponding value scale',
       lambda d: ~np.isnan(_vprio_lvl(d)), lambda d: _vprio_lvl(d) <= 1)
-_rule("R2-PS-H08", G, "hard", "위험 성향 모순 (위험 회피↔위험감수 열광, 위험 추구↔위험감수 반대, 전반 성향과 DOSPERT 5개 영역이 모두 반대쪽)",
+_rule("R2-PS-H08", G, "hard", 'Risk conflict (risk-averse yet enthusiastic about risks, risk-seeking yet opposed, or general tendency opposite to all five DOSPERT domains)',
       lambda d: _in(d, RISK, [RISK_AVERSE, RISK_SEEKING]),
       lambda d: (_eq(d, RISK, RISK_AVERSE) & _eq(d, ATT_RISK, ENTHUSIAST))
       | (_eq(d, RISK, RISK_SEEKING) & _eq(d, ATT_RISK, OPPOSED))
       | (_eq(d, RISK, RISK_SEEKING) & _all_in(d, DOSPERT_COLS, ["Low", "Very low"]))
       | (_eq(d, RISK, RISK_AVERSE) & _all_in(d, DOSPERT_COLS, ["High", "Very high"])))
-_rule("R2-PS-H09", G, "hard", "인지 스타일 모순 (큰 그림만↔세부지향 매우 높음, 세부 집착↔세부지향 낮음/없음, 즉흥 결정↔숙고형 결정)",
+_rule("R2-PS-H09", G, "hard", 'Cognitive style conflict (big picture only yet very detail-oriented, obsessed with detail yet low or absent detail orientation, spontaneous yet deliberative decisions)',
       lambda d: _in(d, BIGPIC, [BIGPIC_ONLY, BIGPIC_OBSESSED]) | _eq(d, DSPEED, DSPEED_SNAP),
       lambda d: (_eq(d, BIGPIC, BIGPIC_ONLY) & _eq(d, DETAIL, "Very high"))
       | (_eq(d, BIGPIC, BIGPIC_OBSESSED) & _in(d, DETAIL, ["Low", "None"]))
       | (_eq(d, DSPEED, DSPEED_SNAP) & _eq(d, DSTYLE, DSTYLE_DELIB)))
-_rule("R2-PS-S01", G, "soft", "MBTI 외향/내향(E/I)과 사회적 에너지·BFI-2 외향성이 정반대 극단",
+_rule("R2-PS-S01", G, "soft", 'MBTI E/I opposite to social energy or BFI-2 extraversion',
       lambda d: _in(d, MBTI, MBTI_ALL),
       lambda d: (_in(d, MBTI, MBTI_E) & (_eq(d, BATTERY, BATTERY_SI) | _eq(d, EXTRAV, "Very low")))
       | (_in(d, MBTI, MBTI_I) & (_eq(d, BATTERY, BATTERY_SE) | _eq(d, EXTRAV, "Very high"))))
@@ -1693,28 +1693,28 @@ def _pair_scope_vals(d, pairs, va, vb):
     return out
 
 
-_rule("R2-IN-H01", G, "hard", "같은 주제의 관심도(topic_*와 acad_*, 정의 동일)가 열정↔혐오",
+_rule("R2-IN-H01", G, "hard", 'Identically defined topic_* and acad_* interests rated passionate and averse',
       lambda d: _pair_scope_vals(d, TOPIC_ACAD_PAIRS, [PASSIONATE, AVERSE], [PASSIONATE, AVERSE]),
       lambda d: np.any([(_eq(d, a, PASSIONATE) & _eq(d, b, AVERSE)) | (_eq(d, a, AVERSE) & _eq(d, b, PASSIONATE))
                         for a, b in TOPIC_ACAD_PAIRS], axis=0))
-_rule("R2-IN-H02", G, "hard", "주제에 혐오(Averse)인데 같은 주제의 책 장르를 매우 좋아함 (시·철학·실화범죄·역사)",
+_rule("R2-IN-H02", G, "hard", 'Averse to topic yet loves its book genre (poetry, philosophy, true crime, history)',
       lambda d: _pair_scope_vals(d, TOPIC_BOOK_PAIRS, [AVERSE], [BOOK_LOVE]),
       lambda d: np.any([_eq(d, a, AVERSE) & _eq(d, b, BOOK_LOVE) for a, b in TOPIC_BOOK_PAIRS], axis=0))
-_rule("R2-IN-H03", G, "hard", "주제에 혐오(Averse)인데 같은 활동을 최고 수준으로 함 (열성 취미·직접 운동·매일 명상/게임/팟캐스트)",
+_rule("R2-IN-H03", G, "hard", 'Averse to topic yet participates at highest level (avid hobby, plays sport, daily meditation, gaming or podcasts)',
       lambda d: np.any([_eq(d, t, AVERSE) for t, _a, _v in TOPIC_ACTIVITY_TOP], axis=0),
       lambda d: np.any([_eq(d, t, AVERSE) & _eq(d, a, v) for t, a, v in TOPIC_ACTIVITY_TOP], axis=0))
-_rule("R2-IN-S01", G, "soft", "주제에 열정(Passionate)인데 같은 활동을 전혀 하지 않음 (팟캐스트·게임·명상·요리·독서·운동·음악·공예 등)",
+_rule("R2-IN-S01", G, "soft", 'Passionate about topic but never participates (podcasts, gaming, meditation, cooking, reading, exercise, music, crafts, etc.)',
       lambda d: np.any([_eq(d, t, PASSIONATE) for t, _a, _v in TOPIC_ACTIVITY_ZERO], axis=0),
       lambda d: np.any([_eq(d, t, PASSIONATE) & _eq(d, a, v) for t, a, v in TOPIC_ACTIVITY_ZERO], axis=0))
 
 G = "attitudes_politics"
-_rule("R2-AT-H01", G, "hard", "정치 성향이 '비정치적'인데 정치 참여가 '활동가'",
+_rule("R2-AT-H01", G, "hard", 'Apolitical orientation but activist participation',
       lambda d: _eq(d, LEAN, LEAN_APOLITICAL), lambda d: _eq(d, ENGAGE, ENGAGE_ACTIVIST))
-_rule("R2-AT-H02", G, "hard", "근무 장소 선호와 재택/사무실 근무 태도가 정반대 (강한 재택 선호↔재택 반대·사무실 열광 등)",
+_rule("R2-AT-H02", G, "hard", 'Workplace preference opposite to remote/office attitudes (e.g., strongly prefers remote yet opposes remote or loves office work)',
       lambda d: _in(d, WORKLOC, [WORKLOC_OFFICE, WORKLOC_REMOTE]),
       lambda d: (_eq(d, WORKLOC, WORKLOC_REMOTE) & (_eq(d, ATT_REMOTE, OPPOSED) | _eq(d, ATT_OFFICE, ENTHUSIAST)))
       | (_eq(d, WORKLOC, WORKLOC_OFFICE) & (_eq(d, ATT_REMOTE, ENTHUSIAST) | _eq(d, ATT_OFFICE, OPPOSED))))
-_rule("R2-AT-S01", G, "soft", "정치 활동가·조직가인데 정치/사회운동 주제에 혐오",
+_rule("R2-AT-S01", G, "soft", 'Political activist or organizer averse to politics or social movements',
       lambda d: _eq(d, ENGAGE, ENGAGE_ACTIVIST) | _eq(d, SERVICE, SERVICE_ACTIVIST),
       lambda d: (_eq(d, ENGAGE, ENGAGE_ACTIVIST) & _eq(d, TOPIC_POL, AVERSE))
       | (_eq(d, SERVICE, SERVICE_ACTIVIST) & _eq(d, TOPIC_ACTIVISM, AVERSE)))

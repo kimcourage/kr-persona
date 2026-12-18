@@ -32,9 +32,9 @@ def main(per_path, int_path, out_path):
         ne = max(int(VAL.n_eff(w[ok])), 10); rng = np.random.default_rng(38)       # noise floor as in (2)
         floor = np.mean([tvd(np.bincount(gm[rng.integers(0, len(gm), ne)], minlength=len(labs)) / ne, q) for _ in range(20)])
         cnt = np.bincount(real[a][ok], minlength=len(labs))     # respondents per category: hide shares of categories with fewer than MIN_CELL
-        rows.append(dict(속성=a, 범주=' / '.join(labs), 분리분=' / '.join(f'{x * 100:.1f}' if c >= MIN_CELL else f'<{MIN_CELL}명' for x, c in zip(p, cnt)),
-                         생성=' / '.join(f'{x * 100:.1f}' for x in q),
-                         **{'총변동거리(%p)': tvd(p, q) * 100, '표본오차 기준(%p)': floor * 100, '분리분 응답 수': int(ok.sum())}))
+        rows.append(dict(attribute=a, category=' / '.join(labs), holdout=' / '.join(f'{x * 100:.1f}' if c >= MIN_CELL else f'<{MIN_CELL} people' for x, c in zip(p, cnt)),
+                         synthetic=' / '.join(f'{x * 100:.1f}' for x in q),
+                         **{'tvd_pp': tvd(p, q) * 100, 'sampling_reference_pp': floor * 100, 'holdout_n': int(ok.sum())}))
     marg = pd.DataFrame(rows)
     # (2) joint cognitive-affective x somatic
     joint = []
@@ -46,8 +46,8 @@ def main(per_path, int_path, out_path):
         ps = np.bincount(g, minlength=KC * KS) / len(g)
         ne = max(int(VAL.n_eff(w[ok])), 10); rng = np.random.default_rng(38)
         floor = np.mean([tvd(np.bincount(g[rng.integers(0, len(g), ne)], minlength=KC * KS) / ne, ps) for _ in range(20)])
-        joint.append(dict(척도=sc, **{'결합 총변동거리(%p)': tvd(ps, pr) * 100, '표본오차 기준(%p)': floor * 100, '분리분 응답 수': int(ok.sum())},
-                          분리분=pr.reshape(KC, KS), 생성=ps.reshape(KC, KS)))
+        joint.append(dict(scale=sc, **{'joint_tvd_pp': tvd(ps, pr) * 100, 'sampling_reference_pp': floor * 100, 'holdout_n': int(ok.sum())},
+                          holdout=pr.reshape(KC, KS), synthetic=ps.reshape(KC, KS)))
     # (3) 2-way TVD with the other KNHANES comparison attributes
     src = SRC.knhanes(); src['real'] = src['real'].assign(**real)
     for a, (pos, lo, labs, col) in HM.SUBSCALES.items():
@@ -64,12 +64,12 @@ def main(per_path, int_path, out_path):
         ok = d[ic + is_].notna().all(axis=1).to_numpy(); sca, sso = d[ic].sum(axis=1).to_numpy(), d[is_].sum(axis=1).to_numpy()
         for k in range(7):
             m = ok & (ag == k); gm = gag == k
-            share.append(dict(척도=sc, 연령=AGE7[k], 분리분=float(np.sum(w[m] * sso[m]) / max(np.sum(w[m] * (sca + sso)[m]), 1e-12)),
-                              생성=float(I[cs][gm].sum() / max((I[cc] + I[cs])[gm].sum(), 1e-12)), 분리분_응답수=int(m.sum())))
+            share.append(dict(scale=sc, age=AGE7[k], holdout=float(np.sum(w[m] * sso[m]) / max(np.sum(w[m] * (sca + sso)[m]), 1e-12)),
+                              synthetic=float(I[cs][gm].sum() / max((I[cc] + I[cs])[gm].sum(), 1e-12)), holdout_n=int(m.sum())))
     out = dict(marginal=marg, joint=pd.DataFrame(joint), two_way=two, age_share=pd.DataFrame(share))
     pickle.dump(out, open(out_path, 'wb'))
-    print(marg.to_string()); print(pd.DataFrame(joint)[['척도', '결합 총변동거리(%p)', '표본오차 기준(%p)', '분리분 응답 수']].to_string())
-    print('2-way mean TVD', round(float(two['합성'].mean()), 4), 'floor', round(float(two['표본오차 기준'].mean()), 4))
+    print(marg.to_string()); print(pd.DataFrame(joint)[['scale', 'joint_tvd_pp', 'sampling_reference_pp', 'holdout_n']].to_string())
+    print('2-way mean TVD', round(float(two['synthetic'].mean()), 4), 'floor', round(float(two['sampling_reference'].mean()), 4))
     print(pd.DataFrame(share).round(3).to_string())
 
 

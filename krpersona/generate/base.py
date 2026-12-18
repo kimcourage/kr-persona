@@ -1,7 +1,6 @@
-"""Stage-0 generator (0단계: census values, rules, temporary personality parameters; no Korean survey models yet): synthetic census base -> Korean attributes (mapping, rules, personality, children) -> MatrAIx for the rest."""
+"""Stage-0 generator (census values, rules, temporary personality parameters; no Korean survey models yet): synthetic census base -> Korean attributes (mapping, rules, personality, children) -> MatrAIx for the rest."""
 import json, numpy as np, pandas as pd
 from krpersona import paths
-from krpersona.matraix.sampler import KRSampler
 from krpersona.generate.assign import build
 from krpersona.census import aggregates
 
@@ -82,6 +81,7 @@ class Base:
 
 class Gen0:
     def __init__(self, sh, sp, seed=0, switch_on=True):
+        from krpersona.matraix.sampler import KRSampler
         self.rng = np.random.default_rng(seed)
         self.rows, K0, PH, self.ids, self.emit = build()
         self.K = set(K0); self.PH = PH; self.on = switch_on

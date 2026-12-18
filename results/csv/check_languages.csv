@@ -1,23 +1,23 @@
-﻿속성,값,검증 표본,최종 표본
-다중언어 수준,Bilingual,0.15455,0.1519
-다중언어 수준,Monolingual,0.35595,0.3553
-다중언어 수준,Trilingual+,0.4895,0.4928
-평생 언어 수,Four+,0.17605,0.1777
-평생 언어 수,One,0.35125,0.35145
-평생 언어 수,Polyglot,0.0938,0.09485
-평생 언어 수,Three,0.2353,0.2343
-평생 언어 수,Two,0.1436,0.1417
-가정 언어,Bilingual home,0.15195,0.1523
-가정 언어,Mixed languages,0.0691,0.0732
-가정 언어,Same as primary,0.77895,0.7745
-영어 능력,Basic (A1-A2),0.49555,0.5057
-영어 능력,Fluent (C1-C2),0.0142,0.0127
-영어 능력,Intermediate (B1-B2),0.15345,0.15295
-영어 능력,None,0.3368,0.32865
-회화 이상인 영어 외 외국어 수,0,0.39105,0.3888
-회화 이상인 영어 외 외국어 수,1,0.18145,0.1785
-회화 이상인 영어 외 외국어 수,10+,0.08295,0.08635
-회화 이상인 영어 외 외국어 수,2,0.1899,0.1893
-회화 이상인 영어 외 외국어 수,3-4,0.07995,0.07985
-회화 이상인 영어 외 외국어 수,5-9,0.0747,0.0772
-회화 이상인 영어 외 외국어 수,평균(개),2.50195,2.58875
+﻿attribute,value,validation,final
+Multilingualism,Bilingual,0.15455,0.1519
+Multilingualism,Monolingual,0.35595,0.3553
+Multilingualism,Trilingual+,0.4895,0.4928
+Lifetime number of languages,Four+,0.17605,0.1777
+Lifetime number of languages,One,0.35125,0.35145
+Lifetime number of languages,Polyglot,0.0938,0.09485
+Lifetime number of languages,Three,0.2353,0.2343
+Lifetime number of languages,Two,0.1436,0.1417
+Home language,Bilingual home,0.15195,0.1523
+Home language,Mixed languages,0.0691,0.0732
+Home language,Same as primary,0.77895,0.7745
+English proficiency,Basic (A1-A2),0.49555,0.5057
+English proficiency,Fluent (C1-C2),0.0142,0.0127
+English proficiency,Intermediate (B1-B2),0.15345,0.15295
+English proficiency,None,0.3368,0.32865
+Number of foreign languages other than English at conversational level or higher,0,0.39105,0.3888
+Number of foreign languages other than English at conversational level or higher,1,0.18145,0.1785
+Number of foreign languages other than English at conversational level or higher,10+,0.08295,0.08635
+Number of foreign languages other than English at conversational level or higher,2,0.1899,0.1893
+Number of foreign languages other than English at conversational level or higher,3-4,0.07995,0.07985
+Number of foreign languages other than English at conversational level or higher,5-9,0.0747,0.0772
+Number of foreign languages other than English at conversational level or higher,Mean count,2.50195,2.58875

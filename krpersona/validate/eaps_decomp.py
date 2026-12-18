@@ -15,9 +15,9 @@ if __name__ == '__main__':
     ag_c = np.minimum(rc.age_bracket.to_numpy()[m], 6); ed_c = rc.highest_education.to_numpy()[m]; wc = wc[m]
     # census education classes -> the EAPS comparison classes (bachelor's or more = class >= 2 in both)
     ba_c = np.isin(ed_c, [c['to_class']['highest_education'][0](pd.Series([v])).item() for v in ["Bachelor's", "Master's", 'Doctorate']])
-    A = pd.DataFrame({'연령': AG, '합성 취업자': share(ag_s, np.ones(len(ag_s)), 7), '2020 센서스 분리분 취업자': share(ag_c, wc, 7), '2025 지역별고용조사 분리분 취업자': share(ag_e, w, 7)})
-    B = pd.DataFrame({'연령': AG,
-                      '합성': [np.mean(ed_s[ag_s == i] >= 2) for i in range(7)],
-                      '2020 센서스 분리분': [np.average(ba_c[ag_c == i], weights=wc[ag_c == i]) for i in range(7)],
-                      '2025 지역별고용조사 분리분': [np.average(ed_e[ag_e == i] >= 2, weights=w[ag_e == i]) for i in range(7)]})
+    A = pd.DataFrame({'age': AG, 'synthetic': share(ag_s, np.ones(len(ag_s)), 7), 'census_2020_holdout': share(ag_c, wc, 7), 'labour_2025_holdout': share(ag_e, w, 7)})
+    B = pd.DataFrame({'age': AG,
+                      'synthetic': [np.mean(ed_s[ag_s == i] >= 2) for i in range(7)],
+                      'census_2020_holdout': [np.average(ba_c[ag_c == i], weights=wc[ag_c == i]) for i in range(7)],
+                      'labour_2025_holdout': [np.average(ed_e[ag_e == i] >= 2, weights=w[ag_e == i]) for i in range(7)]})
     pickle.dump(dict(age=A, ba=B), open(sys.argv[2], 'wb')); pd.set_option('display.width', 200); print(A.round(3)); print(B.round(3))

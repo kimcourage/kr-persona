@@ -1,11 +1,11 @@
 """Census aggregates used at generation time, so that generation does not need the raw census files.
 
-poststrat      person-weight totals of the persona population (domestic-born Korean nationals aged 19+) by sex x 5-year age (85+ pooled) x 시도;
+poststrat      person-weight totals of the persona population (domestic-born Korean nationals aged 19+) by sex x 5-year age (85+ pooled) x province;
                keys 'sex_age5_sido' as in Base (post-stratification targets)
 gap            mother-child age gaps (mothers who are head or spouse, co-resident children; 15-50 years) as a frequency table
                {'value', 'count'}; values held by fewer than 10 records at either end are merged into the nearest value with 10 or more.
                load() expands it in ascending order. Used to give ages to non-co-resident children
-participation  P(사회분야단체 참여 | sex, ag7, edu5) among the same population aged 20+, person-weighted (dict cell -> rate) and the overall rate;
+participation  P(participation in civic organizations | sex, ag7, edu5) among the same population aged 20+, person-weighted (dict cell -> rate) and the overall rate;
                used by the KGSS block for volunteering
 build() computes them from the raw census and writes artifacts/census/aggregates.pkl; load() reads it through paths.inp (artifacts or bundle).
 usage: python -m krpersona.census.aggregates

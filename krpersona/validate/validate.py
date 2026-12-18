@@ -34,7 +34,7 @@ def tvd_sets(src, P, label, subsets, syn_scope=None, year_rows=None):
         if MXc and all(a in MXc for a in sub):
             mc = np.stack([MXc[a][mscope] for a in sub], 1); tm = 0.5 * np.abs(joint(mc, np.ones(len(mc)), dims) - pr).sum()
         out.append((sub, t, tm, fl, int(rows.sum())))
-    return pd.DataFrame(out, columns=['속성', '합성', 'MatrAIx', '표본오차 기준', '조사 응답 수']).assign(자료=src['name'], k=lambda d: d.속성.map(len))
+    return pd.DataFrame(out, columns=['attributes', 'synthetic', 'MatrAIx', 'sampling_reference', 'survey_n']).assign(source=src['name'], k=lambda d: d.attributes.map(len))
 
 def subsets_of(attrs, k):
     allc = list(itertools.combinations(attrs, k))
@@ -98,15 +98,15 @@ if __name__ == '__main__':
     # (4) official statistics
     c = srcs[0]; e = c['extra']; w = c['w']
     o = dict()
-    o['65세 이상 비율(성인)'] = (float(np.mean(I.age >= 65)), float(np.average(e['age'] >= 65, weights=w)), None)
-    o['1인 가구 비율(가구 기준, 성인 1/가구원 수 가중)'] = (float(np.average(I.k == 1, weights=1 / I.k)), float(np.average(e['k'] == 1, weights=w / e['k'])), 0.317)
+    o['Share aged 65+ among adults'] = (float(np.mean(I.age >= 65)), float(np.average(e['age'] >= 65, weights=w)), None)
+    o['Single-person households (adults weighted by inverse household size)'] = (float(np.average(I.k == 1, weights=1 / I.k)), float(np.average(e['k'] == 1, weights=w / e['k'])), 0.317)
     rel = P.demo_religion_affiliation.astype(str); none = rel.isin(['None', 'Atheist / agnostic', 'Spiritual but unaffiliated'])
-    o['종교 있음'] = (float(1 - none.mean()), None, 0.40); o['개신교'] = (float((rel == 'Protestant').mean()), None, 0.18)
-    o['불교'] = (float(rel.isin(['Buddhist', 'Won Buddhist']).mean()), None, 0.16); o['천주교'] = (float((rel == 'Catholic').mean()), None, 0.06)
+    o['Any religion'] = (float(1 - none.mean()), None, 0.40); o['Protestant'] = (float((rel == 'Protestant').mean()), None, 0.18)
+    o['Buddhist'] = (float(rel.isin(['Buddhist', 'Won Buddhist']).mean()), None, 0.16); o['Catholic'] = (float((rel == 'Catholic').mean()), None, 0.06)
     kn = srcs[1]; ph = kn['extra']['phq']; okp = ~np.isnan(ph)
-    o['우울(PHQ-9 ≥ 10)'] = (float(np.mean(I.phq >= 10)), float(np.average(ph[okp] >= 10, weights=kn['w'][okp])), 0.053)
-    OUT['official'] = pd.DataFrame([(k, *v) for k, v in o.items()], columns=['지표', '합성', '센서스·조사 20% 분리분', '공식 기준값'])
+    o['Depressive symptoms (PHQ-9 ≥ 10)'] = (float(np.mean(I.phq >= 10)), float(np.average(ph[okp] >= 10, weights=kn['w'][okp])), 0.053)
+    OUT['official'] = pd.DataFrame([(k, *v) for k, v in o.items()], columns=['metric', 'synthetic', 'holdout_20', 'official_reference'])
     pickle.dump(OUT, open(sys.argv[3], 'wb'))
     T_ = OUT['tvd']
-    print(T_.groupby(['자료', 'k'])[['합성', 'MatrAIx', '표본오차 기준']].mean().round(4))
+    print(T_.groupby(['source', 'k'])[['synthetic', 'MatrAIx', 'sampling_reference']].mean().round(4).reset_index())
     print('any hard', OUT['any_hard']); print(OUT['official'])

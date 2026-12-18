@@ -13,7 +13,7 @@ import os, sys, tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MAPPING = ROOT / 'mapping' / '변수대응표.xlsx'          # attribute mapping workbook (step 1), tracked in git
+MAPPING = ROOT / 'mapping' / 'variable_mapping.xlsx'          # attribute mapping workbook (step 1), tracked in git
 MATRAIX_COMMIT = '3633d8d'
 
 
