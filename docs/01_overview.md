@@ -1,12 +1,12 @@
 # 1. Overview
 
-kr-persona generates synthetic profiles of Korean adults. It uses the attribute system and probabilistic graph from [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B) at commit `3633d8d`. Where Korean population and survey data support an attribute, the generator draws on those sources. It samples the remaining attributes from the MatrAIx graph conditional on the Korean values. Shared attribute IDs and categories allow the MatrAIx renderer and tools to consume the output directly.
+kr-persona generates synthetic profiles of Korean adults. It uses the attribute system and probabilistic graph from [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B) at commit `3633d8d`. The generator assigns values from Korean population and survey data where available. It then uses those values to condition the draws for the remaining attributes in the MatrAIx graph. The two systems share attribute IDs and categories, so the MatrAIx renderer and tools can read the profiles directly.
 
 ## 1.1 Population and reference date
 
-The target population consists of South Korean citizens born in Korea and aged 19 or older. Demographic characteristics (age, sex, region, education, household, employment and marital status) and attributes determined by birth year (generation and formative decade) refer to the November 1, 2020 Population and Housing Census. Technology, product and AI tool use and current habits describe the time of generation. Interpret each profile as someone from the 2020 population living in today's technological environment. The generator does not reweight sex, age and region to more recent totals (Chapter 10).
+The profiles represent South Korean citizens born in Korea and aged 19 or older. Demographic characteristics (age, sex, region, education, household, employment and marital status) and attributes determined by birth year (generation and formative decade) refer to the November 1, 2020 Population and Housing Census. Everyday habits and the use of technology, products and AI tools reflect the time the profile was generated. For example, a person's age stays at its 2020 value even when the profile describes their current use of AI tools. The generator does not reweight sex, age and region to more recent totals (Chapter 10).
 
-The generator uses exact age, province or metropolitan city, and relationships within the household internally. It publishes only categories such as the MatrAIx age bracket (`age_bracket`) and degree of urbanization (`urbanicity`).
+The generator uses exact age, province or metropolitan city, and household relationships internally. In the public profile, it reports categories such as the MatrAIx age bracket (`age_bracket`) and degree of urbanization (`urbanicity`).
 
 ## 1.2 Attributes and generation methods
 
@@ -43,7 +43,7 @@ flowchart TD
 
 ## 1.4 Stages and commands
 
-For generation with fitted models, follow the [quick start](../README.md#generate-your-first-sample). The stages below refit the models and validate them against the original sources.
+To generate profiles with the fitted models, follow the [quick start](../README.md#generate-your-first-sample). Use the stages below to refit the models and check them against the source data.
 
 Run `bash scripts/NN_*.sh` from the repository root for each stage. Set the raw data, artifacts and MatrAIx directories in `config/paths.toml` using [the example](../config/paths.example.toml). [data_files.toml](../config/data_files.toml) lists source filenames.
 
@@ -61,9 +61,9 @@ If you have intermediate files from the Korean edition, choose a separate `KRP_A
 | `08_results.sh` | `krpersona.report` | `validation/`, `census/` and sample statistics | `results/` and `docs/tables/` in the repository | 9 |
 | `09_bundle.sh` | `krpersona.report.bundle` | Full-data models, masks, synthetic census base and aggregates | Checks storage formats and updates `bundle/` in a separate run | 7.9 |
 
-Four samples serve different purposes. The validation sample `val_on` contains 20,000 profiles generated after setting aside 20% of each dataset, synthesizing the population and fitting the models on the remaining 80% (`KR_HOLDOUT=1`). It is compared with the held-out 20%. The same procedure with value-to-KGSS-attitude links disabled (`KR_NO_VLINKS=1`) produces `val_novl`. The full-data models produce `out_on` with 20,000 profiles and `out_off` with 5,000 Korean-only profiles.
+For the validation sample `val_on` (20,000 profiles), the pipeline sets aside 20% of each dataset, then synthesizes the population and fits the models on the remaining 80% (`KR_HOLDOUT=1`). It compares the profiles with the held-out 20%. Disabling the links between values and KGSS attitudes (`KR_NO_VLINKS=1`) produces `val_novl`. The full-data models produce `out_on` with 20,000 profiles and `out_off` with 5,000 Korean-only profiles.
 
-The current validation and final samples suffice for the sample comparisons. If additional comparison samples are available in `artifacts_dir/samples/history/`, you can include them in the analysis. The distribution excludes these historical samples. The current `scripts/07_validate.sh` passes only the validation and final samples to the rule comparisons and does not scan the history directory. Rule types depend on which columns each rule reads in the first input sample, so classifications can differ slightly from the published results (Section 8.3).
+You can compare the validation and final samples without any earlier runs. To include older samples from `artifacts_dir/samples/history/`, supply them yourself. The repository omits these files, and `scripts/07_validate.sh` passes only the validation and final samples to the rule comparisons. Rule types depend on which columns each rule reads in the first input sample, so classifications can differ slightly from the published results (Section 8.3).
 
 Reproducing the published tables requires the same fitted models, runtime environment and fixed reference sample. Changing `test5` for mask compilation can change both the masks and the resulting profiles (Section 8.5).
 
@@ -90,6 +90,6 @@ See [definition tables](tables/) and [results](../results/) for details.
 - **Korean attributes** use Korean data or rules. They comprise the 221 MatrAIx fields in $`K`$ and the 25 additions.
 - **MatrAIx attributes** in method (5) are the 1,069 fields sampled from the graph.
 - **Custom categories** supply a Korean output when no catalog category fits, such as `Unpaid family worker` for employment status. The graph conditions on the closest MatrAIx category.
-- **Masks** set the probability of specific values to zero under specified conditions during generation.
-- **Consistency rule sets** test the relationships implied by attribute definitions. The rules were developed separately from the generator code and later informed changes to it. The current evaluation therefore has limited independence (Chapter 8).
-- **80% models** use a consistent procedure to hold out 20% from each source. Only validation samples use these models.
+- **Masks** rule out specific values during generation by setting their probabilities to zero when a condition holds.
+- **Consistency rule sets** test whether attributes agree with one another under their definitions. The rules were developed separately from the generator, but later revisions to the generator drew on them. That limits the independence of the evaluation (Chapter 8).
+- **80% models** use the same procedure to set aside 20% of each source. The generator uses these models only for validation samples.

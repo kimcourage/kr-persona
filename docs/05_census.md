@@ -1,8 +1,8 @@
 # 5. Census attributes, CART population synthesis and persona sampling
 
-Classification and regression trees (CART) fitted to the 2020 Population and Housing Census 2% sample generate a synthetic population of households and individuals. This population supplies the base attributes of each persona. We call this process **sequential CART population synthesis**. The original files serve as inputs and separate household and person tables store the outputs.
+Each persona starts with a household and a person drawn from a synthetic population. To build that population, the project fits classification and regression trees (CART) to the 2% sample of the 2020 Population and Housing Census. This process, called sequential CART population synthesis, produces separate household and person tables.
 
-Sequential draws build each synthetic profile without a one-to-one correspondence to any respondent. Individual values and household structures do come from the original records, so combinations may match real records. Section 5.2 describes sampling, Section 5.3 covers disclosure controls and Section 5.5 reports diagnostic results.
+The generator draws a profile one attribute at a time without tying it to a single respondent. Because individual values and household structures come from census records, a combination of values can still match a real record. See Section 5.2 for sampling, Section 5.3 for disclosure controls and Section 5.5 for diagnostic results.
 
 See `krpersona/census/` for synthesis and diagnostics, `Base` in `krpersona/generate/base.py` and `Base4` in `krpersona/generate/generator.py` for sampling. This stage uses no MatrAIx code. The names `synth` and `syn` in files and code and “synthetic” in the relevant tables denote this population.
 
@@ -17,7 +17,7 @@ The public-use census 2% sample for November 1, 2020 includes a person file (926
 
 Nationality combines birth and current nationality (1 Korean at both times, 2 naturalized, 3 foreign at both times, 4 other). For people born in a different municipality, code 5 identifies birth in another province. Code 6 similarly identifies residence in another province five years earlier. Inapplicable fields such as marital status below age 15 remain missing and count as inapplicable. Only for ever-married women do blank birth and deceased child counts become zero.
 
-No rows are dropped here. Children, foreign nationals and people born abroad belong to households and enter synthesis. Eligibility is determined when sampling personas. Unused fields include municipality, enumeration district characteristics, building and housing details and commute duration.
+Synthesis keeps every household member, including children, foreign nationals and people born abroad. The generator checks eligibility later, when it samples personas. It leaves out municipality, enumeration district characteristics, building and housing details and commute duration.
 
 Household weights enter all estimation and observed comparison statistics, including individual statistics. Using person versus household weights produces a total variation distance (TVD) of 1.23 percentage points for sex × five-year age group × province (1.03 points among eligible people). This stage uses person weights only for poststratification in Section 5.6.
 
@@ -46,15 +46,15 @@ For generated row $`s`$ in leaf $`\ell(s)`$, the selection probability for refer
 \Pr(r \mid s) = \frac{hw_r \, \mathbf{1}[\ell(r)=\ell(s)]}{\sum_{r'} hw_{r'} \, \mathbf{1}[\ell(r')=\ell(s)]}, \qquad y_s := y_r
 ```
 
-Numeric variables also receive no smoothing or added noise. A single generator with one seed provides all random draws.
+The sampler draws numeric values without smoothing them or adding noise. All draws use one random number generator with a single seed.
 
 ### Applicability and logical constraints
 
-Variables have eligibility conditions. School status requires some education. Activity limitations start at age 5, commuting at 12, economic activity and marriage at 15. Employment status, industry, occupation, tenure and workplace require employment. Age at first marriage requires marriage history. Births, deceased children and premarital employment apply to ever-married women, career interruption to those employed before marriage and group participation to ages 20 and above. Set the variable to missing for ineligible rows.
+The generator records school status only for people with some education. Activity limitations start at age 5, commuting at 12, economic activity and marriage at 15. Employment status, industry, occupation, tenure and workplace require employment. Age at first marriage requires marriage history. Births, deceased children and premarital employment apply only to women who have ever married. Career interruption applies to those who worked before marriage. Group participation starts at age 20. The generator leaves inapplicable fields missing.
 
 Require at least three unweighted occurrences among applicable training records for each of these combinations. Cross age with marital status, education, age at first marriage, economic activity, tenure, births, residence five years and one year earlier and commuting. Cross school status with (education, age), and occupation and workplace with employment status. Apply the same threshold to (relationship, age difference), (relationship, age) and (relationship, sex, head's sex) for member sex and age gaps. Additional constraints require both head and spouse to report a spouse present when the household includes one, deceased children ≤ births, head age ≥ 14, member age 0–85 and decreasing age order within each relationship.
 
-Redraw violating records from the same leaf up to 30 times. For persistent violations, select without weighting a compliant training record matching the first key variable (for example, age) and use its value. Correct remaining violations only where possible (marital status, deceased children and head age floor). The seed 1 run (`syn_s1` below) retained one marital status, one first-marriage age and five birth violations for heads, and nine each for school status and births among other members. Clip member ages still violating rules after 30 redraws to the feasible range. This affected 160 people in `syn_s1`.
+Redraw violating records from the same leaf up to 30 times. If a violation persists, draw a training record that satisfies the rule and matches the first key variable (for example, age). Give each matching record equal weight and use the value from the selected record. Correct remaining violations only where possible (marital status, deceased children and head age floor). The seed 1 run (`syn_s1` below) retained one marital status, one first-marriage age and five birth violations for heads, and nine each for school status and births among other members. Clip member ages still violating rules after 30 redraws to the feasible range. This affected 160 people in `syn_s1`.
 
 After synthesis, `census/finalize.py` moves any first-marriage age interval whose lower bound exceeds current age to the interval containing current age. One record in `syn_s1` required this correction. The script sets the corresponding diagnostic entry to zero without recomputing the row.
 
@@ -133,7 +133,7 @@ The disclosure risk indicator is the proportion of synthetic rows matching a uni
 | Household signature | 0.38% | 6.94% | −6.56%p |
 | Multi-person household signature | 0.12% | 9.55% | −9.43%p |
 
-Individual matches to unique training combinations exceed chance by 0.17–1.35 percentage points. Negative household signature differences arise because disclosure controls redraw only unique matches to A. They do not independently measure memorization. The test uses the 50% model, distinct from the full base (`syn_s1`) and validation base (`syn_s5_f0.8`). The validation base was not evaluated by `check.py`.
+Individual matches to unique training combinations exceed chance by 0.17–1.35 percentage points. Household signature differences can be negative because the disclosure controls redraw only unique matches to A. This makes the differences unsuitable as an independent measure of memorization. The test uses the 50% model, distinct from the full base (`syn_s1`) and validation base (`syn_s5_f0.8`). The validation base was not evaluated by `check.py`.
 
 ## 5.6 Sampling personas (`Base` and `Base4`)
 

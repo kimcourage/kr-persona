@@ -1,12 +1,14 @@
 # 6. Block models
 
-Survey microdata supply fitted block models for Korean method (3) latent scores and method (4) survey estimates (Section 4.2). Section 6.1 describes shared background variables, penalized multinomial logit and holdouts. Sections 6.2–6.4 cover personality, values and developer status. Sections 6.5–6.9 cover health, labour, income, KGSS and family. Section 6.10 discusses limitations. See `krpersona/blocks/` for estimation and `krpersona/generate/generator.py` for generation. Fits reside in the artifacts directory under `models/`. The repository also distributes full-data fits in `bundle/models/` (Section 7.9).
+Models fitted to Korean survey microdata supply the latent scores in method (3) and the survey estimates in method (4) of Section 4.2. The estimation code in `krpersona/blocks/` writes the fitted models to the artifacts directory. The generator in `krpersona/generate/generator.py` looks for them in the `models/` subdirectory and can use the full-data fits in `bundle/models/` (Section 7.9).
+
+Section 6.1 explains the shared background variables, penalized multinomial logit and holdout procedure. Sections 6.2–6.4 cover personality, values and developer status. For health, labour, income, KGSS and family, see Sections 6.5–6.9. Limitations common to several blocks appear in Section 6.10.
 
 ## 6.1 Shared estimation methods
 
-The labour and income, health, KGSS and family blocks (Sections 6.5–6.9) estimate categorical outcomes using penalized multinomial logits in `fit_attr` in `krpersona/blocks/core.py`, with exceptions described below. See `krpersona/blocks/pml.py` for the estimator. Personality, values and developer status (Sections 6.2–6.4) use separate estimators and share only background coding and holdout procedures.
+Most categorical outcomes in the health, labour, income, KGSS and family blocks (Sections 6.5–6.9) use penalized multinomial logit. The function `fit_attr` in `krpersona/blocks/core.py` calls the estimator in `krpersona/blocks/pml.py`. The individual blocks describe the exceptions. Personality, values and developer status (Sections 6.2–6.4) have their own estimators and share only the background coding and holdout procedures.
 
-`scripts/04_blocks.sh` runs once on all data and once on the 80% training data (holdouts below), in the order personality → values → health → labour and income → KGSS → KGSS English proficiency → family → developer status. Order matters because values use the personality model's $`\boldsymbol\Phi`$, health uses its $`\Phi_{NN}`$ and KGSS uses value parameters.
+`scripts/04_blocks.sh` fits each model twice, once on all data and once on the 80% training sample. Both runs start with personality, then fit values, health, labour and income, KGSS, KGSS English proficiency, family and developer status in that order. The values model needs the personality model's $`\boldsymbol\Phi`$. The health model uses its $`\Phi_{NN}`$ and KGSS uses value parameters.
 
 ### Background variables
 
@@ -184,7 +186,7 @@ Here $`\mu(\mathbf y) = \mathbf B^\top \phi(\mathbf y)`$ and $`R`$ is the correl
 
 ### Estimates
 
-The following $`\mathbf B`$ for the full-data model (`pers_params.json`, n = 4,423) uses the latent scale with intercepts shifted to center each score at zero in the target population.
+The coefficient matrix $`\mathbf B`$ for the full-data model (`pers_params.json`, n = 4,423) is on the latent scale. The intercepts shift each score so its mean in the target population is zero.
 
 | | O | C | E | A | N |
 |---|---|---|---|---|---|
@@ -198,7 +200,7 @@ The following $`\mathbf B`$ for the full-data model (`pers_params.json`, n = 4,4
 
 Standard errors on the latent scale range from 0.034 (female) to 0.076 (70+). Women score higher on agreeableness (+0.37) and neuroticism (+0.15) and lower on openness (−0.34). Older groups show higher conscientiousness and agreeableness and lower openness and neuroticism. Extraversion has the smallest sex and age differences. Sex and age group means explain variance $`V_d`$ of O 0.086, C 0.048, E 0.008, A 0.104 and N 0.041 in the target population.
 
-The following matrix displays within-group covariance $`\boldsymbol\Phi`$ below the diagonal and correlations above it.
+In this matrix, entries below the diagonal give within-group covariance $`\boldsymbol\Phi`$ and those above it give correlations.
 
 | | O | C | E | A | N |
 |---|---|---|---|---|---|
@@ -226,7 +228,7 @@ See `docs/tables/block_a_holdout_pers.csv` for results applying the 80% fit to 9
 
 ### Generating output attributes from latent scores
 
-`Gen4._personality` uses sex and 2020 age from the synthetic census and $`\mathbf B`$ and $`\boldsymbol\Phi`$ from `pers_params{SUF}.json` in the following sequence. One generator supplies random noise for $`\boldsymbol\eta`$, then for three BFI-2 and six IPIP facets per factor in O, C, E, A, N order, then four MBTI draws and one social battery draw.
+`Gen4._personality` takes sex and age in 2020 from the synthetic census. It reads $`\mathbf B`$ and $`\boldsymbol\Phi`$ from `pers_params{SUF}.json`. A single random number generator supplies noise for $`\boldsymbol\eta`$, then for three BFI-2 and six IPIP facets per factor in O, C, E, A, N order, then four MBTI draws and one social battery draw.
 
 1. **Latent scores.** Compute $`\boldsymbol\mu_i = \mathbf B^\top \phi(\mathbf y_i)`$, $`\boldsymbol\eta_i = \boldsymbol\mu_i + L \mathbf n_i`$, $`\mathbf n_i \sim \mathcal N(0, I_5)`$ and $`L L^\top = \boldsymbol\Phi`$ (Cholesky decomposition).
 
@@ -254,7 +256,7 @@ This gives $`\mathrm{corr}(\xi_g, \zeta_b) = \lambda_b \lambda_g + \rho_g \sqrt{
 
 All outputs enter `Gen0._set` to condition the remaining graph. The generator stores $`\boldsymbol\eta`$, $`\boldsymbol\mu`$, factor scores $`\mathbf z`$, continuous facet scores and MBTI latent scores $`m_J, m_F`$ (`self.fz`). The value block uses $`\boldsymbol\eta - \boldsymbol\mu`$ (Section 6.3), health uses $`\eta_N - \mu_N`$ (Section 6.5) and 37 personality derivatives use `self.fz` (Chapter 7). Internal columns `e_O` through `e_N` contain $`\boldsymbol\eta`$.
 
-The following loadings come from the literature. The last column gives $`\mathrm{sd}_d`$ from step 3 and the resulting correlation $`\mathrm{corr}(z_d, \eta_d) = \bar\lambda_d / \mathrm{sd}_d`$ of the BFI-2 domain and latent score.
+The model uses published loadings. The last column gives $`\mathrm{sd}_d`$ from step 3 and the resulting correlation $`\mathrm{corr}(z_d, \eta_d) = \bar\lambda_d / \mathrm{sd}_d`$ of the BFI-2 domain and latent score.
 
 | Factor | BFI-2 facet $`\lambda`$ | IPIP-NEO facet $`\lambda`$ | $`\mathrm{sd}_d`$, $`\mathrm{corr}(z_d, \eta_d)`$ |
 |---|---|---|---|
@@ -340,7 +342,7 @@ Each value score is its item mean $`V_{ij} = \frac{1}{|I_j|} \sum_{m \in I_j} (7
 
 1. **Double centering** (`dcenter`) uses $`\tilde V_{ij} = V_{ij} - \bar V_{i\cdot} - \bar v_j + \frac{1}{10}\sum_{j'} \bar v_{j'}`$, where $`\bar v_j`$ is a weighted mean. It removes overall personal response levels and mean differences across values.
 2. **Angles** (`mds_angles`). Apply classical multidimensional scaling to the unweighted relative-score correlation matrix $`R`$. With $`J = I - \frac{1}{10}\mathbf 1\mathbf 1^\top`$, eigendecompose $`JRJ`$ (corresponding to distance $`d^2 = 2(1 - r)`$). Align the first two axes $`Y = [q_1\sqrt{e_1}, q_2\sqrt{e_2}]`$ to the theoretical circle $`T = [\cos\theta^0_j, \sin\theta^0_j]`$ ($`\theta^0 = 0°, 36°, \dots, 324°`$) using orthogonal Procrustes rotation. Also try reversing the second axis and retain the solution with the larger sum of singular values. Angles are $`\mathrm{atan2}`$ and radii are the lengths of the rotated coordinates.
-3. **Angle comparison** (`heldout_test`, 50 repetitions, seed 1). Randomly halve the respondents. Estimate MDS angles in A. In B regress each person's ten relative scores on $`[1, \cos\theta, \sin\theta]`$ and compare unweighted mean residual sums of squares using theoretical versus MDS angles. Also compute circular standard deviation $`\sqrt{-2\ln\bar R}`$ over the 50 half-sample angles. MDS predicted better in all 50 trials (residual sum of squares 2.592 → 2.474, 49 of 50 in the 80% model, 2.592 → 2.489). The code always uses MDS angles regardless of the comparison.
+3. **Angle comparison** (`heldout_test`, 50 repetitions, seed 1). Split respondents at random into two halves, A and B. Estimate the MDS angles in A. In B, regress each person's ten relative scores on $`[1, \cos\theta, \sin\theta]`$ and compare unweighted mean residual sums of squares using theoretical versus MDS angles. Also compute circular standard deviation $`\sqrt{-2\ln\bar R}`$ over the 50 half-sample angles. MDS angles predicted better in all 50 trials with the full sample (residual sum of squares 2.592 → 2.474) and in 49 of 50 trials with the 80% model (2.592 → 2.489). The code always uses MDS angles regardless of the comparison.
 4. **Vector model** (`fit_vector`). With $`X_{10} = [\mathbf 1, \cos\theta, \sin\theta]`$ (10×3) and $`P = (X_{10}^\top X_{10})^{-1} X_{10}^\top`$, calculate each person's vector $`\hat\nu_i = P_{[1:3]} \tilde V_i`$. Residuals $`\mathbf r_i = (I - H)\tilde V_i`$ ($`H = X_{10}P`$) give value-specific error variances $`\hat\psi^2_j = \frac{\sum_i w_i r_{ij}^2 / \sum_i w_i}{1 - H_{jj}}`$ and vector measurement error covariance $`E = P_{[1:3]}\,\mathrm{diag}(\hat\psi^2)\,P_{[1:3]}^\top`$. Estimate group effects $`\boldsymbol\Gamma`$ by weighted least squares of $`\hat\nu`$ on $`\phi_V`$. Residual covariance $`V_{\mathrm{res}}`$ gives isotropic vector variance $`\sigma^2 = \mathrm{tr}(V_{\mathrm{res}} - E)/2`$ and response-level variance $`\sigma_0^2 = \mathrm{Var}_w(\bar V_{i\cdot} - \phi_V^\top g_0) - \bar\psi^2/10`$. Quantities $`\sigma^2`$, $`\psi^2`$ and $`\sigma_0^2`$ are for reporting. Generation uses step 6's $`S_w`$. Standard errors are $`\sqrt{[(X^\top W X)^{-1}]_{kk}\, V_{\mathrm{res}, cc}}`$.
 5. **Predictors** (`phiV`). Use $`\phi_V(\mathbf y) = \big(1, \mathbf 1[\text{female}], \mathbf 1[1950\text{s birth}], \mathbf 1[1960\text{s birth}], \mathbf 1[1970\text{s birth}], \mathbf 1[1980\text{s birth}], \mathbf 1[1990\text{ or later}], \mathbf 1[\text{college graduate}], \mathbf 1[\text{graduate degree}]\big)`$ with men born in 1949 or earlier with at most high school as the reference. The model uses birth cohorts, unlike the personality model. Census centering (`center`) uses the same target population as personality, including education information, to calculate $`\gamma_0 \leftarrow \gamma_0 - \sum_r \pi_r \boldsymbol\Gamma\phi_V(\mathbf y_r)`$ and $`C_\Gamma = \mathrm{Cov}_\pi(\boldsymbol\Gamma\phi_V)`$.
 6. **Within-group covariance.** Let $`U`$ be a 10×2 matrix with rows $`(\cos\theta_j, \sin\theta_j)`$. Use weighted empirical covariance $`S_w = \mathrm{Cov}_w\big(\tilde V_i - U\boldsymbol\Gamma\phi_V(\mathbf y_i)\big)`$ directly, avoiding the approximation $`\sigma^2 UU^\top + \mathrm{diag}(\psi^2)`$ combining a two-dimensional vector with independent error. The population-wide Korean standard deviation is $`\mathrm{sd}_j = \sqrt{S_{w,jj} + \mathbf u_j^\top C_\Gamma \mathbf u_j}`$.
@@ -350,7 +352,7 @@ Each value score is its item mean $`V_{ij} = \frac{1}{|I_j|} \sum_{m \in I_j} (7
 
 ### Estimates
 
-The following estimates are for the full model (`value_params.json`, n = 1,177). $`\psi^2`$ uses MDS angles.
+These estimates come from the full model (`value_params.json`, n = 1,177). $`\psi^2`$ uses MDS angles.
 
 | Value | Theoretical angle | MDS angle | Radius | Half-sample angle SD (°) | $`\psi^2`$ | $`\bar v_j`$ | $`\alpha_j`$ | $`\mathrm{sd}_j`$ | Share explained by personality |
 |---|---|---|---|---|---|---|---|---|---|
@@ -367,7 +369,7 @@ The following estimates are for the full model (`value_params.json`, n = 1,177).
 
 The personality share is $`\mathrm{diag}(L\boldsymbol\Phi L^\top)/\mathrm{diag}(S_w)`$. Eigenvalues of $`JRJ`$ are 2.102, 1.499, 1.344, 1.033, 0.951, 0.833, 0.818, 0.736, 0.667 and 0. Vector variance is $`\sigma^2 = 0.0529`$ (0.0400 using theoretical angles), mean $`\psi^2`$ is 0.355, the vector share of relative-score variance is $`r_0 = \sigma^2/(\sigma^2 + \bar\psi^2) = 0.130`$ and $`\sigma_0^2 = 0.359`$. With MDS angles the main Korean axis contrasts hedonism, self-direction, stimulation, achievement and power (15°–135°) with benevolence, tradition, conformity, universalism and security (223°–317°). Preliminary review interpreted this as personal versus social focus. Security has a short radius of 0.22 and unstable angle (half-sample SD 68.5°, angle 285.7° in the 80% model).
 
-The following table gives group effects $`\boldsymbol\Gamma`$ after census centering and their standard errors.
+The table reports group effects $`\boldsymbol\Gamma`$ after census centering and their standard errors.
 
 | | $`\nu_1`$ | $`\nu_2`$ | se $`\nu_1`$ | se $`\nu_2`$ |
 |---|---|---|---|---|
@@ -475,11 +477,11 @@ Of 33 attributes covering 2021 without cohort matching, 24 received links in the
 
 ## 6.4 Developer status
 
-`dev_professional_status` is estimated from Korean occupation data. MatrAIx assigns prior probability 0.70 to Former / inactive developer and has no Not a developer category, allowing development skills unrelated to actual occupations. Preliminary review identified this problem. The project estimates status from Korean data and applies separate rules to nondevelopers. See `krpersona/blocks/dev.py` for estimation and `Gen4._dev` for generation. Chapter 7 describes the treatment of roughly 130 developer-only fields for nondevelopers (list in `docs/tables/nondev_attributes.csv`).
+MatrAIx assigns a prior probability of 0.70 to Former / inactive developer and has no category for Not a developer. During preliminary review, this raised a concern that a profile could list development skills unrelated to the person's occupation. The generator therefore estimates `dev_professional_status` from Korean occupation data and applies separate rules to nondevelopers. See `krpersona/blocks/dev.py` for estimation and `Gen4._dev` for generation. Chapter 7 describes the treatment of roughly 130 developer-only fields for nondevelopers (list in `docs/tables/nondev_attributes.csv`).
 
 ### Data
 
-Use the 2025 H1 type B Local Area Labour Force Survey (national, minor groups, 403,875 people, 45 fields). The type B file layout in the same directory serves as codebook. Apply holdout mask `eaps_b` to source rows before selecting employed adults aged 19+ (`경제활동인구상태코드` = 1) with both industry and occupation codes. The fit covers 40,320 in occupational major group 2 (professionals and related workers), or 32,291 for the 80% model. Normalize `시도전국가중값` to mean 1 in the estimation sample.
+Use the 2025 H1 type B Local Area Labour Force Survey (national, minor groups, 403,875 people, 45 fields). Use the type B file layout in the same directory as the codebook. Apply holdout mask `eaps_b` to source rows before selecting employed adults aged 19+ (`경제활동인구상태코드` = 1) with both industry and occupation codes. The full sample includes 40,320 people in occupational major group 2 (professionals and related workers). The 80% model uses 32,291 of them. Normalize `시도전국가중값` to mean 1 in the estimation sample.
 
 Outcomes use three-digit minor groups of the eighth Korean Standard Classification of Occupations (`3자리_8차직업소분류코드`).
 
@@ -540,7 +542,9 @@ MatrAIx priors are Professional developer .035, Learning to code .055, Hobbyist 
 
 ## 6.5 Health
 
-The health block uses KNHANES 2022 to generate six MatrAIx attributes (chronic conditions, self-rated health, smoking, drinking, exercise and stress), depression and anxiety levels (Korean additions `kr_depression_level` and `kr_anxiety_level`) and cognitive-affective and somatic subscales for both instruments (additions `kr_depression_cogaff_level`, `kr_depression_somatic_level`, `kr_anxiety_cogemo_level` and `kr_anxiety_somatic_level`). A rule then determines `health_mental_health`. Estimation uses `krpersona/blocks/health.py`, generation uses `Gen4._health` in `krpersona/generate/generator.py` and models reside in `health_models.pkl` (`health_models_80.pkl` for validation). Disability, vision, hearing and mobility come directly from census limitations (Section 4.3) outside this block.
+The health block uses KNHANES 2022 to generate six MatrAIx attributes (chronic conditions, self-rated health, smoking, drinking, exercise and stress). It also generates depression and anxiety levels (Korean additions `kr_depression_level` and `kr_anxiety_level`) and cognitive-affective and somatic subscales for both instruments (additions `kr_depression_cogaff_level`, `kr_depression_somatic_level`, `kr_anxiety_cogemo_level` and `kr_anxiety_somatic_level`). A rule then determines `health_mental_health`.
+
+The code in `krpersona/blocks/health.py` fits the models. During generation, `Gen4._health` in `krpersona/generate/generator.py` uses the fitted models stored in `health_models.pkl` (`health_models_80.pkl` for validation). Disability, vision, hearing and mobility come directly from the census questions on activity limitations (Section 4.3).
 
 ### Data
 
@@ -797,7 +801,7 @@ The generator excludes Undiagnosed concerns for `health_chronic_condition`. In p
 
 ## 6.6 Labour
 
-The labour block uses the 2025 H1 Local Area Labour Force Survey to assign establishment size (`company_size`) and an unpublished personal monthly wage band for workers. The band serves exclusively to set a household income floor (Section 6.7). See `eaps` and `fit_labor` in `krpersona/blocks/labor_income.py` for estimation, the census mapping in `Gen4.make` and `Gen4._labor` for generation and `labor` in `labor_income_models.pkl` for fitted models.
+The labour block uses the 2025 H1 Local Area Labour Force Survey to assign establishment size (`company_size`) and an unpublished personal monthly wage band for workers. The wage band sets a lower bound on household income and has no other use (Section 6.7). See `eaps` and `fit_labor` in `krpersona/blocks/labor_income.py` for estimation, the census mapping in `Gen4.make` and `Gen4._labor` for generation and `labor` in `labor_income_models.pkl` for fitted models.
 
 ### Employment attributes from the census
 
@@ -855,7 +859,7 @@ Draw wage band $`b`$ for all profiles given the same parents and drawn size. Kee
 
 ## 6.7 Income
 
-The 2025 Survey of Household Finances and Living Conditions supplies household current income. The block derives `demo_household_income` (dollar band), `socioeconomic_band` (rule-based socioeconomic band), health income quartiles and final `demo_housing_status` based on mortgages among homeowners. See `hfcs`, `fit_income` and `ses_cuts_adult` in `krpersona/blocks/labor_income.py` for estimation, `Gen4._income` for generation and the `income` entry of `labor_income_models.pkl` for models.
+The income block uses current household income from the 2025 Survey of Household Finances and Living Conditions. The block derives `demo_household_income` (dollar band), `socioeconomic_band` (rule-based socioeconomic band), health income quartiles and final `demo_housing_status` based on mortgages among homeowners. See `hfcs`, `fit_income` and `ses_cuts_adult` in `krpersona/blocks/labor_income.py` for estimation, `Gen4._income` for generation and the `income` entry of `labor_income_models.pkl` for models.
 
 ### Data
 
@@ -942,7 +946,9 @@ Independent income draws per profile can yield different household incomes for t
 
 ## 6.8 KGSS block
 
-The Korean General Social Survey supplies 73 attributes, the 72 in Section 4.5 (53 MatrAIx attitudes, values, social perceptions and lifestyle attributes and 19 Korean additions) plus English proficiency `english_proficiency`. Section 4.5 and `docs/tables/kgss_block.csv` specify estimation periods, generation years, age handling, internal parents and selection criteria. This section explains fitting and sampling given that structure. See `krpersona/blocks/kgss.py` (`load`, `fit_all`, `generate`, `allowed`, `outputs`), item coding in `krpersona/mapping/kgss_codes.py` and generation in `Gen4._kgss`. The block design loads from `artifacts/mapping/kgss_analysis.pkl` (`block_table`). Model files are `kgss_models.pkl` and validation `kgss_models_80.pkl`.
+The Korean General Social Survey supplies 73 attributes. Of these, 72 appear in Section 4.5, including 53 MatrAIx fields on attitudes, values, social perceptions and lifestyle and 19 Korean additions. The remaining field is `english_proficiency`. Section 4.5 and `docs/tables/kgss_block.csv` specify estimation periods, generation years, age handling, internal parents and selection criteria.
+
+See `krpersona/blocks/kgss.py` (`load`, `fit_all`, `generate`, `allowed`, `outputs`), item coding in `krpersona/mapping/kgss_codes.py` and generation in `Gen4._kgss`. The `block_table` function reads the block design from `artifacts/mapping/kgss_analysis.pkl`. The full model uses `kgss_models.pkl` and the validation model uses `kgss_models_80.pkl`.
 
 ### Data and coding
 
@@ -1020,7 +1026,9 @@ Here $`G_m`$ gives weighted cumulative proportions for four KNHANES health categ
 
 **Depression.** KGSS administered CES-D in 2023 and 2025. Of 11 items, only 2023 included 9–11 (energy, anxiety and calm). Reverse four positive items, 4 happiness, 6 enjoyment, 9 energy and 11 calm, with $`5 - x`$ and average at least ten valid responses. Respondents in 2025 have at most eight, leaving `xd` observed essentially only in 2023. Transform scores within year to weighted normal scores $`z_i = \Phi^{-1}\big((C_i - w_i/2)/\sum w\big)`$ (tie noise $`10^{-6}`$) and apply generator thresholds $`(-0.84, -0.25, 0.25, 0.84)`$. This assumes KGSS CES-D normal scores and generated $`\xi_D`$ are comparable as quantiles among Korean adults.
 
-**Year and depression missingness for `health_insurance_status`.** Estimate with 2021, 2023 and 2025 and generate for 2021. Everyone in 2021 and 2025 lacks `xd`. Only 2023 observes `xd`, making the missing indicator equivalent to “outside 2023” and completely confounded with year. Observations identify only (2021, missing), (2025, missing) and (2023, observed `xd`). For generation (2021, observed `xd`), the penalty determines how effects split between year and missingness. In the stored fit, log odds versus Comprehensive for Uninsured rise +1.15 in 2023 and +1.48 in 2025 relative to 2021. Missing `xd` versus quintile 1 gives Uninsured −0.38, Minimal −0.23 and Basic +0.43. Relative to fits for 2021 respondents, generated log odds therefore increase +0.26 to +0.58 for Uninsured and +0.13 to +0.77 for Minimal across `xd` levels. Final `out_on` shares are Comprehensive 67.3%, Basic 24.8%, Minimal 2.1% and Uninsured 5.8%, versus weighted KGSS 2021 at 69.8%, 26.1%, 1.2% and 2.9% (TVD 3.71 percentage points). Possible corrections, still unimplemented, include removing `xd` from the 2021 design rows or using the 2023 year level in generation.
+**Year and depression missingness for `health_insurance_status`.** The insurance model uses responses from 2021, 2023 and 2025. The generator sets the year to 2021 for this attribute. The 2021 and 2025 data contain no observations of `xd`. Only the 2023 data include `xd`, so the missingness indicator means “outside 2023” and is completely confounded with year. Observations identify only (2021, missing), (2025, missing) and (2023, observed `xd`). For generation (2021, observed `xd`), the penalty determines how effects split between year and missingness. In the stored fit, the log odds of Uninsured relative to Comprehensive rise by +1.15 in 2023 and +1.48 in 2025 relative to 2021. Missing `xd` versus quintile 1 gives Uninsured −0.38, Minimal −0.23 and Basic +0.43. Compared with the fitted log odds for 2021 respondents, the generated log odds are higher by +0.26 to +0.58 for Uninsured and +0.13 to +0.77 for Minimal across `xd` levels.
+
+Final `out_on` shares are Comprehensive 67.3%, Basic 24.8%, Minimal 2.1% and Uninsured 5.8%, versus weighted KGSS 2021 at 69.8%, 26.1%, 1.2% and 2.9% (TVD 3.71 percentage points). Possible corrections, still unimplemented, include removing `xd` from the 2021 design rows or using the 2023 year level in generation.
 
 **Party membership and political participation.** No identical KGSS question matches census participation in political organizations (age 20+). Estimate a separate effect using KGSS 2004 and 2014 GRPPARTY. Fit `demo_political_engagement` on `sex`, `ag7`, `edu5` and active membership (GRPPARTY 1 “member, actively involved” → 1, 2–4 → 0), without interactions or year effects. Save the difference in main effects $`\mathbf o = \boldsymbol\beta^{(\mathrm{party})}(1) - \boldsymbol\beta^{(\mathrm{party})}(0)`$ as a fixed offset. Among 2,587 respondents weighted membership is 0.76%. $`\mathbf o`$ = (1.311, −0.723, −0.072, −0.516) for Activist, Engaged voter, Occasional voter and Disengaged (relative to Activist, −2.03, −1.38 and −1.83). The 80% fit uses 2,060 people and gives (1.185, −0.729, −0.009, −0.447). Apply $`\log P + \mathbf o`$ for census participants at generation.
 
@@ -1124,7 +1132,7 @@ Load `kgss_models.pkl` for full-data generation or `kgss_models_80.pkl` for vali
 
 ## 6.9 Family
 
-The family block generates a list of the ages of each persona's children. Rules derive `demo_children_count`, `demo_parental_status`, `lifex_parenting_journey` and `life_stage` from this list (rule-based attributes in Section 4.2). The household roster of the census-based synthetic population provides information on resident children (Section 5.6). Census fertility records and the Korean Longitudinal Study of Aging (KLoSA) determine the nonresident children. The estimation code is in `krpersona/blocks/family.py`, the generation code in `Gen4._children` and the model file in `family_models.pkl` (`family_models_80.pkl` for validation). This block runs before the labor, income, personality, values, health and KGSS blocks.
+The family block generates a list of the ages of each persona's children. Rules derive `demo_children_count`, `demo_parental_status`, `lifex_parenting_journey` and `life_stage` from this list (rule-based attributes in Section 4.2). The synthetic census household roster identifies children who live with the persona (Section 5.6). For children living elsewhere, the generator uses census fertility records and the Korean Longitudinal Study of Aging (KLoSA). The estimation code is in `krpersona/blocks/family.py`, the generation code in `Gen4._children` and the model file in `family_models.pkl` (`family_models_80.pkl` for validation). This block runs before the labour, income, personality, values, health and KGSS blocks.
 
 ### Data
 
@@ -1198,7 +1206,7 @@ Census fertility records take precedence at all ages. The two sources agree with
 
 ## 6.10 Limitations across block models
 
-This section collects limitations that affect multiple blocks. Chapter 10 gives the full list.
+The limitations below affect several blocks. Chapter 10 also covers limitations specific to individual models.
 
 - Data years differ. The personas' demographic composition is from 2020, income from 2024, labor from the first half of 2025, health from 2022, KLoSA from 2024 (aligned by birth cohort with a four-year shift), personality from 2009–2012, values from 2021 and English proficiency from 2018. We do not adjust income or wages for inflation. We assume a fixed exchange rate of KRW 1,300 per US dollar.
 - Survey samples have age restrictions only, with no restrictions on nationality or place of birth (only the census base population is restricted to native-born Korean nationals).

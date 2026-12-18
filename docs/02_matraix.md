@@ -1,12 +1,12 @@
 # 2. Relationship to MatrAIx
 
-kr-persona combines values generated from Korean data with the MatrAIx attribute system and probabilistic graph. This chapter describes the upstream structure, problems observed in the Korean adult sample and the scope of changes in kr-persona.
+kr-persona uses Korean data to assign values to some attributes in the MatrAIx probabilistic graph. To see which attributes need local estimates, first consider how MatrAIx represents adults in Korea and what happens when the original sampler generates their profiles.
 
 ## 2.1 MatrAIx
 
 [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B) provides evaluation infrastructure for creating personas as LLM agents and having them perform tasks in four environments, namely surveys, chatbots, the web and apps. A persona consists of categorical attributes. MatrAIx produces them through graph synthesis and records grounded in human data. This repository uses attribute definitions (`persona/schema/`), the synthesis graph and sampler (`persona/synthesis/`), the public data format (`persona/post_process/unified_dataset/`) and the renderer (`src/matraix/persona_dimension_catalog.py` and `environment/agents/matraix/agents/persona/templating.py`). It does not use the tasks or execution environments.
 
-The reference version is commit `3633d8dab149a9482a71b024418a49ae828cc941` (2026-09-09), with graph version `v4.4_developer_extension`. MatrAIx is a separate dependency. Check out that commit and point `matraix_dir` in `config/paths.toml` or the environment variable `KRP_MATRAIX` to the checkout.
+The reference version is commit `3633d8dab149a9482a71b024418a49ae828cc941` (2026-09-09), with graph version `v4.4_developer_extension`. Check out MatrAIx separately at that commit. Point either `matraix_dir` in `config/paths.toml` or the environment variable `KRP_MATRAIX` to the checkout.
 
 ### Attributes and categories
 
@@ -26,7 +26,7 @@ Of the 1,290 attributes, 1,126 have a `defaultValue`, such as Average for person
 
 ### Graph
 
-The graph occupies a single 24.8 MB file, `persona/synthesis/graph/full_dag.json`. All counts here come directly from its arrays. Some counts in `metadata` disagree with the arrays. For example, `conditional_mask_count` reports 267 while the array contains 524 masks.
+The graph fits in one 24.8 MB file, `persona/synthesis/graph/full_dag.json`. Counts in this chapter come from the arrays themselves because some entries in `metadata` disagree with them. For example, `conditional_mask_count` reports 267 masks, but the array contains 524.
 
 | Component | Count | Contents |
 |---|---|---|
@@ -96,7 +96,7 @@ The upstream `CITATION.cff` lists all authors.
 
 ### Comparison sample and checks
 
-The comparison uses profiles regenerated with the official graph and sampler in place of the public Persona 1M file. See `krpersona/baseline/` for the code, `artifacts/baseline/` for results under the artifacts directory and `scripts/01_baseline.sh` for the execution sequence.
+The comparison sample was regenerated with the official graph and sampler. The public Persona 1M file was not used. The code lives in `krpersona/baseline/`, and the results go to `artifacts/baseline/` under the artifacts directory. See `scripts/01_baseline.sh` for the order of the steps.
 
 1. `baseline/gen.py` draws 1 million profiles in ten batches of 100,000 without fixed values using `PersonaForwardSampler(DEFAULT_GRAPH_PATH, SamplingConfig(seed=20261014))`. Applying all 22 MatrAIx `contradictions.json` rules in the same way (discard rows matching both conditions and target values) excludes 44 and retains 999,956. Of these, 52,864 (5.29%) with `cult_south_korea = Native` form the Korean Native group. A uniform sample without replacement of 5,000 per batch (seed 7) gives a general comparison group of 50,000. The files are `codes.npz`, `meta.json` and `gen_stats.json`. The general group includes 2,578 Korean Native profiles.
 2. `baseline/analyze.py` computes 41 indicators of plausibility as Korean profiles and internal consistency of personality and values, plus distributions for 14 key attributes (`results.json`).
@@ -146,7 +146,7 @@ At least one hard rule fails for 76.3% of Korean Native profiles (78.2% of adult
 
 ### Public release coverage
 
-We did not inspect the actual public Persona 1M file. These results describe a sample regenerated from the official graph and sampler. They do not evaluate the human-grounded records in the public file.
+We did not inspect the public Persona 1M file. The results apply only to profiles regenerated with the official graph and sampler. We did not evaluate the human-grounded records in that file.
 
 ### Denominators and comparisons
 
@@ -154,7 +154,7 @@ The stored results show 96.45% of those on a graduate-degree pathway have less t
 
 ## 2.3 Components used unchanged
 
-The following MatrAIx content and code remain unchanged. Files load from the user's checkout. The exception to this external storage arrangement is `dimensions_kr.json` in Section 2.4.
+kr-persona reads the unchanged MatrAIx components listed below from your checkout. The exception is `dimensions_kr.json`, which ships with kr-persona (Section 2.4).
 
 | Component | MatrAIx file | Use in kr-persona | How it is used |
 |---|---|---|---|
@@ -203,7 +203,7 @@ With empty $`K`$, `KRSampler` produces the same distribution as the upstream sam
 
 The 411 masks targeting nodes outside $`K`$ operate unchanged during generation. Of the 105 masks targeting the base generator's 151 Korean attributes, `matraix/classify_masks.py` classified 103 with forbidden values. Using 60,000 base-generator profiles (seed 11, census base `syn_s1`), any violation by Korean values marked a conflict. This removed 19 masks (8 census and 11 rule-based). The 84 never violated (27 census, 46 rule-based and 11 survey-estimated) moved to post-generation rejection checks. See `artifacts/masks/mask_class.pkl` and `docs/tables/matraix_masks.csv`. The `rules` function in `matraix/own_masks.py` applies those 84 and fixed rules to complete profiles. Any violation triggers rejection and regeneration (Chapter 7).
 
-Two limitations apply. First, the base generator provisionally drew survey attributes from MatrAIx probabilities, so the 11 corresponding decisions used upstream values instead of the final Korean estimates. Second, eight masks targeting current $`K`$ nodes were outside preliminary classification (four for `lang_english`, three for `dev_professional_status` and one for `english_proficiency`). Their targets are fixed by Korean models, so these masks apply neither during nor after generation. The 19 discarded masks still multiply with other upstream masks when `draw_korean` samples within an allowed set.
+The base generator initially drew survey attributes from MatrAIx probabilities. As a result, the 11 decisions for those attributes used upstream values before the final Korean estimates were available. Eight masks targeting current $`K`$ nodes were outside preliminary classification (four for `lang_english`, three for `dev_professional_status` and one for `english_proficiency`). Their targets are fixed by Korean models, so these masks apply neither during nor after generation. The 19 discarded masks still multiply with other upstream masks when `draw_korean` samples within an allowed set.
 
 ### Output categories
 
@@ -259,7 +259,7 @@ MatrAIx `AttributeCodec` produces `personas_matraix.parquet`. The `source` is `k
 
 MatrAIx uses the MIT license (`LICENSE`, “Copyright (c) 2026 MatrAIx”). This project also uses MIT (“Copyright (c) 2026 kr-persona contributors”). Copies or substantial portions of the software must include the copyright and permission notices.
 
-The following files contain upstream material. `krpersona/render/dimensions_kr.json` adapts `persona/schema/dimensions.json`, including attribute definitions, `reference_sources` and `personaYamlProbeFields`. `krpersona/render/templating.patch` contains a few lines of upstream `templating.py`. The graph, original sampler, codec and prompt template load from the separate checkout. Attribute inventories for rule definition (`krpersona/rules/catalogs/*.json`) and `docs/tables/attributes.csv` also use upstream labels, descriptions and values. Distributions must include the MatrAIx copyright and permission notices reproduced in `NOTICE.md`. The copy preserves `reference_sources` from `dimensions.json`, including terms for external scales and datasets (for example, HEXACO-PI-R as a research reference). Some graph CPTs use external microdata for calibration (ACS PUMS 2024, World Values Survey Wave 7, Stack Overflow 2025). Consult MatrAIx for their terms.
+`krpersona/render/dimensions_kr.json` adapts `persona/schema/dimensions.json`, including attribute definitions, `reference_sources` and `personaYamlProbeFields`. `krpersona/render/templating.patch` contains a few lines of upstream `templating.py`. The graph, original sampler, codec and prompt template load from the separate checkout. Attribute inventories for rule definition (`krpersona/rules/catalogs/*.json`) and `docs/tables/attributes.csv` also use upstream labels, descriptions and values. Distributions must include the MatrAIx copyright and permission notices reproduced in `NOTICE.md`. The copy preserves `reference_sources` from `dimensions.json`, including terms for external scales and datasets (for example, HEXACO-PI-R as a research reference). Some graph CPTs use external microdata for calibration (ACS PUMS 2024, World Values Survey Wave 7, Stack Overflow 2025). Consult MatrAIx for their terms.
 
 The `bundle/` directory contains generation models estimated from Korean data and the CART-based synthetic population. Source microdata remain external. Chapter 3 explains access for re-estimation and validation.
 

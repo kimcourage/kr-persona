@@ -1,10 +1,10 @@
 # 7. Generation
 
-This chapter traces a persona from a census record to the output file. The code is in `krpersona/generate/` (the `Gen4` generator, exclusion rules, resampling and run scripts) and `krpersona/matraix/` (the MatrAIx graph sampler `KRSampler`, classification of MatrAIx exclusion rules and rejection checks). Chapter 6 covers survey block estimation, Chapter 8 the consistency rule sets and compilation of rules into masks, and Chapter 9 validation.
+A persona starts with a record from the synthetic census. The `krpersona/generate/` package contains the `Gen4` generator, exclusion rules, resampling code and run scripts. The MatrAIx graph sampler `KRSampler` is in `krpersona/matraix/` along with the code that classifies MatrAIx exclusion rules and checks profiles for rejection. See Chapter 6 for survey model estimation, Chapter 8 for consistency rules and their compilation into masks, and Chapter 9 for validation.
 
 ## 7.1 Generation order
 
-Generator `Gen4` (`krpersona/generate/generator.py`) inherits from base generator `Gen0` (`krpersona/generate/base.py`). `Gen0` generates Korean attributes using census values, rules and provisional personality parameters. It fills 61 survey block attributes and the mental health and income class attributes with MatrAIx probabilities. Preclassification of MatrAIx exclusion rules uses the base generator directly (Section 7.7). `Gen4` generates the actual personas. It reuses the census base population (`Base`, Section 5.6), value recording functions `_set` and `_alloc`, and base exclusion rules `_extra_masks`, applying each survey model in `make`. No provisional values remain in the final output (`PH = []`).
+Generator `Gen4` (`krpersona/generate/generator.py`) inherits from base generator `Gen0` (`krpersona/generate/base.py`). `Gen0` generates Korean attributes using census values, rules and provisional personality parameters. It fills 61 survey block attributes and the mental health and income class attributes with MatrAIx probabilities. The preliminary classification of MatrAIx exclusion rules uses the base generator directly (Section 7.7). For the final profiles, `Gen4` replaces the provisional values with model estimates. It reuses the census base population (`Base`, Section 5.6), value recording functions `_set` and `_alloc`, and base exclusion rules `_extra_masks`, applying each survey model in `make`. No provisional values remain in the final output (`PH = []`).
 
 ### Set $`K`$ of Korean attributes
 
@@ -28,7 +28,7 @@ Of the 221 attributes, 75 use within-set draws (10 census attributes, 3 rule-bas
 
 ### Sequence
 
-`Gen4.make(n)` generates a batch of $`n`$ people in the following order. All steps use vectorized operations on the entire batch.
+`Gen4.make(n)` generates $`n`$ people at a time. Each step below operates on the entire batch using vectorized calculations.
 
 | Step | Function | Values generated | Details |
 |---|---|---|---|
@@ -93,7 +93,7 @@ All Korean attributes precede the MatrAIx nodes. The 6,999 MatrAIx edges fall in
 
 The 373 reversed edges originate at 89 nodes. There are 225 from 79 output attributes and 148 from 10 latent nodes. Among latent nodes, `phase3_psychometric_profile_component` (68) and `phase3_values_worldview_profile_component` (51) account for most. The targets are 159 Korean attributes. The most frequent are `pref_stability_vs_change` with 23, `values_priority`, `health_stress_level` and `trait_resilience` with 17 each, and `pref_novelty_vs_familiarity`, `health_mental_health` and `risk_tolerance` with 16 each.
 
-For a non-Korean node $`b`$ the equation is as follows. The last sum represents reversed edges.
+In the equation below for a non-Korean node $`b`$, the last sum accounts for reversed edges.
 
 ```math
 \log\tilde q_b(v)=\log P^0_b(v)+\gamma^{\mathrm{KR}}_b\Big[\sum_{c\in C_b}w_c\,\ell_c(v\mid\cdot)+\sum_{e:\,s\to b,\ s\notin R_b}w_e\,\ell_e(v\mid x_s)+\sum_{e:\,b\to a,\ a\in K}w_e\big(\log P_e(x_a\mid v)-\log P^0_a(x_a)\big)\Big]
@@ -180,7 +180,7 @@ If exclusion rules eliminate all values in the allowed set, the set constraint t
 
 ## 7.3 Detailed rules for rule-based and census attributes
 
-This section covers details absent from Chapter 4. `docs/tables/category_mapping.csv` gives the mapping from census values to MatrAIx categories and sets with multiple elements (denoted `{A, B}`). Where they differ, `make` in `generator.py` takes precedence. Below, age means completed years in the census (85 denotes 85+) and birth year is $`b = 2020 - \text{age}`$.
+Chapter 4 summarises the mappings. For each census value, `docs/tables/category_mapping.csv` lists the corresponding MatrAIx category or set of categories (denoted `{A, B}`). If the table and code disagree, follow `make` in `generator.py`. Below, age means completed years in the census (85 denotes 85+) and birth year is $`b = 2020 - \text{age}`$.
 
 ### Generation and formative decade
 
@@ -360,7 +360,7 @@ Direct assignment of `lang_english` by `_set` bypasses the five rules aligning t
 
 ### Exclusions restricting other languages
 
-The following rules apply to 48 foreign languages (`lang_*` excluding `lang_korean` and `lang_english`) and language-related MatrAIx attributes. In MatrAIx topological order, `multilingualism` comes first (23rd, no parents), followed by `lifex_languages_lifetime` (69th), foreign languages (237th–377th) and `demo_home_language` (379th).
+The generator applies these rules to 48 foreign languages (`lang_*` excluding `lang_korean` and `lang_english`) and language-related MatrAIx attributes. In MatrAIx topological order, `multilingualism` comes first (23rd, no parents), followed by `lifex_languages_lifetime` (69th), foreign languages (237th–377th) and `demo_home_language` (379th).
 
 | Source | Condition → exclusion |
 |---|---|
@@ -416,7 +416,7 @@ Nondeveloper masks are row-specific and multiply after fixed rules. If an earlie
 
 ## 7.7 Exclusion rules (masks)
 
-Seven types of exclusion rules multiply probabilities by zero during generation. Section 7.2 describes their order and rollback. Chapter 8 explains how rule sets yield exclusions. This section describes how the generator loads and applies them.
+During generation, seven types of exclusion rules set the probability of a disallowed value to zero. Section 7.2 explains the order of the checks and when the sampler rolls them back. Chapter 8 explains how the rule sets produce these exclusions.
 
 | Type | Count | Code | Form |
 |---|---|---|---|
@@ -439,7 +439,7 @@ We classify these rules for retention by pilot results without individual review
 - Of the 84 retained rules, 39 condition exclusively on ages under 18 (Under 5, 5-12, 13-17), so they cannot trigger in a population aged 19+.
 - Eight rules now targeting $`K`$ but omitted from preclassification (four `lang_english`, three `dev_professional_status`, one `english_proficiency`) remain unclassified and absent from contradiction checks.
 
-Classification affects only rejection checks. During generation rules operate as follows regardless of retention.
+Classification determines which rules to check at rejection time. Retaining or discarding a rule does not change how it operates during generation.
 
 | Operation during generation | Retained | Discarded | Unclassified | Total |
 |---|---|---|---|---|
@@ -479,7 +479,7 @@ Sections 7.5 and 7.6 cover language and nondeveloper masks. Compiled masks are e
 
 ## 7.8 Rejection, resampling and calibration
 
-`generate/run.py` uses two pilot runs to set δ and cell-specific acceptance rates. It then generates batches and keeps only people passing rejection checks. Resampling for fixed rule violations occurs inside `make` before rejection checks.
+`generate/run.py` makes two pilot runs to set δ and estimate the acceptance rate in each cell. It then generates profiles in batches. Within each batch, `make` resamples values that violate fixed rules before the rejection checks decide which profiles to keep.
 
 ### Dominant trait threshold δ
 
@@ -503,7 +503,7 @@ Cells absent from the pilot use overall acceptance $`\bar{ok}`$. Base population
 
 ### Rejection checks
 
-`rules(G, kept_masks)` in `matraix/own_masks.py` evaluates the following rules for each person. Any violation excludes that person.
+`rules(G, kept_masks)` in `matraix/own_masks.py` checks each profile against the rules below. A single violation excludes the profile.
 
 | Rule | Violation condition |
 |---|---|
@@ -555,7 +555,7 @@ For people violating hard rules in contradiction sets 1–3 (`krpersona/rules/se
 
 ## 7.9 Output
 
-Run standard generation with `python -m krpersona.generate.run <count> <seed> <on|off> <output_name>`. The optional fifth argument sets the pilot size (default 50,000). `on` outputs 1,315 attributes and `off` outputs 246 Korean attributes. Both add identifier `persona_id`.
+To generate a sample, run `python -m krpersona.generate.run <count> <seed> <on|off> <output_name>`. The optional fifth argument sets the pilot size (default 50,000). `on` outputs 1,315 attributes and `off` outputs 246 Korean attributes. Both modes include the identifier `persona_id`.
 
 Generation reads inputs from the artifacts directory first and loads missing files from `bundle/`. Census poststratification targets, mother–child gaps and social participation rates use `census/aggregates.pkl`, so standard generation requires no raw data. The default output directory is `artifacts/samples/<output_name>/` in the repository. The README covers installation and inspection of results.
 
@@ -639,7 +639,7 @@ Timings were measured on a two-core machine and may vary with concurrent workloa
 
 ### Values omitted by the MatrAIx renderer
 
-MatrAIx uses `collect_dimension_items` in `src/matraix/persona_dimension_catalog.py` to convert persona attributes to an agent prompt profile. This function omits the following values.
+The MatrAIx renderer calls `collect_dimension_items` in `src/matraix/persona_dimension_catalog.py` to turn persona attributes into a profile for an agent prompt. The function leaves out the values listed below.
 
 1. Attributes with an external data prefix in their ID or a classification beginning with External (none of the 1,290).
 2. Nulls and values whose trimmed lowercase string belongs to `_NULLISH` = {"", none, n/a, na, null, undefined, none notable, not applicable, prefer not to say, no coding activity, not a developer, no interest, unknown}.
@@ -649,7 +649,7 @@ Environment variable `MATRAIX_PERSONA_PROFILE_MAX_CHARS` can also cap length (un
 
 ### Korean renderer `krpersona/render/render.py`
 
-The Korean renderer uses the MatrAIx renderer's function name and arguments (`load_dimension_catalog`, `collect_dimension_items`, `build_dimension_narrative`, `build_template_context_extras`, `overlay_labels_from_persona_path`) and output format (“### Section title” followed by “- Name: value” lines). The table lists the differences documented in the module.
+The Korean renderer keeps the MatrAIx function names and arguments (`load_dimension_catalog`, `collect_dimension_items`, `build_dimension_narrative`, `build_template_context_extras`, `overlay_labels_from_persona_path`) and the original output format (“### Section title” followed by “- Name: value” lines). The table shows where the two renderers differ.
 
 | Item | MatrAIx | Korean renderer |
 |---|---|---|
@@ -706,4 +706,4 @@ git -C /path/to/MatrAIx-Persona-8B apply "$PWD/krpersona/render/templating.patch
 - Even switch-off runs set δ and cell acceptance using pilots with the MatrAIx portion, then omit rules requiring MatrAIx attributes from actual rejection checks.
 - `personas_matraix.parquet` omits new Korean attributes, uses code zero for overridden cells and includes only part of the MatrAIx codec schema. `ATTRIBUTE_COUNT = 1290` ties it to this graph version.
 - Category lists in `dimensions_kr.json` omit custom Korean categories. Renderer `LEVEL_GUIDE` proportions assume a standard normal distribution.
-- `tests/test_sampler.py` checks agreement with the MatrAIx sampler in the absence of Korean attributes. It does not establish equivalence of the full generation process combining Korean attributes and block models.
+- `tests/test_sampler.py` compares the samplers with all Korean attributes removed. Agreement in that test does not establish equivalence once the generator combines Korean attributes with the block models.

@@ -2,7 +2,7 @@
 
 ## MatrAIx
 
-This project uses [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B) at commit `3633d8d`. It loads the graph (`persona/synthesis/graph/full_dag.json`), attribute definitions (`dimensions.json`), sampler and templates from the upstream checkout. This repository includes the following adaptations.
+kr-persona uses [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B) at commit `3633d8d`. It loads the graph (`persona/synthesis/graph/full_dag.json`), attribute definitions (`dimensions.json`), sampler and templates from the upstream checkout. The files below adapt that material for kr-persona.
 
 - `krpersona/render/dimensions_kr.json` copies the upstream dimensions, changes one label and adds 25 attributes.
 - `krpersona/render/templating.patch` changes one import in the upstream `templating.py` module.

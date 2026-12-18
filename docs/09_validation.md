@@ -1,6 +1,8 @@
 # 9. Validation
 
-Five metrics (①–⑤) assess distributional agreement with held-out real data, contradiction rules, official statistics and rendering. Code is in `krpersona/validate/` and runs via `scripts/07_validate.sh`. Results are in `artifacts/validation/` (pickles) under the artifacts directory and in `results/validation_results.xlsx` and `results/csv/` in this repository (produced by `krpersona/report/results.py`, `scripts/08_results.sh`). All figures use validation and final samples from the current model incorporating preliminary review. Each table distinguishes comparators and sample conditions.
+Five metrics (①–⑤) compare the generated profiles with held-out observations and official statistics, check for contradictions and measure what the renderer leaves out. The tables identify the samples and comparison groups. All figures use the validation and final samples from the model revised after preliminary review.
+
+The validation code in `krpersona/validate/` runs through `scripts/07_validate.sh` and writes pickle files to `artifacts/validation/`. The published tables are in `results/validation_results.xlsx` and `results/csv/`. The reporting code in `krpersona/report/results.py` rebuilds these tables from saved results when you run `scripts/08_results.sh`.
 
 | Metric | Assessment | Generated data | Comparator | Result file |
 |---|---|---|---|---|
@@ -14,7 +16,9 @@ Five metrics (①–⑤) assess distributional agreement with held-out real data
 
 ### Held-out data
 
-We hold out 20% of each raw source, generate a synthetic population and refit models on the remaining 80%, generate the validation sample and compare it with the held-out 20%. Sections 3.11 and 6.1 describe splitting. For surveys, `holdout_mask(name, n, frac=0.2)` in `krpersona/blocks/core.py` uses the first eight hexadecimal digits of the MD5 of the source name as seed and selects rows with $`U_i<0.2`$ from all raw rows before any filtering. Names are `knhanes`, `eaps` (type A), `eaps_b` (type B), `hfcs`, `kgss` (all years, shared across personality, values and KGSS blocks) and `klosa`. The census splits by household. `H.hid.sample(frac=0.8, random_state=5)` identifies training households. Validation uses 154,320 native-born Korean nationals aged 19+ from the remaining 83,719 households.
+We set aside 20% of each source before fitting. We use the remaining 80% to synthesise the population and refit the models, then compare the generated validation sample with the held-out 20%. Sections 3.11 and 6.1 describe the split. For surveys, `holdout_mask(name, n, frac=0.2)` in `krpersona/blocks/core.py` uses the first eight hexadecimal digits of the MD5 of the source name as seed and selects rows with $`U_i<0.2`$ from all raw rows before any filtering. Names are `knhanes`, `eaps` (type A), `eaps_b` (type B), `hfcs`, `kgss` (all years, shared across personality, values and KGSS blocks) and `klosa`.
+
+For the census, we split the sample by household. `H.hid.sample(frac=0.8, random_state=5)` identifies training households. Validation uses 154,320 native-born Korean nationals aged 19+ from the remaining 83,719 households.
 
 `KR_HOLDOUT=1` uses census base population `syn_s5_f0.8` from 80% of households (Section 5.4), the mother–child gap distribution from those households and files (`*_80`) refitted on 80% for personality, values, health (depression and anxiety measurement and structural models and the block model), labor, income, KGSS (73 attributes including English), the values → attitudes link, family and developer status. Penalty cross-validation also stays within the 80%. Validation retains several quantities determined on 100% of raw data. These include poststratification targets (sex × five-year age × province), the population composition used to center personality and value scores, census social participation rates, KGSS block structure (Section 4.5) and classification of MatrAIx masks (Section 3.11). Thus the held-out 20% contributes to these quantities. Contradiction sets and rule-derived masks use no real data directly (mask reference sample `test5` also comes from the 80% models).
 
@@ -42,7 +46,7 @@ We measure the same metrics for MatrAIx. Of one million people generated with th
 
 Among demographic eligibility restrictions, survey holdouts use age alone. Only the census restricts to native-born Korean nationals.
 
-The following attributes and categories apply to census comparisons.
+The census comparison uses the attributes and categories in this table.
 
 | Attribute | Comparison categories and census definitions |
 |---|---|
@@ -61,7 +65,7 @@ The following attributes and categories apply to census comparisons.
 
 Disability type differs from the generator. The generator (`generate/generator.py`) classifies speech-only impairment as Physical (Section 4.3), while validation assigns Sensory. Real and synthetic people with the same speech-only impairment therefore enter different categories, increasing distance for combinations containing disability type.
 
-Other sources use the following comparison categories. See the relevant blocks in Chapter 6 for code meanings.
+The other surveys group responses differently. Chapter 6 explains the codes for each block.
 
 - KNHANES (13) covers sex, seven age bands (pool 75+), four marital groups, three education groups ({No formal, Primary}, {Secondary, Some college}, Associate's or higher, from survey levels elementary or below, middle, high school and college or higher), chronic disease (number of five diagnoses, None, Managed, Multiple), self-rated health (Excellent, Good, Fair, Poor, pooling poor and very poor), smoking, drinking, exercise (pool Rarely and Never), stress (pool Low and None), `kr_depression_level` (PHQ-9 total cutoffs 5, 10, 15, 20), `kr_anxiety_level` (GAD-7 total cutoffs 5, 10, 15) and `health_mental_health` (PHQ-9 ≥ 20 or GAD-7 ≥ 15 gives In crisis, either ≥ 10 Struggling, either ≥ 5 Stable, otherwise very good or good self-rated health Thriving, all others Stable. Requires all items).
 - Local Area Labour Force Survey (4) covers sex, seven age bands, four education groups ({Some college or below}, Associate's, Bachelor's, {Master's, Doctorate, Postdoc}) and eight `company_size` categories (employment position 5 → Solo / freelance, industry section O → Public sector, otherwise 1-4, 5-9, 10-29, 30-99, 100-299 or 300+ employees).
@@ -111,7 +115,7 @@ Report mean $`\overline{\mathrm{TVD}}`$ over evaluated subsets, the MatrAIx mean
 
 `results/csv/v1_tvd_summary.csv`. The MatrAIx mean excludes combinations with `kr_*` and thus covers a different set from the generated mean. MatrAIx values are available for 55 pairs and 165 triples in KNHANES and 556 pairs and 132 triples in KGSS. Among comparable combinations the generated distance is lower than MatrAIx for 98.7% of KGSS pairs and 100% elsewhere. Shares within twice the baseline are 92% of pairs and 99% of triples for KNHANES, 95% and 99.7% for KGSS, 3% and 0% for the census and zero in the labor and household finance surveys (computed from per-combination values in `results/csv/tvd_all_subsets.csv`).
 
-Large census and labor survey samples yield very small baselines and high ratios. Census pairs average 1.2 percentage points of distance and even the largest triple reaches only 3.7 points (age × education × urbanization 0.0373, baseline 0.0114). Larger gaps involve triples combining age, education, urbanization, commuting mode and household size. The values combine errors from CART population synthesis (Chapter 5), poststratification and rejection checks without further attribution.
+The census and labour survey samples are large, so their sampling error baselines are small. Even a modest difference can produce a high ratio. Census pairs average 1.2 percentage points of distance and even the largest triple reaches only 3.7 points (age × education × urbanization 0.0373, baseline 0.0114). Larger gaps involve triples combining age, education, urbanization, commuting mode and household size. These distances reflect the combined effects of CART population synthesis (Chapter 5), poststratification and rejection checks. They do not show how much each step contributes.
 
 The table and discussion cover combinations furthest above baseline (`results/csv/v1_tvd_largest.csv`, ten per source).
 
@@ -135,7 +139,7 @@ The table and discussion cover combinations furthest above baseline (`results/cs
 
 ### Unvalidated combinations
 
-Relationships between attributes without joint observations remain unverified assumptions. Of 3,403 pairs among 83 attributes, 1,503 have distances in at least one source and 1,900 have none (counted from `tvd_all_subsets.csv`). Among unmeasured pairs, 527 are within KGSS with fewer than 30 joint respondents. The rest span surveys (e.g., KGSS and KNHANES). Their relationships rely on conditional independence given background variables and latent scores (Chapter 6) without confirmation from real data. No real data verify relationships among the 1,069 MatrAIx attributes or between them and Korean attributes.
+Checking the relationship between two attributes requires observations of both for the same respondents. Of 3,403 pairs among 83 attributes, 1,503 have distances in at least one source and 1,900 have none (counted from `tvd_all_subsets.csv`). Among unmeasured pairs, 527 are within KGSS with fewer than 30 joint respondents. The rest span surveys (e.g., KGSS and KNHANES). For these pairs, the model assumes conditional independence given background variables and latent scores (Chapter 6). The available data cannot confirm that assumption. Neither the relationships among the 1,069 MatrAIx attributes nor their links to Korean attributes have been checked against observations.
 
 ## 9.4 ② Distinguishability (pMSE)
 
@@ -178,7 +182,7 @@ When the groups are equally large and the classifier cannot distinguish them, it
 
 `results/csv/v2_pmse.csv`. Synthetic pMSE is lower than MatrAIx (0.09–0.21) across all sources. Only the labor survey has a synthetic value (0.0087) above baseline (0.0059), attributable to the timing difference in ①. For the 13 KGSS attributes comparable with MatrAIx, synthetic and baseline values are similar.
 
-Generated values around half the baseline for KNHANES, KGSS and household finances do not establish better performance. The baseline draws $`h`$ rows with replacement from each half of size roughly $`h`$, repeating rows. Copies of training rows in test folds can inflate apparent classifier accuracy. Real rows for synthetic comparisons come from all complete rows, reducing duplication. This asymmetry may bias the baseline upward in small datasets. The census and labor survey are much larger than $`h`$ and unaffected by this issue.
+For KNHANES, KGSS and household finances, the values for generated profiles are about half the baseline. This gap alone does not establish better performance. The baseline draws $`h`$ rows with replacement from each half of size roughly $`h`$, repeating rows. Copies of training rows in test folds can inflate apparent classifier accuracy. Real rows for synthetic comparisons come from all complete rows, reducing duplication. This asymmetry may bias the baseline upward in small datasets. The census and labour survey are much larger than $`h`$ and unaffected by this issue.
 
 ## 9.5 ③ Contradiction rate
 
@@ -212,7 +216,7 @@ Using validation sample internal values (exact age, household size and PHQ-9 tot
 
 - Depression defined as PHQ-9 total ≥ 10. The holdout uses the weighted share of adults with complete PHQ-9 items in the KNHANES validation set.
 
-The following benchmarks and sources apply to the indicated survey years. `validate.py` stores the benchmarks as constants.
+The benchmarks in `validate.py` are constants. Each applies to the survey year shown in the table.
 
 | Metric | Synthetic (validation) | Holdout | Official benchmark | Benchmark source and coverage |
 |---|---|---|---|---|
@@ -226,7 +230,9 @@ The following benchmarks and sources apply to the indicated survey years. `valid
 
 `results/csv/v4_official.csv`. Gaps from the holdout are 0.11 percentage points for ages 65+ and 0.56 for one-person households. Both exceed the 0.1-point calibration check threshold. Poststratification targets use 100% of raw data while the holdout covers 20% of households, so gaps combine holdout sampling error and rejection effects.
 
-The one-person share exceeds the official 31.7% because of the calculation. Adult personas from household $`h`$ appear in proportion to adult count $`a_h`$, so multiplying by $`1/k_h`$ gives household weight $`a_h/k_h`$. This equals one for one-person households and less than one for households with minors, overrepresenting one-person households. The same formula gives 35.55% on the census holdout, tracing the gap to the metric definition. The KGSS block mixes waves around 2020 for religion (Chapter 6), whereas the benchmark comes from a different 2025 survey. Religious affiliation is 6.8 percentage points higher, Buddhism 4.1 and Catholicism 3.4. We did not separate survey and timing effects. Depression is 0.59 points below the holdout.
+The weighting formula explains why the estimated share of one-person households exceeds the official 31.7%. Adult personas from household $`h`$ appear in proportion to adult count $`a_h`$, so multiplying by $`1/k_h`$ gives household weight $`a_h/k_h`$. This equals one for one-person households and less than one for households with minors, overrepresenting one-person households. Applying the same formula to the census holdout gives 35.55%.
+
+The KGSS block mixes waves around 2020 for religion (Chapter 6), whereas the benchmark comes from a different 2025 survey. Religious affiliation is 6.8 percentage points higher, Buddhism 4.1 and Catholicism 3.4. We did not separate survey and timing effects. Depression is 0.59 points below the holdout.
 
 ## 9.7 ⑤ Transmission omissions
 
@@ -250,7 +256,7 @@ Apply the following checks to the first 5,000 people.
 
 `results/csv/v5_render.csv`. The MatrAIx renderer omits attributes on the “absent” list (None, Not applicable, Not a developer, No coding activity, etc.) or equal to the attribute default (`defaultValue`) (Section 7.10). This removes over half the attributes per person. Development tools and programming languages (`tool_git`, `tool_github`, `prog_rust`, etc.) are the most frequent omissions (nearly all of 2,000 final sample people) because nondevelopers receive Never used, None and Not applicable (Section 7.6). The Korean renderer omits no values.
 
-This metric measures the number of attributes reaching the prompt. It does not evaluate whether an LLM understands or uses them in responses.
+The check counts how many attributes reach the prompt. Whether an LLM understands them or uses them in its responses is a separate question.
 
 ## 9.8 Supplementary checks
 

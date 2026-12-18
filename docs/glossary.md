@@ -37,7 +37,7 @@ The [validation workbook](../results/validation_results.xlsx) contains 13 Englis
 
 ## Source field names
 
-Use the left column to look up a field in the provider's file or search the Python source. The English column gives its meaning in this project. Keep the original headers when loading the files. [Chapter 3](03_data_sources.md) identifies the releases, units and weights.
+Search the provider's file or the Python source using the Korean field name in the left column. The English column explains what it means here. Keep the original headers when loading the files. [Chapter 3](03_data_sources.md) lists the releases, units and weights.
 
 ### Shared fields in the census and labour survey
 
@@ -155,7 +155,7 @@ Use the left column to look up a field in the provider's file or search the Pyth
 
 ## KGSS missing responses
 
-The code matches partial strings in the original SPSS response labels. The patterns below cover answers indicating that the respondent does not know, declined to answer, could not choose or was outside the question's scope.
+To identify missing responses, the code looks for the text below anywhere in the original SPSS response labels. These labels distinguish respondents who did not know, declined to answer, could not choose or fell outside the scope of the question.
 
 | Label fragment | English meaning |
 |---|---|
@@ -166,7 +166,7 @@ The code matches partial strings in the original SPSS response labels. The patte
 
 ## Model metadata
 
-The generation bundle keeps the original serialized names so its checksums and lookup keys stay stable. This table identifies the labels used in the personality and value parameter files. The linked [model tables](tables/) give coefficients, category levels and reference groups in English.
+The personality and value parameter files keep the original names in the bundle so that lookup keys and checksums stay the same. Use this table to look up a label or the [model tables](tables/) to find coefficients, category levels and reference groups in English.
 
 | Label in the bundle | English meaning |
 |---|---|
@@ -195,4 +195,4 @@ The generation bundle keeps the original serialized names so its checksums and l
 | 박애 | Benevolence |
 | 보편주의 | Universalism |
 
-For the remaining fitted models, see [effects](tables/block_b_effects.csv), [health measurement parameters](tables/block_b_health_sem_gamma.csv), [KGSS models](tables/block_b_kgss_models.csv) and [mask decisions](tables/matraix_masks.csv). The model field `ko` denotes the source label. Its values in the English CSV exports are translations.
+For the remaining fitted models, see [effects](tables/block_b_effects.csv), [health measurement parameters](tables/block_b_health_sem_gamma.csv), [KGSS models](tables/block_b_kgss_models.csv) and [mask decisions](tables/matraix_masks.csv). The `ko` field stores the original label in the model files. The English CSV exports give its translation.

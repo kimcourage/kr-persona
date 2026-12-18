@@ -1,6 +1,6 @@
 # 3. Data
 
-This chapter identifies sources and publications, required files, analysis populations, weights and training/validation splits. Chapter 4 covers recoding into MatrAIx categories. Chapters 5 and 6 describe the models.
+To reproduce the estimates, use the dataset releases, files and publications listed here. For each dataset, check which respondents enter the analysis, how the weights apply and how the training and validation samples are split. Chapter 4 explains how survey responses map to MatrAIx categories. Chapters 5 and 6 describe the models.
 
 ## 3.1 Source inventory
 
@@ -20,7 +20,7 @@ Counts come directly from the source files. Formats are CSV (CP949, `pandas.read
 
 ## 3.2 Preparing the microdata
 
-The repository excludes source microdata. Ordinary generation uses the fitted models and inputs in `bundle/`. To refit or validate against observations, obtain each dataset directly under its provider's terms. The census analysis files `artifacts/census/H.parquet` and `P.parquet` and intermediate estimates reside under `artifacts_dir`. Section 7.9 describes the generation inputs.
+You can generate profiles from the fitted models and inputs in `bundle/`. The repository excludes the source microdata. To refit the models or validate profiles against observations, obtain each dataset from its provider under the applicable terms. The pipeline writes the census analysis files `artifacts/census/H.parquet` and `P.parquet` and intermediate estimates under `artifacts_dir`. Section 7.9 lists the generation inputs.
 
 Copy `config/paths.example.toml` to `config/paths.toml` (ignored by Git) and specify three directories.
 
@@ -45,7 +45,7 @@ Set `KRP_CONFIG` to change the configuration file location. `config/data_files.t
 | `klosa.wave10` | `고령화연구패널/w10_20260413.sav` |
 | `oecd_bfi2.xlsx` | `OECD_BFI-2s.xlsx` |
 
-CSV suffixes contain dates and numbers added at download time. Other downloads have different names. In that case edit `data_files.toml` alone and keep the filenames. The `2__` in the person filename reflects a replacement of the original percent sign and remains as received. Column names must follow the provider's public-use file layout. The [source field glossary](glossary.md#source-field-names) gives the English meaning of each Korean header used in the code. A different year or format of the same survey may require code changes.
+The dates and numbers at the end of CSV filenames depend on when you downloaded the files. If your filenames differ, keep them and update only `data_files.toml`. The person file arrived with `2__` in its name because the original percent sign had been replaced. Column names must follow the provider's public-use file layout. The [source field glossary](glossary.md#source-field-names) gives the English meaning of each Korean header used in the code. A different year or format of the same survey may require code changes.
 
 Check the survey year, release format and terms when obtaining the files from these providers.
 
@@ -58,7 +58,7 @@ Check the survey year, release format and terms when obtaining the files from th
 | OECD aggregates | [StatLink](https://stat.link/0ul9jh) listed in the file |
 | Literature | Bibliography in Section 3.10 |
 
-The file layouts, codebooks and user manual PDFs alongside the source files are references for readers. The code takes KGSS value labels used to identify missing data from the metadata embedded in the `.sav` file.
+The file layouts, codebooks and user manual PDFs accompanying the source files are for reference. To identify missing KGSS responses, the code reads the value labels embedded in the `.sav` file.
 
 ## 3.3 Population and Housing Census, 2020 2% sample
 
@@ -208,4 +208,4 @@ The census and persona reference year are 2020. Other dates vary. Income refers 
 
 Populations also vary. Profiles target domestically born Korean nationals aged 19 or older. KNHANES, the labour survey and KGSS impose only the age condition, without nationality or birthplace filters. The finance survey uses households with detailed characteristics only for the head. KLoSA covers only ages 61+. Geographic detail ranges from capital area membership in the finance survey to no province in type B of the labour survey and only dong versus eup/myeon in the KNHANES analysis.
 
-Some measures are proxies. Exercise uses walking days, chronic illness five diagnoses, and developer status five detailed occupation codes. KGSS TIPI has only two items per trait. Personality loadings come from employee (BFI-2) and age 19–50 (IPIP) studies. Neuroticism–symptom correlations come from a meta-analysis of multiple sclerosis patients.
+The model uses days spent walking as a proxy for exercise frequency. It measures chronic illness by counting five diagnoses and identifies developers from five detailed occupation codes. KGSS TIPI has only two items per trait. Personality loadings come from employee (BFI-2) and age 19–50 (IPIP) studies. Neuroticism–symptom correlations come from a meta-analysis of multiple sclerosis patients.

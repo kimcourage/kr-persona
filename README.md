@@ -1,8 +1,8 @@
 # kr-persona
 
-Generate synthetic profiles of adults in South Korea for simulation and research. **kr-persona** combines a synthetic household population based on the 2020 census with models fitted to Korean surveys and the [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B) attribute graph. The profiles describe population characteristics, personality, values, health, employment, income and everyday life in South Korea.
+kr-persona generates synthetic profiles of adults in South Korea for simulation and research. Each profile describes one person's demographics, personality, values, health, employment, income and daily life. The generator draws on a synthetic population of households based on the 2020 census, models fitted to Korean surveys and the [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B) attribute graph.
 
-The target population is **South Korean citizens born in Korea and aged 19 or older**. Demographics and attributes derived from birth year refer to November 2020. Survey years vary. Technology and AI use and lifestyle habits describe the present day. A profile represents a simulated individual. It does not trace a single respondent across surveys.
+The profiles represent **South Korean citizens born in Korea and aged 19 or older**. Demographics and fields derived from birth year reflect November 2020. The surveys cover different years, while habits and the use of technology and AI reflect the present day. Each profile combines information from several sources without linking individual respondents across surveys.
 
 | Choose a mode | Attributes per person | Where the values come from |
 |---|---:|---|
@@ -11,11 +11,11 @@ The target population is **South Korean citizens born in Korea and aged 19 or ol
 
 Of the 1,290 upstream attributes, 221 use Korean data or rules. The 25 additions cover Korean society and mental health. For instructions on generating those 246 fields alone, see [Korean attributes only](#korean-attributes-only).
 
-Start with the [attribute dictionary](docs/tables/attributes.csv) to check how a particular field was generated. The 1,069 additional attributes have no separate Korean distribution calibration.
+The [attribute dictionary](docs/tables/attributes.csv) shows how the generator assigns each field. For the 1,069 fields it draws from MatrAIx, the generator makes no separate adjustment to match Korean population distributions.
 
 ## Generate your first sample
 
-Both modes require Python 3.11 or later and the pinned MatrAIx checkout. The [bundle](bundle/MANIFEST.json) includes the fitted models, masks and synthetic census inputs. **You can generate profiles without downloading survey microdata or fitting models.**
+Both modes require Python 3.11 or later and the pinned MatrAIx checkout. The [bundle](bundle/MANIFEST.json) supplies the fitted models, masks and synthetic census inputs, so you can generate profiles without downloading survey microdata or fitting models.
 
 Run these commands in Bash or Zsh on macOS or Linux. If you already have a local copy, start in its root and skip the first two commands.
 
@@ -33,7 +33,7 @@ python -m krpersona.generate.resources
 python -m krpersona.generate.run 100 42 on check 1000
 ```
 
-The smoke test generates 100 profiles in `artifacts/samples/check/` with a calibration sample of 1,000. In a new shell, reactivate the virtual environment and set `KRP_MATRAIX` again. To save the path, copy `config/paths.example.toml` to `config/paths.toml` and set `matraix_dir`.
+The last command writes 100 profiles to `artifacts/samples/check/` after calibrating on a separate sample of 1,000. In a new shell, reactivate the virtual environment and set `KRP_MATRAIX` again. To save the MatrAIx path, copy `config/paths.example.toml` to `config/paths.toml` and set `matraix_dir`.
 
 ### Sample size and mode
 
@@ -49,13 +49,13 @@ python -m krpersona.generate.run COUNT SEED {on,off} NAME [CALIBRATION]
 | `NAME` | Output subdirectory name. Reusing a name overwrites the files there. |
 | `CALIBRATION` | Optional sample size for calibrating the dominant personality trait threshold and acceptance rates. Defaults to 50,000. |
 
-Calibration takes time even for small samples. The smoke test above reduces startup time. For distribution comparisons, use the default of 50,000.
+Calibration takes time even for a small output sample. The quick test above uses a smaller calibration sample to speed up the run. Keep the default of 50,000 when comparing distributions.
 
 ```bash
 python -m krpersona.generate.run 1000 42 on example
 ```
 
-This command generates 1,000 profiles in `artifacts/samples/example/`. To reproduce a run, keep the seed, model files, execution environment, sample size and calibration size fixed. Record the code revision as well. Run `python -m krpersona.generate.run --help` for the argument reference.
+This command writes 1,000 profiles to `artifacts/samples/example/`. To reproduce the run, record the code revision and keep the seed, model files, execution environment, sample size and calibration size fixed. Run `python -m krpersona.generate.run --help` for the full list of arguments.
 
 ### Korean attributes only
 
@@ -65,7 +65,7 @@ Set the third argument to `off` to generate only the attributes based on Korean 
 python -m krpersona.generate.run 1000 42 off example_korean
 ```
 
-In `artifacts/samples/example_korean/`, `personas.parquet` contains 221 existing attributes and 25 new Korean attributes, or **246 attributes** and 247 columns including `persona_id`. This file omits the 1,069 additional fields sampled from MatrAIx. The `off` mode still needs MatrAIx for the category system, some probabilities and calibration. The pre-estimated bundle supplies all other inputs.
+In `artifacts/samples/example_korean/`, `personas.parquet` contains 221 existing attributes and 25 new Korean attributes. That gives you 246 attributes and 247 columns including `persona_id`. The file omits the 1,069 fields drawn from MatrAIx. Even in `off` mode, the generator uses MatrAIx for the categories, some probabilities and calibration. The bundle supplies the remaining inputs.
 
 ## Inspect a profile
 
@@ -121,23 +121,23 @@ The published evaluation compares 20,000 profiles from models fitted on 80% spli
 | Survey of Household Finances and Living Conditions (2025) | 1 | 0.060 | 0.542 |
 | Korean General Social Survey (2016–2025) | 1,364 | 0.127 | 0.353 |
 
-Lower total variation distance (TVD) indicates closer agreement. Each row covers different attributes. Some settings, including poststratification targets, use the full source data. These comparisons do not establish accuracy for every field or for downstream language model responses.
+A lower total variation distance (TVD) means the distributions agree more closely. Compare the two TVD columns within a row, since each source covers different attributes. Some settings, including poststratification targets, use the full source data. These comparisons do not establish the accuracy of every field or of a language model's responses to a profile.
 
-In rule set 4, 16.2% of validation profiles and 99.6% of baseline profiles triggered at least one hard rule. For rules involving Korean attributes, the rates were 0.0% and 98.0%. The [rules used to measure contradictions](docs/08_rules.md) also informed changes to the generator, limiting the independence of this check. On the same kr-persona validation profiles, the project renderer omitted 0% of attributes and the upstream renderer omitted 51.0%.
+In rule set 4, 16.2% of validation profiles and 99.6% of baseline profiles triggered at least one hard rule. For rules involving Korean attributes, the rates were 0.0% and 98.0%. The generator was revised using some of the [rules used to measure contradictions](docs/08_rules.md), so this check is only partly independent. On the same kr-persona validation profiles, the project renderer omitted 0% of attributes and the upstream renderer omitted 51.0%.
 
 [Validation methods](docs/09_validation.md) · [Detailed results](results/csv/v1_tvd_summary.csv) · [Limitations](docs/10_limitations.md)
 
 ## Scope of the data
 
 - The population composition dates to 2020. Survey dates differ, and income and wages have no inflation adjustment.
-- The 1,069 attributes drawn from MatrAIx lack Korean distribution calibration. Some distributions, such as proficiency in foreign languages other than English, remain unrealistic.
+- The generator draws 1,069 attributes from MatrAIx without adjusting their distributions to match Korean data. Some results remain unrealistic, including proficiency in foreign languages other than English.
 - The personality correlation structure, MBTI loadings and some category mappings involve assumptions. The model chapters distinguish assumptions from estimates.
 
 See [Limitations](docs/10_limitations.md) for how the data and models constrain interpretation.
 
 ## Refit and reproduce the evaluation
 
-These steps apply when refitting models from microdata or comparing synthetic profiles with real observations. The generation commands above suffice for ordinary use.
+Skip this section if you only want to generate profiles. Follow these steps to refit the models from microdata or compare the generated profiles with real observations.
 
 1. Obtain the [source data](docs/03_data_sources.md) under the providers' terms. Match local filenames in [data_files.toml](config/data_files.toml). Korean source identifiers are preserved.
 2. Install the additional dependencies with `python -m pip install -e ".[estimate,test]"`.
@@ -146,7 +146,7 @@ These steps apply when refitting models from microdata or comparing synthetic pr
 
 The complete pipeline generates the MatrAIx comparison sample and synthetic census population, fits models, generates profiles, runs validation and writes the result tables. Run individual stages as needed. The environment variables `KRP_DATA`, `KRP_ARTIFACTS`, `KRP_MATRAIX` and `KRP_BUNDLE` override the configuration file. Use `KRP_CONFIG` to select another configuration file.
 
-The bundle contains full-data inputs. Reproducing the held-out evaluation requires rebuilding the 80% models and synthetic base. Run `python -m pytest -q` for tests and `python scripts/check_release.py` for release checks.
+The bundled models use the full datasets. To reproduce the held-out evaluation, rebuild the 80% models and the corresponding synthetic population. Run `python -m pytest -q` for tests and `python scripts/check_release.py` for release checks.
 
 ## Research guide
 

@@ -1,12 +1,12 @@
 # 8. Contradiction rules
 
-Contradiction rules test the internal consistency of each persona's attributes. This chapter describes the four rule sets, their application during generation, measurement results and the extent of independence. `krpersona/rules/` contains the rules and attribute catalogs used to define them, `krpersona/validate/` the measurement code and `krpersona/generate/` the mask compilation and resampling code.
+Each of the four rule sets checks whether a person's attributes can plausibly occur together. The definitions and attribute catalogs are in `krpersona/rules/`. The code in `krpersona/validate/` measures violations, while `krpersona/generate/` compiles rules into masks and resamples values. Using a rule during generation affects how independently it can test the resulting profiles.
 
 ## 8.1 Rule construction and independence
 
-Each rule set was constructed in an environment isolated from generator code, using the attribute catalog and rule format as inputs. A separate AI agent performed this work without access to the generator, masks, generated samples or earlier rule sets.
+A separate AI agent constructed each rule set from the attribute catalog and rule format. It had no access to the generator code, masks, generated samples or earlier rule sets.
 
-A measurement of sample $`X`$ with set $`s`$ is independent of that set if no information from $`s`$ informed the model that generated $`X`$. Using rules for exclusions or resampling limits independence, as does choosing revisions after reviewing measurement results.
+A check of sample $`X`$ against rule set $`s`$ is independent of that set if no information from $`s`$ influenced the model that generated $`X`$. Applying rules during exclusion or resampling limits independence. So does basing model revisions on the results of a check.
 
 Sets 1–3 and some rules in set 4 informed generator revisions. The contradiction rates below therefore measure consistency against development rules.
 
@@ -22,7 +22,7 @@ All four catalogs have custom categories for ten attributes. These are `demo_emp
 | `set2.json`, `set3.json` | Adds timing assumption below | The two files are identical. Attribute entries match `set1.json` |
 | `set4.json` | Same as `set2.json` | Adds Not a developer to `dev_professional_status` and Not applicable to 50 developer-only attributes (51 value lists differ) |
 
-Sets 2–4 received the following timing assumption.
+The instructions for sets 2–4 included this assumption about dates.
 
 > Population composition (age, sex, region, education, household, employment, marriage) comes from the November 2020 census, and attributes derived from birth year (generation, formative decade, cohort) use birth year = 2020 - age. Everything else describes the person's life today (2026): technology, products and tools in use, AI assistants, current habits. So do not flag products or services released after 2020.
 
@@ -64,7 +64,7 @@ Birth years use 2020 throughout, but boundaries vary. Set 1 uses `REFERENCE_YEAR
 
 ### Common interface and differences
 
-All four sets provide `RULES`, `MissingColumn`, `violation_matrix(df, rules=None)` (returns violation matrix, applicability matrix and status) and `run(df)` (per-rule table and share with at least one hard violation). The following details differ.
+Each set defines `RULES` and `MissingColumn`. The function `violation_matrix(df, rules=None)` returns the violation matrix, applicability matrix and status. The function `run(df)` reports results by rule and the share of profiles with at least one hard violation. The table compares the four implementations.
 
 | Set | Differences |
 |---|---|
@@ -107,11 +107,11 @@ Preliminary review used sets 1–3 for exclusions and resampling. Some set 4 res
 - Exclude active military service for retired people, homemakers and unemployed people (`R4-MIL-H04`).
 - Prevent opposite extremes for the same facet in BFI-2 and IPIP. Set 4 measurements also informed the decision to apply this constraint.
 
-If all allowed KGSS categories have zero probability, sample uniformly among them. **All four rule sets contributed directly or indirectly to generator revisions. The results below check consistency of the current generator and have limited independence.**
+If every allowed KGSS category has zero probability, the generator gives them equal chances. All four rule sets influenced revisions to the generator, directly or indirectly. This limits the independence of the consistency checks below.
 
 ### Current model measurements
 
-Results below use the current model with group means and frequency tables for storage. Validation sample `val_on` uses the 80% models and final sample `out_on` the full-data models, each with 20,000 generated people. The MatrAIx comparison sample contains 37,237 adults with Native Korean culture. See `results/csv/v3_rules_summary.csv` for the underlying values.
+The current model stores group means and frequency tables. The validation sample `val_on` uses the 80% models, and the final sample `out_on` uses the full-data models. Each contains 20,000 profiles. The comparison sample contains 37,237 MatrAIx adults with Native Korean culture. See `results/csv/v3_rules_summary.csv` for the underlying values.
 
 | Set | Validation share with at least one hard violation | Final sample | MatrAIx |
 |---|---:|---:|---:|
@@ -232,7 +232,7 @@ All 179 pairs with Korean conditions can operate because Korean attributes prece
 
 ## 8.6 Resampling
 
-Masks prevent only two-column combinations. They are ineffective when the condition follows the target or rollback applies. Immediately after generation, check hard rules in sets 1–3 and redraw only the MatrAIx portion for violators while retaining Korean attributes (`RepairRules` and `Gen4._repair` in `krpersona/generate/repair.py`, Section 7.8).
+Masks can block combinations of two columns only. A mask has no effect if the generator draws its target before its condition or rolls the mask back. Immediately after generation, check hard rules in sets 1–3 and redraw only the MatrAIx portion for violators while retaining Korean attributes (`RepairRules` and `Gen4._repair` in `krpersona/generate/repair.py`, Section 7.8).
 
 `RepairRules` selects hard rules in set 1 (excluding `temporal_2020`) and sets 2 and 3 (excluding `population`) referencing at least one column outside $`K`$. Identify references by running `scope` and `hit` on a single row containing the first category in each column ('x' for nongraph columns). Selection gives 28 rules from set 1, 67 from set 2 and 87 from set 3 (182 total, `repair_rules` in `stats.json`). The four additional rules beyond the 178 used to compile masks are `MH-H01`, `R2-HE-H09`, `R3-WEL-H01` and `R3-WEL-H02` from Section 8.3. Each references fewer than two graph columns, preventing mask generation, but references `kr_*` and thus enters resampling. Rules referencing Korean columns alone under the generator's definition enter neither masks nor resampling. Only Korean generation rules (Chapters 6 and 7) prevent those contradictions.
 
@@ -289,7 +289,7 @@ The KGSS model estimates English proficiency. Counting conversational languages 
 | Non-English foreign languages at Conversational or higher | 5-9 | 7.47% | 7.72% |
 | Non-English foreign languages at Conversational or higher | Mean count | 2.50 | 2.59 |
 
-Foreign language proficiency other than English lacks calibration to Korean data. Greater internal consistency therefore does not establish that the output reproduces the actual Korean language distribution. In particular, translation or interpretation skills drawn from the MatrAIx graph may disagree with multilingualism recalculated after sampling.
+The generator does not calibrate proficiency in foreign languages other than English against Korean data. Profiles can therefore become more internally consistent while still misrepresenting how common those languages are in Korea. The translation or interpretation skills drawn from the MatrAIx graph may also conflict with the multilingualism score recalculated after sampling.
 
 Set 4 rule `R4-SKL-H03` checks monolingual people with Advanced or Master translation or interpretation skills. It flags 927 of 2,601 applicable people (35.6%) in the current validation sample. The 824 who violate this rule alone account for 4.12% of the full sample. Distributional problems and contradictions between individual attributes require separate checks.
 
@@ -300,7 +300,7 @@ The aim is to remove logically impossible combinations. Hard violation rates in 
 - Hard violations involving Korean attributes (Korean only + mixed) must be 0%.
 - Hard violations between MatrAIx attributes must be lower than in the MatrAIx comparison sample (37,237 adults with Native Korean culture, Section 2.2).
 
-We use set 4 for decisions. Some of its rules informed preliminary review and generator revisions, limiting the independence of this assessment. Current values follow.
+We apply the criteria to set 4. Some rules in this set influenced the preliminary review and subsequent revisions to the generator, so the assessment is only partly independent.
 
 | Metric | Validation sample | Final sample | MatrAIx original | Criterion | Decision |
 |---|---|---|---|---|---|

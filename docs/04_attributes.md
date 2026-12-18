@@ -1,6 +1,6 @@
 # 4. Attribute assignment and category mapping
 
-This chapter explains how the project assigns a generation method to each MatrAIx attribute and translates source responses into MatrAIx categories. The code reads these decisions directly from `mapping/variable_mapping.xlsx`, a manually maintained configuration workbook distributed with the repository.
+For each MatrAIx attribute, the project specifies how to generate its value and how to map survey responses to MatrAIx categories. The code reads these decisions from `mapping/variable_mapping.xlsx`, a workbook maintained by hand and included in the repository.
 
 ## 4.1 Mapping workbook
 
@@ -19,11 +19,11 @@ This chapter explains how the project assigns a generation method to each MatrAI
 
 `python -m krpersona.report.doc_tables` also exports Category mapping, New Korean attributes and KGSS block design to `docs/tables/category_mapping.csv`, `new_korean_attributes.csv` and `kgss_block.csv` respectively.
 
-Mappings follow a review of question meaning. “Suitable” denotes the same construct and “Partial” a proxy. When changing the workbook, check the corresponding category definitions in generation and estimation code. The public package uses the saved workbook and excludes the script that originally created it.
+The mapping depends on what the survey question measures. “Suitable” means the question measures the same construct as the attribute. “Partial” means it provides a proxy. If you edit the workbook, check the corresponding category definitions in the generation and estimation code. The repository includes the saved workbook but omits the script that originally created it.
 
 ## 4.2 Five generation methods
 
-Every output uses one of the following methods. Counts come from `docs/tables/attributes.csv`, with 1,315 outputs comprising 1,290 MatrAIx attributes and 25 Korean additions.
+Each of the 1,315 output fields uses one generation method. The counts in `docs/tables/attributes.csv` cover 1,290 MatrAIx attributes and 25 Korean additions.
 
 | Method | Count | Details |
 |---|---|---|
@@ -47,7 +47,7 @@ Each row of Category mapping records one source response, its output category an
 - Where the catalog lacks a suitable value, the generator writes a custom category and conditions on the nearest upstream equivalent. The 26 custom categories cover unpaid family workers (condition on Self-employed), eight job functions (clerical, service, sales, agriculture/forestry/fishing, craft workers, plant and machine operators, elementary occupations and other, conditioning on Operations and related categories), six establishment sizes (1–4 through 300+ workers, conditioning on Startup/SMB/Mid/Enterprise), six religions (Won Buddhism, Protestantism, Catholicism, Confucianism, new Korean religions and other religions), Nominal religiosity (condition on Spiritual) and four political participation categories.
 - Additional out-of-catalog values include Korean as primary language, Not applicable for industry, seniority, commuting and developer-only fields, and Not a developer for developer status. Values without conditioning categories, such as primary language Korean, receive the “no category” sentinel. Outgoing edges and masks conditioned on such values are inactive (Chapter 7).
 
-Key census mappings follow. See `category_mapping.csv` for the complete crosswalk.
+The examples below show how the generator handles census responses. See `category_mapping.csv` for the complete crosswalk.
 
 - **Age bracket.** Ages 19–24 appear as 18-24. The generator excludes age 18.
 - **Urbanicity.** Dong areas in Seoul and the six metropolitan cities map to Dense urban, other dong areas to Suburban, eup to Small town and myeon to Rural.
@@ -62,7 +62,7 @@ KGSS generally collapses seven agreement points to five categories. Strongly agr
 
 ## 4.4 New Korean attributes
 
-The project adds 25 fields absent from MatrAIx to describe Korean adults. The 19 KGSS additions meet four criteria. They concern divisive issues in Korean society, have many respondents and recent survey coverage, avoid overlap with existing fields and make sense in a single profile line.
+The project adds 25 fields to describe aspects of Korean life that MatrAIx does not cover. Each of the 19 KGSS additions meets four criteria. It concerns an issue that divides opinion in Korea, has many respondents and recent survey coverage, adds information missing from existing fields and fits on one line in a profile.
 
 | Attribute | Source and variable | Categories |
 |---|---|---|
@@ -121,7 +121,7 @@ The KGSS year selection sheet documents this choice. For 43 attributes with at l
 | 2003–2010, age held fixed | 17.18 |
 | 2003–2010, birth cohort held fixed | 13.55 |
 
-Year main effects alone failed to recover recent age patterns. Restriction to recent years performed similarly to interactions and was simpler. Data more than ten years old yield discrepancies exceeding 13 percentage points, but cohort matching outperformed age matching for 34 of 43 attributes (79%).
+Year main effects alone failed to recover recent age patterns. Limiting the data to recent years worked about as well as adding interaction terms and kept the model simpler. Data more than ten years old yield discrepancies exceeding 13 percentage points, but cohort matching outperformed age matching for 34 of 43 attributes (79%).
 
 ### Parents within the block
 
@@ -133,7 +133,7 @@ Each attribute takes at most three previously estimated attributes in the same b
 4. Retain the eight highest positive conditional mutual information estimates within sex × age group × education × survey year strata, $`\hat I(Y;X\mid S) = \hat H(Y\mid S) - \hat H(Y\mid S, X) - \sum_s (|Y_s|-1)(|X_s|-1)/(2n)`$. Exclude candidates with fewer than 300 responses.
 5. Apply forward selection using multinomial logistic regression (L2, $`C = 10`$) with sex, age group, education, year and existing parents. Add the best candidate among those improving log likelihood by at least 2% and improving AIC.
 
-This yields 45 fields with parents and 27 with background variables alone (mean 0.92 parents).
+Of these fields, 45 use parents and 27 rely on background variables alone. The mean is 0.92 parents per field.
 
 External parents include self-rated health from the health block (energy, pain, insurance and health literacy), depression (insurance, KGSS CES-D 2023), census participation in political organizations (political participation, effect estimated separately using KGSS party activity in 2004 and 2014) and census civic participation (volunteering, two-stage rule in Chapter 6). Item meaning motivates these links. The current `load` function in `blocks/kgss.py` reverse-codes four positive items (happiness, enjoyment, vitality and calm). In practice only 2023 respondents receive depression scores, because items 9–11 appear only that year and scoring requires at least ten items (Section 6.8).
 
