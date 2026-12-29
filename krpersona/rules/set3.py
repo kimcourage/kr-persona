@@ -20,7 +20,7 @@ All column access goes through `_s(df, col)`.  Value literals live in module-lev
 constants and are verified against the catalog by `check_values`.
 
 These rules also informed generator changes; evaluation independence is limited.
-See docs/08_rules.md.
+See docs/kr-persona.pdf (Chapter 8).
 """
 import json
 

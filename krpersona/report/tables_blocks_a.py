@@ -1,4 +1,4 @@
-"""Tables for docs/06 (block models, part A: personality, values, developer status) -> docs/tables/block_a_*.csv (UTF-8 with BOM).
+"""Tables for Chapter 6 of docs/kr-persona.pdf (block models, part A: personality, values, developer status) -> docs/tables/block_a_*.csv (UTF-8 with BOM).
 
 From the saved models (artifacts/models; '100%' = all data, '80%' = KR_HOLDOUT=1 models):
   block_a_pers_coef.csv        personality B (latent, census-centred), Bobs (observed scale), se

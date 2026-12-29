@@ -7,7 +7,7 @@ kr-persona uses [MatrAIx](https://github.com/MatrAIx-ai/MatrAIx-Persona-8B) at c
 - `krpersona/render/dimensions_kr.json` copies the upstream dimensions, changes one label and adds 25 attributes.
 - `krpersona/render/templating.patch` changes one import in the upstream `templating.py` module.
 - `krpersona/rules/catalogs/*.json` and `docs/tables/attributes.csv` contain derived identifiers, labels, categories, descriptions and values.
-- `krpersona/matraix/sampler.py` adapts the upstream sampling calculations. See [Sampling](docs/07_generation.md).
+- `krpersona/matraix/sampler.py` adapts the upstream sampling calculations. See Section 7.2 of the [technical report](docs/kr-persona.pdf).
 
 The following license applies to MatrAIx.
 
@@ -53,7 +53,7 @@ Please use the upstream citation for MatrAIx.
 
 ## Data providers
 
-The project does not distribute source microdata. Obtain each dataset from its provider under the applicable terms. The [source register](docs/03_data_sources.md) lists the releases and providers. The project authors are responsible for the interpretations and any errors. Results are project estimates, independent of the providers’ official statistics.
+The project does not distribute source microdata. Obtain each dataset from its provider under the applicable terms. Chapter 3 of the [technical report](docs/kr-persona.pdf) lists the releases and providers. The project authors are responsible for the interpretations and any errors. Results are project estimates, independent of the providers’ official statistics.
 
 | Dataset | Provider |
 |---|---|
@@ -73,4 +73,4 @@ The project does not distribute source microdata. Obtain each dataset from its p
 - Gosling, S. D., Rentfrow, P. J., & Swann, W. B., Jr. (2003). A very brief measure of the Big-Five personality domains. *Journal of Research in Personality*, 37(6), 504–528.
 - Parks-Leduc, L., Feldman, G., & Bardi, A. (2015). Personality traits and personal values: A meta-analysis. *Personality and Social Psychology Review*, 19(1), 3–29.
 
-See [source notes, section 3.10](docs/03_data_sources.md) for the complete bibliography, parameter values and applications.
+See Section 3.10 and the bibliography of the [technical report](docs/kr-persona.pdf) for complete references, parameter values and applications.

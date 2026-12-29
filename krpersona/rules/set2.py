@@ -20,7 +20,7 @@ Every value string a rule compares against is registered in _REF via _V/_VC,
 so check_values can verify exact spelling against the catalog.
 
 These rules also informed generator changes; evaluation independence is limited.
-See docs/08_rules.md.
+See docs/kr-persona.pdf (Chapter 8).
 """
 
 import json

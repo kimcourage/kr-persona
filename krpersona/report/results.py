@@ -122,7 +122,7 @@ def validation():
         if q: rows.append((s, f"{len(q['attrs'])} shared attributes", q.get('n'), q.get('m'), q.get('synthetic'), q.get('baseline'), q.get('MatrAIx')))
     add('② Distinguishability', '② pMSE (values closer to zero indicate greater difficulty distinguishing synthetic from real records)', pd.DataFrame(rows, columns=['source', 'attributes', 'complete_holdout_n', 'comparison_n_each', 'synthetic', 'holdout_split_reference', 'MatrAIx']),
         ['Mix equal numbers from both groups. Use five-fold cross-prediction with a decision tree (minimum 20 observations per leaf, depth 8).'], {5: '0.0000', 6: '0.0000', 7: '0.0000'})
-    add('④ Official statistics', '④ Comparison with official statistics', R['official'], ['Synthetic refers to the validation sample. See docs/09_validation.md for sources of official benchmarks.'], {2: '0.0%', 3: '0.0%', 4: '0.0%'})
+    add('④ Official statistics', '④ Comparison with official statistics', R['official'], ['Synthetic refers to the validation sample. See docs/kr-persona.pdf (Chapter 9) for sources of official benchmarks.'], {2: '0.0%', 3: '0.0%', 4: '0.0%'})
     rr = []
     for f, sheet in [('render_check_val.pkl', 'Validation'), ('render_check_full.pkl', 'Final')]:
         rc = load(V(f))
@@ -164,7 +164,7 @@ def validation():
         T = au['demo'].rename(columns={'id': 'check'})[['check', 'description', 'matraix_korean_native_adults', 'generated_sample']].copy(); T.insert(0, 'group', 'Within-persona consistency checks')
         T.loc[len(T)] = ('Within-persona consistency checks', 'At least one hard violation', None, au['any_hard'][0], au['any_hard'][1])
         add('MatrAIx diagnostics', 'MatrAIx diagnostics (Chapter 2) for adults with Native Korean culture and the final sample', pd.concat([D, T]),
-            [f"MatrAIx (n={au['n'][0]:,}), final sample (n={au['n'][1]:,}). Correlation rows report coefficients. See docs/02_matraix.md for the check definitions."], {4: '0.0000', 5: '0.0000'})
+            [f"MatrAIx (n={au['n'][0]:,}), final sample (n={au['n'][1]:,}). Correlation rows report coefficients. See docs/kr-persona.pdf (Chapter 2) for the check definitions."], {4: '0.0000', 5: '0.0000'})
     lc = load(V('language_check.pkl'))
     if lc:
         rows = []

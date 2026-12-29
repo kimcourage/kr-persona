@@ -94,13 +94,13 @@ Both modes produce the following files.
 | `persona_codes.schema.json` | Attribute codes and categories for the encoded file |
 | `stats.json` | Sample size, attempts, acceptance, rule violations and runtime |
 
-The default output directory is `artifacts/` under the repository root. Override it with `KRP_ARTIFACTS` or `artifacts_dir` in `config/paths.toml`. See [Section 7.9](docs/07_generation.md#79-output) for input selection and reproducibility.
+The default output directory is `artifacts/` under the repository root. Override it with `KRP_ARTIFACTS` or `artifacts_dir` in `config/paths.toml`. See [Section 7.9 of the technical report](docs/kr-persona.pdf) for input selection and reproducibility.
 
-The project renderer passes all profile attributes to the prompt. [Section 7.10](docs/07_generation.md#710-prompt-rendering) explains how to integrate it. Profile labels and category values are primarily in English for compatibility with MatrAIx.
+The project renderer passes all profile attributes to the prompt. [Section 7.10](docs/kr-persona.pdf) explains how to integrate it. Profile labels and category values are primarily in English for compatibility with MatrAIx.
 
 ## Generation inputs
 
-The [bundle manifest](bundle/MANIFEST.json) lists the files and checksums for the full-data models and generation inputs. See [Section 7.9](docs/07_generation.md#79-output) for storage and selection details.
+The [bundle manifest](bundle/MANIFEST.json) lists the files and checksums for the full-data models and generation inputs. See [Section 7.9 of the technical report](docs/kr-persona.pdf) for storage and selection details.
 
 | Path | Contents |
 |---|---|
@@ -123,9 +123,9 @@ The published evaluation compares 20,000 profiles from models fitted on 80% spli
 
 A lower total variation distance (TVD) means the distributions agree more closely. Compare the two TVD columns within a row, since each source covers different attributes. Some settings, including poststratification targets, use the full source data. These comparisons do not establish the accuracy of every field or of a language model's responses to a profile.
 
-In rule set 4, 16.2% of validation profiles and 99.6% of baseline profiles triggered at least one hard rule. For rules involving Korean attributes, the rates were 0.0% and 98.0%. The generator was revised using some of the [rules used to measure contradictions](docs/08_rules.md), so this check is only partly independent. On the same kr-persona validation profiles, the project renderer omitted 0% of attributes and the upstream renderer omitted 51.0%.
+In rule set 4, 16.2% of validation profiles and 99.6% of baseline profiles triggered at least one hard rule. For rules involving Korean attributes, the rates were 0.0% and 98.0%. The generator was revised using some of the [rules used to measure contradictions](docs/kr-persona.pdf) (Chapter 8), so this check is only partly independent. On the same kr-persona validation profiles, the project renderer omitted 0% of attributes and the upstream renderer omitted 51.0%.
 
-[Validation methods](docs/09_validation.md) · [Detailed results](results/csv/v1_tvd_summary.csv) · [Limitations](docs/10_limitations.md)
+[Technical report](docs/kr-persona.pdf) (validation methods in Chapter 9, limitations in Chapter 10) · [Detailed results](results/csv/v1_tvd_summary.csv)
 
 ## Scope of the data
 
@@ -133,37 +133,39 @@ In rule set 4, 16.2% of validation profiles and 99.6% of baseline profiles trigg
 - The generator draws 1,069 attributes from MatrAIx without adjusting their distributions to match Korean data. Some results remain unrealistic, including proficiency in foreign languages other than English.
 - The personality correlation structure, MBTI loadings and some category mappings involve assumptions. The model chapters distinguish assumptions from estimates.
 
-See [Limitations](docs/10_limitations.md) for how the data and models constrain interpretation.
+See [Chapter 10 of the technical report](docs/kr-persona.pdf) for how the data and models constrain interpretation.
 
 ## Refit and reproduce the evaluation
 
 Skip this section if you only want to generate profiles. Follow these steps to refit the models from microdata or compare the generated profiles with real observations.
 
-1. Obtain the [source data](docs/03_data_sources.md) under the providers' terms. Match local filenames in [data_files.toml](config/data_files.toml). Korean source identifiers are preserved.
+1. Obtain the source data listed in [Chapter 3](docs/kr-persona.pdf) under the providers' terms. Match local filenames in [data_files.toml](config/data_files.toml). Korean source identifiers are preserved.
 2. Install the additional dependencies with `python -m pip install -e ".[estimate,test]"`.
 3. Copy `config/paths.example.toml` to `config/paths.toml` and set `data_dir`, `artifacts_dir` and `matraix_dir`.
-4. Run `bash scripts/run_all.sh` or follow the [pipeline guide](docs/01_overview.md). The reporting step rewrites `results/` and `docs/tables/`. Use a separate working copy to preserve published outputs.
+4. Run `bash scripts/run_all.sh` or follow the pipeline stages in [Section 1.4](docs/kr-persona.pdf). The reporting step rewrites `results/` and `docs/tables/`. Use a separate working copy to preserve published outputs.
 
 The complete pipeline generates the MatrAIx comparison sample and synthetic census population, fits models, generates profiles, runs validation and writes the result tables. Run individual stages as needed. The environment variables `KRP_DATA`, `KRP_ARTIFACTS`, `KRP_MATRAIX` and `KRP_BUNDLE` override the configuration file. Use `KRP_CONFIG` to select another configuration file.
 
 The bundled models use the full datasets. To reproduce the held-out evaluation, rebuild the 80% models and the corresponding synthetic population. Run `python -m pytest -q` for tests and `python scripts/check_release.py` for release checks.
 
-## Research guide
+## Technical report
+
+The [technical report](docs/kr-persona.pdf) documents the data, methods and evaluation.
 
 | Chapter | Coverage |
 |---|---|
-| [1. Overview](docs/01_overview.md) | Population, pipeline and commands for each stage |
-| [2. MatrAIx integration](docs/02_matraix.md) | Upstream structure and changes |
-| [3. Data sources](docs/03_data_sources.md) | Microdata access, weights and training and validation splits |
-| [4. Attribute assignment](docs/04_attributes.md) | Generation methods and category mappings |
-| [5. Synthetic census](docs/05_census.md) | CART synthesis and disclosure risk checks |
-| [6. Block models](docs/06_models.md) | Estimation methods, equations and estimates for each model |
-| [7. Generation](docs/07_generation.md) | Sampler, generation rules, output and rendering |
-| [8. Consistency rules](docs/08_rules.md) | Rule construction, application and independence of validation |
-| [9. Validation](docs/09_validation.md) | Distribution, consistency and rendering evaluations |
-| [10. Limitations](docs/10_limitations.md) | Scope of application and interpretation of results |
+| 1. Introduction | Population, pipeline and commands for each stage |
+| 2. Relationship to MatrAIx | Upstream structure and changes |
+| 3. Data | Microdata access, weights and training and validation splits |
+| 4. Attribute assignment and category mapping | Generation methods and category mappings |
+| 5. Synthetic census population | CART synthesis and disclosure risk checks |
+| 6. Block models | Estimation methods, equations and estimates for each model |
+| 7. Persona generation | Sampler, generation rules, output and rendering |
+| 8. Consistency rules | Rule construction, application and independence of validation |
+| 9. Validation | Distribution, consistency and rendering evaluations |
+| 10. Limitations | Scope of application and interpretation of results |
 
-Find the code in [krpersona/](krpersona/), generation inputs in [bundle/](bundle/) and pipeline scripts in [scripts/](scripts/). See the [mapping workbook](mapping/variable_mapping.xlsx), [definition tables](docs/tables/), [aggregate results](results/) and [validation workbook](results/validation_results.xlsx) for the data behind the chapters. The [bilingual glossary](docs/glossary.md) explains Korean source terms.
+Find the code in [krpersona/](krpersona/), generation inputs in [bundle/](bundle/) and pipeline scripts in [scripts/](scripts/). See the [mapping workbook](mapping/variable_mapping.xlsx), [definition tables](docs/tables/), [aggregate results](results/) and [validation workbook](results/validation_results.xlsx) for the data behind the chapters. Appendix A of the report explains Korean source terms.
 
 ## License and attribution
 

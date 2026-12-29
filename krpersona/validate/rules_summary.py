@@ -2,7 +2,7 @@
 
 Usage: python -m krpersona.validate.rules_summary <1|2|3|4> <out.pkl> <label=personas.parquet> [...]
 Rule set 1 excludes temporal_2020 because technology attributes describe present-day use.
-All four sets informed generator changes; see docs/08_rules.md for evaluation independence.
+All four sets informed generator changes; see docs/kr-persona.pdf (Chapter 8) for evaluation independence.
 """
 import sys, pickle, importlib, numpy as np, pandas as pd
 from krpersona.validate import sources as SRC

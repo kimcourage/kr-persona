@@ -33,7 +33,7 @@ Age-bracket arithmetic (reference 2020-11): bracket -> birth-year range
     75-84 1935-1945, 85+ <=1935.
 
 These rules also informed generator changes; evaluation independence is limited.
-See docs/08_rules.md.
+See docs/kr-persona.pdf (Chapter 8).
 """
 from __future__ import annotations
 

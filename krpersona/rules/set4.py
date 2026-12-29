@@ -19,7 +19,7 @@ Developer-only attributes may hold 'Not applicable' (and dev_professional_status
 'Not a developer'); such values never count as a contradiction by themselves.
 
 These rules also informed generator changes; evaluation independence is limited.
-See docs/08_rules.md.
+See docs/kr-persona.pdf (Chapter 8).
 """
 import json
 
